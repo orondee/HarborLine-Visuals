@@ -1,0 +1,6 @@
+{
+  "name": "HarborLine Visuals",
+  "description": "Luxury real estate video editing studio transforming property footage into cinematic walkthroughs, social reels, and bespoke visual marketing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
