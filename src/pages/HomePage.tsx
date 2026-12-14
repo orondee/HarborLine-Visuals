@@ -56,9 +56,14 @@ export function HomePage({
               HarborLine Visuals · Real Estate Post-Production
             </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.625rem] font-bold tracking-tight text-white leading-[1.08]">
-              Elevate Every Property. Capture Every Detail.
-            </h1>
+            <div className="space-y-3.5">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.625rem] font-bold tracking-tight text-white leading-[1.08]">
+                Elevate Every Property. Capture Every Detail.
+              </h1>
+              <p className="text-lg sm:text-xl italic font-medium text-[#E6EEF5] tracking-wide">
+                &ldquo;Making luxury look effortless.&rdquo;
+              </p>
+            </div>
 
             <p className="text-base sm:text-lg text-[#D9E2EC] leading-relaxed max-w-xl">
               Professional real estate video editing that transforms property footage into
