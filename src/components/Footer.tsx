@@ -108,10 +108,10 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
             <div className="space-y-2.5 text-sm text-[#BCCCDC]">
               <p>
                 <a
-                  href="mailto:studio@harborlinevisuals.com"
+                  href="mailto:harborlinevisuals@gmail.com"
                   className="text-white hover:underline underline-offset-4"
                 >
-                  studio@harborlinevisuals.com
+                  harborlinevisuals@gmail.com
                 </a>
               </p>
               <p className="text-[#9FB3C8]">

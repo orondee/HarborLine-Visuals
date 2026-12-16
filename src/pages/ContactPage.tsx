@@ -18,7 +18,7 @@ interface ContactPageProps {
   preselectedProjectType?: string;
 }
 
-const STUDIO_EMAIL = 'studio@harborlinevisuals.com';
+const STUDIO_EMAIL = 'harborlinevisuals@gmail.com';
 
 export function ContactPage({ preselectedProjectType }: ContactPageProps) {
   const [formData, setFormData] = useState<InquiryFormData>({
