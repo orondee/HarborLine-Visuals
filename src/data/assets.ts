@@ -1,4 +1,5 @@
-const assetBase = `${import.meta.env.BASE_URL}src/assets/images/`;
+export const BASE_URL = (import.meta.env?.BASE_URL ?? '/').replace(/\/?$/, '/');
+const assetBase = `${BASE_URL}src/assets/images/`;
 
 export const SITE_IMAGES = {
   heroWaterfront: `${assetBase}hero_luxury_waterfront_1797282621745.jpg`,

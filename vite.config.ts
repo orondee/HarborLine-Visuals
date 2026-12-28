@@ -6,7 +6,11 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/HarborLine-Visuals/',
+    base:
+      process.env.VITE_BASE_PATH ||
+      (process.env.GITHUB_ACTIONS === 'true' && !process.env.NETLIFY
+        ? '/HarborLine-Visuals/'
+        : '/'),
     plugins: [
       react(),
       tailwindcss(),

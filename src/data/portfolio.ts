@@ -1,4 +1,4 @@
-import { SITE_IMAGES } from './assets';
+import { BASE_URL, SITE_IMAGES } from './assets';
 import type { PortfolioCategory, PortfolioProject } from '../types/site';
 
 export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
@@ -34,7 +34,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Synchronized soundtrack with branded HarborLine Visuals end slate',
     ],
     thumbnail: SITE_IMAGES.modernResidential,
-    videoUrl: '/assets/aistudio/HarborLine_45s_Clean_End_29e0be54.mp4',
+    videoUrl: `${BASE_URL}assets/aistudio/HarborLine_45s_Clean_End_29e0be54.mp4`,
     featured: true,
     chapters: [
       {
@@ -80,7 +80,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Day-to-twilight exterior transformation with music sync',
     ],
     thumbnail: SITE_IMAGES.penthouseReel,
-    videoUrl: '/assets/aistudio/HarborLine_Modern_Blue_Greener_Grass_3c843535.mp4',
+    videoUrl: `${BASE_URL}assets/aistudio/HarborLine_Modern_Blue_Greener_Grass_3c843535.mp4`,
     featured: true,
     chapters: [
       {
