@@ -1,5 +1,9 @@
 import { SITE_IMAGES } from './assets';
-import type { DetailedServiceItem, ServicePreviewItem } from '../types/site';
+import type {
+  DetailedServiceItem,
+  PackageDetail,
+  ServicePreviewItem,
+} from '../types/site';
 
 export const HOME_SERVICE_PREVIEWS: ServicePreviewItem[] = [
   {
@@ -68,7 +72,7 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
       'Branded and unbranded MLS-ready 4K / 1080p master exports',
     ],
     idealFor: 'Residential real estate agents, listing photographers, and local media teams.',
-    turnaroundNote: 'Dependable turnaround schedules tailored to your listing launch calendar.',
+    turnaroundNote: '24–72 hour turnaround tailored to your listing launch calendar.',
     image: SITE_IMAGES.modernResidential,
     imageAlt: 'Contemporary limestone residence captured by aerial drone at golden dusk',
     projectTypeValue: 'Standard Property Walkthrough Editing',
@@ -88,7 +92,7 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
       'Direct editorial revision round with frame-accurate review links',
     ],
     idealFor: 'Luxury estate specialists, prestige brokerages, and architectural filmmakers.',
-    turnaroundNote: 'Custom post-production timeline scoped to footage volume and deliverables.',
+    turnaroundNote: '24–72 hour turnaround scoped to footage volume and deliverables.',
     image: SITE_IMAGES.heroWaterfront,
     imageAlt: 'Waterfront luxury glass estate illuminated at twilight overlooking calm harbor water',
     projectTypeValue: 'Luxury Real Estate Video Editing',
@@ -108,7 +112,7 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
       'Optional companion cutdowns pulled from your main walkthrough footage',
     ],
     idealFor: 'Modern real estate agents, personal brands, and social-first property marketers.',
-    turnaroundNote: 'Fast, repeatable delivery built for active weekly listing calendars.',
+    turnaroundNote: 'Fast 24–72 hour turnaround built for active weekly listing calendars.',
     image: SITE_IMAGES.penthouseReel,
     imageAlt: 'Harbor penthouse terrace with glowing fire feature framed for vertical social video',
     projectTypeValue: 'Social Media Property Reels',
@@ -128,7 +132,7 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
       'Multi-format exports for web hero headers, presentations, and paid media',
     ],
     idealFor: 'Commercial leasing groups, real estate developers, and brokerage leadership.',
-    turnaroundNote: 'Milestone-based schedule aligned with campaign launch dates.',
+    turnaroundNote: '24–72 hour turnaround aligned with your campaign launch dates.',
     image: SITE_IMAGES.commercialAtrium,
     imageAlt: 'Modern commercial glass office tower plaza and illuminated lobby atrium at twilight',
     projectTypeValue: 'Promotional Property Videos',
@@ -148,7 +152,7 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
       'Transparent custom quote structured around your exact project scope',
     ],
     idealFor: 'Real estate media agencies, high-volume videographers, and multi-agent teams.',
-    turnaroundNote: 'Flexible monthly or per-project arrangements quoted to your volume.',
+    turnaroundNote: '24–72 hour turnaround with flexible monthly or per-project scheduling.',
     image: SITE_IMAGES.estateCourtyard,
     imageAlt: 'Coastal modern estate pavilion and reflecting infinity pool at blue hour',
     projectTypeValue: 'Custom Editing Packages',
@@ -172,7 +176,7 @@ export const WHY_CHOOSE_BENEFITS = [
     number: '03',
     title: 'Reliable Delivery',
     description:
-      'Consistent communication and dependable turnaround times so agents, photographers, and videographers launch listings on schedule without stress.',
+      'Consistent communication and dependable 24–72 hour turnaround so agents, photographers, and videographers launch listings on schedule without stress.',
   },
   {
     number: '04',
@@ -267,3 +271,213 @@ export const PROJECT_TYPE_OPTIONS = [
   'Custom Editing Packages',
   'General / Multi-Listing Partnership',
 ] as const;
+
+export const PACKAGE_DETAILS: Record<string, PackageDetail> = {
+  'First-Time Customer Special ($60)': {
+    title: 'First-Time Customer Special',
+    priceLabel: '$60',
+    length: '30 sec',
+    format: '9:16 Vertical',
+    turnaround: '24–72 hours',
+    summary:
+      'Your introductory HarborLine Visuals property reel edited from listing photos, phone clips, or camera footage.',
+    components: [
+      'Clip curation & beat-matched pacing',
+      'Color correction & exposure balancing',
+      'Clean transitions & licensed music',
+      '1 revision round & HD / 4K vertical export',
+    ],
+  },
+  'Standard 30-second reel ($80)': {
+    title: 'Standard 30-Second Reel',
+    priceLabel: '$80',
+    length: '30 sec',
+    format: '9:16 Vertical',
+    turnaround: '24–72 hours',
+    summary:
+      'A crisp short-form listing reel crafted from photos, phone clips, or camera footage for Instagram Reels, TikTok, and Shorts.',
+    components: [
+      '30-second edit with a strong opening hook',
+      'Exposure balancing & color correction',
+      'Smooth transitions & licensed music sync',
+      'Mobile-ready vertical export in HD / 4K',
+    ],
+  },
+  'Branded and unbranded versions ($90)': {
+    title: 'Branded & Unbranded Versions',
+    priceLabel: '$90',
+    length: '30 sec (×2 files)',
+    format: '9:16 Vertical',
+    turnaround: '24–72 hours',
+    summary:
+      'Two complete exports of your edited reel—one featuring your agent branding for social media and one clean MLS-safe cut.',
+    components: [
+      'Full 30-second edited listing reel',
+      'Branded cut with logo & contact slate',
+      'Clean unbranded cut for MLS portals',
+      'Matched color grade & licensed music',
+    ],
+  },
+  'Luxury coastal property reel ($120)': {
+    title: 'Luxury Coastal Property Reel',
+    priceLabel: '$120',
+    length: '30–60 sec',
+    format: '9:16 Vertical',
+    turnaround: '24–72 hours',
+    summary:
+      'Elevated pacing, color finishing, and typography tailored for waterfront homes, estates, and signature luxury listings.',
+    components: [
+      'Precision grade for HDR, LOG, or photos',
+      'Layered sound design & mastered music',
+      'Architectural titles & feature callouts',
+      'Stabilization, speed ramps & revision round',
+    ],
+  },
+  'Day-to-night transformation (+$25 add-on)': {
+    title: 'Day-to-Night Transformation',
+    priceLabel: '+$25 Add-On',
+    length: '3–6 sec clip',
+    format: 'Matched to Reel',
+    turnaround: '24–72 hours',
+    summary:
+      'An exterior add-on transitioning a daytime property shot into a warm illuminated dusk reveal seamlessly blended into your edit.',
+    components: [
+      'Sky replacement & twilight color shift',
+      'Warm window & exterior light balancing',
+      'Smooth animated day-to-dusk transition',
+      'Delivered integrated inside your main reel',
+    ],
+  },
+  '3-Reel Bundle ($220)': {
+    title: '3-Reel Bundle',
+    priceLabel: '$220',
+    savingsNote: '~$73 / reel · Save $20',
+    quantityLabel: '3 Reels',
+    length: '30 sec each (90s total)',
+    format: '9:16 Vertical',
+    turnaround: '24–72 hours',
+    summary:
+      'Three edited 30-second vertical property reels built from your listing photos, phone clips, or camera footage—ideal for one featured home or up to three separate listings.',
+    components: [
+      '3 edited 30-second vertical reels (90s total)',
+      'Color correction, exposure balance & transitions',
+      'Licensed music synced to pacing on each reel',
+      'Mobile-ready HD / 4K exports (Reels, TikTok, Shorts)',
+      'Consistent brand style across all 3 videos',
+      'Use for 1 listing or spread across up to 3 listings',
+    ],
+  },
+  '5-Reel Bundle ($350)': {
+    title: '5-Reel Bundle',
+    priceLabel: '$350',
+    savingsNote: '$70 / reel · Save $50',
+    quantityLabel: '5 Reels',
+    length: '30 sec each (150s total)',
+    format: '9:16 Vertical',
+    turnaround: '24–72 hours',
+    summary:
+      'Five edited 30-second vertical property reels designed for active agents, teams, and studios—offering our best per-reel rate across upcoming listings.',
+    components: [
+      '5 edited 30-second vertical reels (150s total)',
+      'Unified color grading, typography & pacing',
+      'Licensed music selection & smooth transitions',
+      'Mobile-ready HD / 4K exports (Reels, TikTok, Shorts)',
+      'Best value at $70 per reel (save $50 total)',
+      'Flexible across multiple listings or teaser drops',
+    ],
+  },
+  'Standard Property Walkthrough Editing': {
+    title: 'Standard Property Walkthrough Editing',
+    priceLabel: 'Custom Quote',
+    length: '60–120 sec',
+    format: '16:9 Widescreen',
+    turnaround: '24–72 hours',
+    summary:
+      'Clean, architectural walkthrough films ready for MLS, brokerage websites, and YouTube property tours.',
+    components: [
+      'Room-to-room narrative flow & clip curation',
+      'Exposure balancing, color grade & stabilization',
+      'Photo motion integration & licensed music',
+      'Branded & unbranded 4K / 1080p exports',
+    ],
+  },
+  'Luxury Real Estate Video Editing': {
+    title: 'Luxury Real Estate Video Editing',
+    priceLabel: 'Custom Quote',
+    length: '90–150 sec',
+    format: '16:9 Widescreen',
+    turnaround: '24–72 hours',
+    summary:
+      'Bespoke architectural cinema for premier estates, multi-camera shoots, and waterfront listings.',
+    components: [
+      'Dedicated HDR, ProRes & LOG color grading',
+      'Multi-source matching (phone, camera, drone)',
+      'Layered ambient foley & mastered score',
+      'Minimalist titles & frame-accurate revisions',
+    ],
+  },
+  'Social Media Property Reels': {
+    title: 'Social Media Property Reels',
+    priceLabel: 'Custom Quote',
+    length: '30–45 sec',
+    format: '9:16 Vertical',
+    turnaround: '24–72 hours',
+    summary:
+      'Vertical short-form edits designed for Instagram Reels, TikTok, and YouTube Shorts with restrained luxury polish.',
+    components: [
+      'Native 9:16 reframing & 2-second hook',
+      'Clean captions, specs & agent branding',
+      'Beat-matched pacing & subtle speed ramps',
+      'Trending or licensed instrumental audio mix',
+    ],
+  },
+  'Promotional Property Videos': {
+    title: 'Promotional Property Videos',
+    priceLabel: 'Custom Quote',
+    length: '60–120 sec',
+    format: '16:9 & Social Cuts',
+    turnaround: '24–72 hours',
+    summary:
+      'Story-driven brand films for commercial leasing assets, new developments, and brokerage campaigns.',
+    components: [
+      'Interviews, voiceover & b-roll assembly',
+      'Clean motion graphics for specs & site plans',
+      'Dialogue cleanup & broadcast audio mix',
+      'Multi-format exports for web & paid media',
+    ],
+  },
+  'Custom Editing Packages': {
+    title: 'Custom Editing Packages',
+    priceLabel: 'Custom Quote',
+    length: 'Custom Length',
+    format: '16:9 / 9:16',
+    turnaround: '24–72 hours',
+    summary:
+      'Ongoing or multi-deliverable post-production built around your exact style guide, LUTs, and listing volume.',
+    components: [
+      'Workflow matched to your brand style guide',
+      'Combined walkthrough, reel & teaser exports',
+      'Organized cloud intake & priority queue',
+      'Transparent quote scoped to your volume',
+    ],
+  },
+  'General / Multi-Listing Partnership': {
+    title: 'General / Multi-Listing Partnership',
+    priceLabel: 'Custom Quote',
+    length: 'Varies by Listing',
+    format: 'Multi-Format',
+    turnaround: '24–72 hours',
+    summary:
+      'Flexible editing support for agents, photographers, and brokerages managing recurring property launches.',
+    components: [
+      'Dedicated contact & consistent finish',
+      'Mix of reels, walkthroughs & add-on edits',
+      '24–72 hour turnaround for listing launches',
+      'Volume pricing tailored to your pipeline',
+    ],
+  },
+};
+
+export function getPackageDetail(projectType: string): PackageDetail | undefined {
+  return PACKAGE_DETAILS[projectType];
+}

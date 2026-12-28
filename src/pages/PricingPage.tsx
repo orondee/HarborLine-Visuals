@@ -3,12 +3,14 @@ import { ArrowRight, Maximize2, X } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import { PRICING_SHEET_IMAGE } from '../data/assets';
 import {
+  getPackageDetail,
   PRICING_BUNDLES,
   PRICING_INDIVIDUAL_SERVICES,
   PRICING_SPECIAL,
 } from '../data/services';
 import { CtaSection } from '../components/CtaSection';
 import { MediaImage } from '../components/MediaImage';
+import { PackageSummaryCard } from '../components/PackageSummaryCard';
 
 interface PricingPageProps {
   onSelectPackage: (projectType: string) => void;
@@ -17,6 +19,7 @@ interface PricingPageProps {
 
 export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [expandedService, setExpandedService] = useState<string | null>(null);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -132,29 +135,64 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
               </div>
 
               <div className="border-t border-[#DCE3EA] divide-y divide-[#DCE3EA]">
-                {PRICING_INDIVIDUAL_SERVICES.map((service) => (
-                  <div
-                    key={service.name}
-                    className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                  >
-                    <span className="text-base sm:text-lg font-medium text-[#102A43]">
-                      {service.name}
-                    </span>
+                {PRICING_INDIVIDUAL_SERVICES.map((service) => {
+                  const isExpanded = expandedService === service.projectTypeValue;
+                  const detail = getPackageDetail(service.projectTypeValue);
+                  const panelId = `pkg-preview-${service.name
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')}`;
+                  return (
+                    <div key={service.name} className="py-5 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <span className="text-base sm:text-lg font-medium text-[#102A43]">
+                          {service.name}
+                        </span>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-6">
-                      <span className="text-xl font-bold text-[#102A43] font-mono tabular-nums">
-                        {service.price}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onSelectPackage(service.projectTypeValue)}
-                        className="px-4 py-2 text-xs font-semibold text-[#102A43] border border-[#DCE3EA] rounded-md hover:border-[#102A43] hover:bg-[#F3F5F7] transition-colors whitespace-nowrap"
-                      >
-                        Inquire
-                      </button>
+                        <div className="flex items-center justify-between sm:justify-end gap-6">
+                          <span className="text-xl font-bold text-[#102A43] font-mono tabular-nums">
+                            {service.price}
+                          </span>
+                          <button
+                            type="button"
+                            aria-expanded={isExpanded}
+                            aria-controls={panelId}
+                            onClick={() =>
+                              setExpandedService((prev) =>
+                                prev === service.projectTypeValue
+                                  ? null
+                                  : service.projectTypeValue
+                              )
+                            }
+                            className={`px-4 py-2 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap ${
+                              isExpanded
+                                ? 'bg-[#102A43] text-white border-[#102A43]'
+                                : 'text-[#102A43] border-[#DCE3EA] hover:border-[#102A43] hover:bg-[#F3F5F7]'
+                            }`}
+                          >
+                            {isExpanded ? 'Hide Details' : 'Inquire'}
+                          </button>
+                        </div>
+                      </div>
+
+                      {isExpanded && detail && (
+                        <div id={panelId} className="animate-hero-enter">
+                          <PackageSummaryCard
+                            detail={detail}
+                            eyebrow="Package Overview"
+                            actionLabel={
+                              INQUIRIES_OPEN
+                                ? 'Continue to Inquiry Form'
+                                : 'Continue to Quote Preview'
+                            }
+                            onAction={() => onSelectPackage(service.projectTypeValue)}
+                            onDismiss={() => setExpandedService(null)}
+                            testId="individual-service-preview"
+                          />
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -170,52 +208,101 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {PRICING_BUNDLES.map((bundle) => (
-                  <article
-                    key={bundle.id}
-                    className={`p-7 rounded-lg border flex flex-col justify-between gap-6 ${
-                      bundle.featured
-                        ? 'bg-[#102A43] text-white border-[#102A43]'
-                        : 'bg-[#F3F5F7] text-[#102A43] border-[#DCE3EA]'
-                    }`}
-                  >
-                    <div className="space-y-3">
-                      <h3
-                        className={`text-sm font-semibold tracking-wide ${
-                          bundle.featured ? 'text-[#D9E2EC]' : 'text-[#627D98]'
-                        }`}
-                      >
-                        {bundle.name}
-                      </h3>
-                      <p
-                        className="text-4xl font-bold tracking-tight font-mono tabular-nums"
-                        style={{ fontFamily: 'var(--font-display)' }}
-                      >
-                        {bundle.price}
-                      </p>
-                      <p
-                        className={`text-sm leading-relaxed ${
-                          bundle.featured ? 'text-[#D9E2EC]' : 'text-[#202B35]/80'
-                        }`}
-                      >
-                        {bundle.savings}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onSelectPackage(bundle.projectTypeValue)}
-                      className={`w-full py-3 px-5 text-sm font-semibold rounded-md transition-colors ${
+                {PRICING_BUNDLES.map((bundle) => {
+                  const isExpanded = expandedService === bundle.projectTypeValue;
+                  const panelId = `bundle-preview-${bundle.id}`;
+                  const toggleBundle = () => {
+                    const nextValue =
+                      expandedService === bundle.projectTypeValue
+                        ? null
+                        : bundle.projectTypeValue;
+                    setExpandedService(nextValue);
+                    if (nextValue) {
+                      window.requestAnimationFrame(() => {
+                        document
+                          .getElementById(panelId)
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                      });
+                    }
+                  };
+                  return (
+                    <article
+                      key={bundle.id}
+                      onClick={toggleBundle}
+                      className={`p-7 rounded-lg border flex flex-col justify-between gap-6 cursor-pointer transition-all ${
                         bundle.featured
-                          ? 'bg-white text-[#102A43] hover:bg-[#F3F5F7]'
-                          : 'bg-[#102A43] text-white hover:bg-[#1C3D5A]'
-                      }`}
+                          ? 'bg-[#102A43] text-white border-[#102A43] hover:border-[#627D98]'
+                          : 'bg-[#F3F5F7] text-[#102A43] border-[#DCE3EA] hover:border-[#102A43]'
+                      } ${isExpanded ? 'ring-2 ring-[#627D98] ring-offset-2' : ''}`}
                     >
-                      Select {bundle.name}
-                    </button>
-                  </article>
-                ))}
+                      <div className="space-y-3">
+                        <h3
+                          className={`text-sm font-semibold tracking-wide ${
+                            bundle.featured ? 'text-[#D9E2EC]' : 'text-[#627D98]'
+                          }`}
+                        >
+                          {bundle.name}
+                        </h3>
+                        <p
+                          className="text-4xl font-bold tracking-tight font-mono tabular-nums"
+                          style={{ fontFamily: 'var(--font-display)' }}
+                        >
+                          {bundle.price}
+                        </p>
+                        <p
+                          className={`text-sm leading-relaxed ${
+                            bundle.featured ? 'text-[#D9E2EC]' : 'text-[#202B35]/80'
+                          }`}
+                        >
+                          {bundle.savings}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-controls={panelId}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleBundle();
+                        }}
+                        className={`w-full py-3 px-5 text-sm font-semibold rounded-md transition-colors ${
+                          bundle.featured
+                            ? 'bg-white text-[#102A43] hover:bg-[#F3F5F7]'
+                            : 'bg-[#102A43] text-white hover:bg-[#1C3D5A]'
+                        }`}
+                      >
+                        {isExpanded ? 'Hide Details' : `View ${bundle.name} Details`}
+                      </button>
+                    </article>
+                  );
+                })}
               </div>
+
+              {(() => {
+                const activeBundle = PRICING_BUNDLES.find(
+                  (bundle) => bundle.projectTypeValue === expandedService
+                );
+                if (!activeBundle) return null;
+                const detail = getPackageDetail(activeBundle.projectTypeValue);
+                if (!detail) return null;
+                return (
+                  <div id={`bundle-preview-${activeBundle.id}`} className="animate-hero-enter">
+                    <PackageSummaryCard
+                      detail={detail}
+                      eyebrow="Bundle Overview"
+                      actionLabel={
+                        INQUIRIES_OPEN
+                          ? 'Continue to Inquiry Form'
+                          : 'Continue to Quote Preview'
+                      }
+                      onAction={() => onSelectPackage(activeBundle.projectTypeValue)}
+                      onDismiss={() => setExpandedService(null)}
+                      testId="bundle-preview-card"
+                    />
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Custom Package Note */}

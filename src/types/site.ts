@@ -71,6 +71,18 @@ export interface DetailedServiceItem {
   projectTypeValue: string;
 }
 
+export interface PackageDetail {
+  title: string;
+  priceLabel: string;
+  savingsNote?: string;
+  quantityLabel?: string;
+  length: string;
+  format: string;
+  turnaround: string;
+  summary: string;
+  components: string[];
+}
+
 export interface InquiryFormData {
   fullName: string;
   email: string;

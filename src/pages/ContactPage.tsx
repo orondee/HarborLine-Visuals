@@ -15,7 +15,8 @@ import {
   X,
 } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
-import { PROJECT_TYPE_OPTIONS } from '../data/services';
+import { getPackageDetail, PROJECT_TYPE_OPTIONS } from '../data/services';
+import { PackageSummaryCard } from '../components/PackageSummaryCard';
 import { submitInquiryToCloud } from '../services/inquiryService';
 import type {
   InquiryFormData,
@@ -630,6 +631,18 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                     </div>
                   </div>
                 )}
+
+                {(() => {
+                  const selectedDetail = getPackageDetail(formData.projectType);
+                  if (!selectedDetail) return null;
+                  return (
+                    <PackageSummaryCard
+                      detail={selectedDetail}
+                      eyebrow="Selected Package Overview"
+                      testId="selected-package-summary"
+                    />
+                  );
+                })()}
 
                 <fieldset
                   disabled={!INQUIRIES_OPEN}

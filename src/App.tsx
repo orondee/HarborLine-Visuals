@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { PORTFOLIO_PROJECTS } from './data/portfolio';
-import { testConnection } from './firebase';
 import type { PageRoute, PortfolioProject } from './types/site';
 import { getAdjacentProject } from './utils/portfolio';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -53,11 +52,6 @@ export default function App() {
   const [preselectedProjectType, setPreselectedProjectType] = useState<string | undefined>(
     undefined
   );
-
-  // Validate Firestore connectivity once at startup
-  useEffect(() => {
-    void testConnection();
-  }, []);
 
   // Sync browser hash navigation (back/forward buttons)
   useEffect(() => {

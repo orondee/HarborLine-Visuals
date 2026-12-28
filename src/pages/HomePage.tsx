@@ -138,7 +138,7 @@ export function HomePage({
             </div>
             <div className="flex items-center gap-2">
               <span className="font-mono text-[#627D98] tabular-nums">04</span>
-              <span className="font-medium">Dedicated Agency Turnaround</span>
+              <span className="font-medium">24–72 Hour Turnaround</span>
             </div>
           </div>
         </div>
