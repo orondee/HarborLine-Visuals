@@ -47,8 +47,8 @@ export const HOME_SERVICE_PREVIEWS: ServicePreviewItem[] = [
       'Custom editing requests',
       'Personalized video packages',
     ],
-    image: SITE_IMAGES.studioGrading,
-    imageAlt: 'Post-production editing suite color grading a coastal luxury estate film',
+    image: SITE_IMAGES.estateCourtyard,
+    imageAlt: 'Luxury coastal limestone residence courtyard and infinity pool illuminated at twilight',
   },
 ];
 
@@ -149,8 +149,8 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
     ],
     idealFor: 'Real estate media agencies, high-volume videographers, and multi-agent teams.',
     turnaroundNote: 'Flexible monthly or per-project arrangements quoted to your volume.',
-    image: SITE_IMAGES.studioGrading,
-    imageAlt: 'Color grading workstation displaying a finished coastal architectural property film',
+    image: SITE_IMAGES.estateCourtyard,
+    imageAlt: 'Coastal modern estate pavilion and reflecting infinity pool at blue hour',
     projectTypeValue: 'Custom Editing Packages',
   },
 ];

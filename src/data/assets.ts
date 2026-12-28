@@ -7,7 +7,7 @@ export const SITE_IMAGES = {
   modernResidential: `${assetBase}property_modern_residential_1797282624144.jpg`,
   commercialAtrium: `${assetBase}property_commercial_atrium_1797282625184.jpg`,
   penthouseReel: `${assetBase}property_vertical_reel_1797282624722.jpg`,
-  studioGrading: `${assetBase}studio_color_grading_1797282625559.jpg`,
+  estateCourtyard: `${assetBase}luxury_estate_courtyard_1798497397852.jpg`,
 } as const;
 
 export const PRICING_SHEET_IMAGE = `${BASE_URL}assets/aistudio/IMG_7743_6a4a1f04.PNG`;

@@ -111,10 +111,10 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
 
             <div className="rounded-lg overflow-hidden border border-[#DCE3EA] bg-[#102A43] aspect-[16/10]">
               <MediaImage
-                src={SITE_IMAGES.studioGrading}
-                alt="HarborLine Visuals post-production editor grading luxury property footage on a calibrated monitor"
+                src={SITE_IMAGES.estateCourtyard}
+                alt="Twilight coastal estate courtyard and infinity pool reflecting warm interior lighting"
                 className="w-full h-full object-cover"
-                fallbackTitle="HarborLine Post-Production Suite"
+                fallbackTitle="HarborLine Visuals"
               />
             </div>
 

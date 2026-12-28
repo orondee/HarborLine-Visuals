@@ -233,10 +233,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       },
       {
         id: 'ch-3',
-        label: 'Color & Finishing Suite Cut',
+        label: 'Twilight Pool & Pavilion Cut',
         startSec: 80,
-        image: SITE_IMAGES.studioGrading,
-        cameraNote: 'Final Master · 16:9 Broadcast Rec.709',
+        image: SITE_IMAGES.estateCourtyard,
+        cameraNote: 'Final Master · Twilight Exterior Finish',
         motionVariant: 'pull',
       },
     ],
