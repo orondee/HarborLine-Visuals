@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 import type { PageRoute } from '../types/site';
 
 interface NavbarProps {
@@ -43,26 +44,7 @@ export function Navbar({ activePage, onNavigate, onRequestQuote }: NavbarProps) 
           className="inline-flex items-center gap-2.5 text-[#102A43] font-bold text-lg tracking-tight whitespace-nowrap shrink-0"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <rect
-              x="2"
-              y="3"
-              width="20"
-              height="18"
-              rx="2"
-              stroke="#102A43"
-              strokeWidth="1.75"
-            />
-            <line x1="2" y1="15.5" x2="22" y2="15.5" stroke="#627D98" strokeWidth="1.5" />
-            <path d="M9.5 7.5L15 10.5L9.5 13.5V7.5Z" fill="#102A43" />
-          </svg>
+          <BrandLogo variant="mark" alt="" className="w-10 h-10" />
           <span>HarborLine Visuals</span>
         </a>
 

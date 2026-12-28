@@ -4,6 +4,7 @@ import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import { SITE_IMAGES } from '../data/assets';
 import { HOME_SERVICE_PREVIEWS, WHY_CHOOSE_BENEFITS } from '../data/services';
 import type { PageRoute, PortfolioProject } from '../types/site';
+import { BrandLogoReveal } from '../components/BrandLogoReveal';
 import { ColorGradeSlider } from '../components/ColorGradeSlider';
 import { CtaSection } from '../components/CtaSection';
 import { MediaImage } from '../components/MediaImage';
@@ -286,7 +287,18 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 5. Dark Navy Call-to-Action Section */}
+      {/* 5. Signature Animated Brand Reveal */}
+      <section className="bg-[#F3F5F7] border-t border-[#DCE3EA] py-16 lg:py-24">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8">
+          <BrandLogoReveal
+            eyebrow="HarborLine Visuals"
+            heading="Precision, Restraint, and Coastal Clarity."
+            caption="Every property film carries the same quiet editorial finish—crafted from your listing photos, phone clips, and camera footage."
+          />
+        </div>
+      </section>
+
+      {/* 6. Dark Navy Call-to-Action Section */}
       <CtaSection onStartProject={() => onNavigate('contact')} />
     </div>
   );

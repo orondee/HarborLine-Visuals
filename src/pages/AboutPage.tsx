@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { SITE_IMAGES } from '../data/assets';
+import { BrandLogoReveal } from '../components/BrandLogoReveal';
 import { CtaSection } from '../components/CtaSection';
 import { MediaImage } from '../components/MediaImage';
 
@@ -77,7 +78,10 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
 
       {/* Mission Statement Band */}
       <section className="bg-[#F3F5F7] border-y border-[#DCE3EA] py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+          <div className="max-w-3xl mx-auto">
+            <BrandLogoReveal />
+          </div>
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <p className="text-sm font-medium text-[#627D98]">Our Mission</p>
             <blockquote className="text-2xl sm:text-3xl lg:text-[2.125rem] font-bold tracking-tight text-[#102A43] leading-[1.25]">

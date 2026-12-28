@@ -13,6 +13,7 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
+import { BrandLogo } from '../components/BrandLogo';
 import { auth, googleProvider } from '../firebase';
 import {
   checkIsStudioAdmin,
@@ -247,8 +248,12 @@ export function InboxPage() {
     return (
       <section className="min-h-[70vh] bg-[#F3F5F7] flex items-center justify-center px-5 py-20">
         <div className="max-w-md w-full bg-white border border-[#DCE3EA] rounded-lg p-8 sm:p-10 space-y-6 text-center">
-          <div className="w-12 h-12 mx-auto rounded-md bg-[#F3F5F7] border border-[#DCE3EA] flex items-center justify-center text-[#102A43]">
-            <Lock className="w-5 h-5" aria-hidden="true" />
+          <div className="flex flex-col items-center gap-3">
+            <BrandLogo variant="full" alt="HarborLine Visuals" className="w-28 h-28" />
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#627D98]">
+              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Private Administrator Desk</span>
+            </p>
           </div>
           <div className="space-y-2">
             <h1 className="text-2xl font-bold text-[#102A43] tracking-tight">

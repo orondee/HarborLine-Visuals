@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
+import { BrandLogo } from './BrandLogo';
 import type { PageRoute } from '../types/site';
 
 interface FooterProps {
@@ -18,33 +19,14 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-5">
             <a
               href="#home"
               onClick={(e) => handleLink(e, 'home')}
-              className="inline-flex items-center gap-2.5 text-white font-bold text-lg tracking-tight"
-              style={{ fontFamily: 'var(--font-display)' }}
+              aria-label="HarborLine Visuals — Home"
+              className="inline-flex items-center justify-center rounded-lg bg-white p-3.5 shadow-sm hover:opacity-95 transition-opacity"
             >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <rect
-                  x="2"
-                  y="3"
-                  width="20"
-                  height="18"
-                  rx="2"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.75"
-                />
-                <line x1="2" y1="15.5" x2="22" y2="15.5" stroke="#9FB3C8" strokeWidth="1.5" />
-                <path d="M9.5 7.5L15 10.5L9.5 13.5V7.5Z" fill="#FFFFFF" />
-              </svg>
-              <span>HarborLine Visuals</span>
+              <BrandLogo variant="full" alt="HarborLine Visuals — Real Estate Video" className="w-28 h-28" />
             </a>
             <p className="text-sm text-[#BCCCDC] leading-relaxed max-w-sm">
               Dedicated real estate video editing studio turning listing photos, phone clips,
