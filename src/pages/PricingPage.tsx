@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Maximize2, X } from 'lucide-react';
+import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import { PRICING_SHEET_IMAGE } from '../data/assets';
 import {
   PRICING_BUNDLES,
@@ -40,7 +41,11 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
       <section className="bg-[#F3F5F7] border-b border-[#DCE3EA] py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl space-y-5">
-            <p className="text-sm font-medium text-[#627D98]">2027 Launch Pricing</p>
+            <p className="text-sm font-medium text-[#627D98]">
+              {INQUIRIES_OPEN
+                ? '2027 Launch Pricing'
+                : `2027 Launch Pricing · Opening ${LAUNCH_DATE_LABEL}`}
+            </p>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#102A43] leading-[1.1]">
               Transparent Rates for Real Estate Video Editing.
             </h1>

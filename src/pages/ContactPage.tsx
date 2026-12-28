@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
+  CalendarClock,
   Check,
   CheckCircle2,
   Copy,
@@ -12,6 +13,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import { PROJECT_TYPE_OPTIONS } from '../data/services';
 import { submitInquiryToCloud } from '../services/inquiryService';
 import type {
@@ -183,6 +185,7 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (!INQUIRIES_OPEN) return;
     setSubmitError(null);
     const validationErrors = validateInquiry(formData);
     if (hasValidationErrors(validationErrors)) {
@@ -239,7 +242,9 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
       <section className="bg-[#F3F5F7] border-b border-[#DCE3EA] py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-sm font-medium text-[#627D98]">Start a Conversation</p>
+            <p className="text-sm font-medium text-[#627D98]">
+              {INQUIRIES_OPEN ? 'Start a Conversation' : `Launching ${LAUNCH_DATE_LABEL}`}
+            </p>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#102A43] leading-[1.1]">
               Request a Custom Project Quote.
             </h1>
@@ -512,9 +517,44 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                     Project Inquiry Form
                   </h2>
                   <p className="text-sm text-[#627D98]">
-                    Fields marked with <span className="text-[#102A43]">*</span> are required.
+                    {INQUIRIES_OPEN ? (
+                      <>
+                        Fields marked with <span className="text-[#102A43]">*</span> are
+                        required.
+                      </>
+                    ) : (
+                      `Preview the fields below—submissions open ${LAUNCH_DATE_LABEL}.`
+                    )}
                   </p>
                 </div>
+
+                {!INQUIRIES_OPEN && (
+                  <div
+                    role="status"
+                    data-testid="prelaunch-banner"
+                    className="rounded-md border border-[#102A43]/20 bg-[#F3F5F7] px-5 py-4 flex items-start gap-3.5"
+                  >
+                    <CalendarClock
+                      className="w-5 h-5 text-[#102A43] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div className="space-y-1">
+                      <p className="text-sm font-semibold text-[#102A43]">
+                        Public Launch — {LAUNCH_DATE_LABEL}
+                      </p>
+                      <p className="text-xs sm:text-sm text-[#202B35]/80 leading-relaxed">
+                        Project submissions are paused while we finish preparing the studio.
+                        Please check back on {LAUNCH_DATE_LABEL} to send your listing photos,
+                        video links, and quote request.
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                <fieldset
+                  disabled={!INQUIRIES_OPEN}
+                  className="space-y-6 disabled:opacity-60 disabled:cursor-not-allowed"
+                >
 
                 {submitError && (
                   <div
@@ -930,16 +970,23 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <p className="text-xs text-[#627D98]">
-                    Every quote is custom-prepared based on your project requirements.
+                    {INQUIRIES_OPEN
+                      ? 'Every quote is custom-prepared based on your project requirements.'
+                      : `Submissions open ${LAUNCH_DATE_LABEL}.`}
                   </p>
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="px-8 py-3.5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap disabled:opacity-60"
+                    disabled={!INQUIRIES_OPEN || isSubmitting}
+                    className="px-8 py-3.5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#102A43]"
                   >
-                    {isSubmitting ? 'Submitting…' : 'Submit Inquiry'}
+                    {!INQUIRIES_OPEN
+                      ? `Opens ${LAUNCH_DATE_LABEL}`
+                      : isSubmitting
+                      ? 'Submitting…'
+                      : 'Submit Inquiry'}
                   </button>
                 </div>
+                </fieldset>
               </form>
             )}
 

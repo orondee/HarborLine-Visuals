@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
+import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import { SITE_IMAGES } from '../data/assets';
 import { HOME_SERVICE_PREVIEWS, WHY_CHOOSE_BENEFITS } from '../data/services';
 import type { PageRoute, PortfolioProject } from '../types/site';
@@ -53,7 +54,9 @@ export function HomePage({
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 lg:py-32 w-full">
           <div className="max-w-2xl space-y-6 animate-hero-enter">
             <p className="text-sm font-medium text-[#BCCCDC] tracking-wide">
-              HarborLine Visuals · Real Estate Post-Production
+              {INQUIRIES_OPEN
+                ? 'HarborLine Visuals · Real Estate Post-Production'
+                : `HarborLine Visuals · Launching ${LAUNCH_DATE_LABEL}`}
             </p>
 
             <div className="space-y-3.5">

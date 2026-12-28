@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import type { PageRoute } from '../types/site';
 
 interface FooterProps {
@@ -117,7 +118,9 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
                 </a>
               </p>
               <p className="text-[#9FB3C8]">
-                Custom quotes tailored to your property scope and delivery schedule.
+                {INQUIRIES_OPEN
+                  ? 'Custom quotes tailored to your property scope and delivery schedule.'
+                  : `Public launch ${LAUNCH_DATE_LABEL}. Project submissions open on launch day.`}
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                 {[

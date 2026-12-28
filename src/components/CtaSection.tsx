@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 
 interface CtaSectionProps {
   onStartProject: () => void;
@@ -9,6 +10,11 @@ export function CtaSection({ onStartProject }: CtaSectionProps) {
     <section className="bg-[#102A43] text-white">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-24">
         <div className="max-w-3xl mx-auto text-center space-y-6">
+          {!INQUIRIES_OPEN && (
+            <p className="text-sm font-medium text-[#BCCCDC] tracking-wide">
+              Launching {LAUNCH_DATE_LABEL}
+            </p>
+          )}
           <h2 className="text-3xl sm:text-4xl lg:text-[2.625rem] font-bold tracking-tight text-white leading-[1.15]">
             Ready to Make Your Listings Stand Out?
           </h2>
