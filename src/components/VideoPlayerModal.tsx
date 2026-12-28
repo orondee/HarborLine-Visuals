@@ -6,6 +6,8 @@ import {
   Play,
   RotateCcw,
   SlidersHorizontal,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import type { PortfolioProject } from '../types/site';
@@ -26,7 +28,9 @@ export function VideoPlayerModal({
   onInquireSimilar,
 }: VideoPlayerModalProps) {
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const [currentSec, setCurrentSec] = useState(0);
+  const [videoDuration, setVideoDuration] = useState<number | null>(null);
   const [playbackRate, setPlaybackRate] = useState<1 | 1.5>(1);
   const [previewRawLog, setPreviewRawLog] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -36,7 +40,9 @@ export function VideoPlayerModal({
   useEffect(() => {
     if (!project) return;
     setCurrentSec(0);
+    setVideoDuration(null);
     setIsPlaying(true);
+    setIsMuted(false);
     setPlaybackRate(1);
     setPreviewRawLog(false);
     closeButtonRef.current?.focus();
@@ -91,18 +97,32 @@ export function VideoPlayerModal({
     const videoEl = videoRef.current;
     if (!videoEl || !project?.videoUrl) return;
     videoEl.playbackRate = playbackRate;
+    videoEl.muted = isMuted;
     if (isPlaying) {
-      videoEl.play().catch(() => setIsPlaying(false));
+      videoEl.play().catch(() => {
+        // If browser blocks unmuted autoplay, retry muted so playback still starts smoothly.
+        if (!videoEl.muted) {
+          videoEl.muted = true;
+          setIsMuted(true);
+          videoEl.play().catch(() => setIsPlaying(false));
+        } else {
+          setIsPlaying(false);
+        }
+      });
     } else {
       videoEl.pause();
     }
-  }, [isPlaying, playbackRate, project?.videoUrl]);
+  }, [isPlaying, isMuted, playbackRate, project?.id, project?.videoUrl]);
 
   if (!project) return null;
 
+  const effectiveDuration =
+    project.videoUrl && videoDuration && Number.isFinite(videoDuration)
+      ? videoDuration
+      : project.durationSec;
   const activeChapter = getActiveChapter(project.chapters, currentSec);
   const progressPercent =
-    project.durationSec > 0 ? Math.min(100, (currentSec / project.durationSec) * 100) : 0;
+    effectiveDuration > 0 ? Math.min(100, (currentSec / effectiveDuration) * 100) : 0;
 
   const motionClass =
     !isPlaying
@@ -180,16 +200,25 @@ export function VideoPlayerModal({
           </div>
         </div>
 
-        {/* Cinema Viewport */}
-        <div className="relative bg-[#0B1F33] aspect-video max-h-[52vh] w-full overflow-hidden shrink-0">
+        {/* Cinema Viewport (unobstructed frame) */}
+        <div className="relative bg-[#0B1F33] aspect-video max-h-[48vh] w-full overflow-hidden shrink-0">
           {project.videoUrl ? (
             <video
+              key={project.id}
               ref={videoRef}
               src={project.videoUrl}
-              poster={project.thumbnail}
               playsInline
+              muted={isMuted}
+              onClick={() => setIsPlaying((prev) => !prev)}
+              onLoadedMetadata={(e) => {
+                const dur = e.currentTarget.duration;
+                if (Number.isFinite(dur) && dur > 0) {
+                  setVideoDuration(dur);
+                }
+              }}
               onTimeUpdate={(e) => setCurrentSec(e.currentTarget.currentTime)}
-              className="w-full h-full object-contain bg-black"
+              onEnded={() => setIsPlaying(false)}
+              className="w-full h-full object-contain bg-[#0B1F33] cursor-pointer"
             />
           ) : (
             <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
@@ -246,9 +275,10 @@ export function VideoPlayerModal({
               )}
             </div>
           )}
+        </div>
 
-          {/* Player Controls Bar */}
-          <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0B1F33]/95 via-[#0B1F33]/80 to-transparent px-4 sm:px-6 pt-8 pb-4">
+        {/* Dedicated Player Controls Bar (below video so no video text is covered) */}
+        <div className="bg-[#0B1F33] border-t border-white/10 px-4 sm:px-6 py-3 shrink-0">
             {/* Timeline Scrubber */}
             <div className="relative flex items-center mb-3">
               <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
@@ -260,7 +290,7 @@ export function VideoPlayerModal({
               <input
                 type="range"
                 min={0}
-                max={project.durationSec}
+                max={Math.max(1, Math.floor(effectiveDuration))}
                 step={1}
                 value={Math.floor(currentSec)}
                 onChange={(e) => handleSeek(Number(e.target.value))}
@@ -297,12 +327,25 @@ export function VideoPlayerModal({
                 </button>
 
                 <span className="text-xs font-mono tabular-nums text-[#D9E2EC] ml-1">
-                  {formatTimecode(currentSec)} / {formatTimecode(project.durationSec)}
+                  {formatTimecode(currentSec)} / {formatTimecode(effectiveDuration)}
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                {!project.videoUrl && (
+                {project.videoUrl ? (
+                  <button
+                    type="button"
+                    onClick={() => setIsMuted((prev) => !prev)}
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    className="w-10 h-10 inline-flex items-center justify-center rounded-md bg-white/12 hover:bg-white/20 transition-colors"
+                  >
+                    {isMuted ? (
+                      <VolumeX className="w-4 h-4" />
+                    ) : (
+                      <Volume2 className="w-4 h-4" />
+                    )}
+                  </button>
+                ) : (
                   <button
                     type="button"
                     onClick={() => setPreviewRawLog((prev) => !prev)}
@@ -327,7 +370,6 @@ export function VideoPlayerModal({
                 </button>
               </div>
             </div>
-          </div>
         </div>
 
         {/* Chapters & Project Details */}

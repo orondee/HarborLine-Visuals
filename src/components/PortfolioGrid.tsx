@@ -90,19 +90,30 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                 type="button"
                 onClick={() => onOpenProject(project)}
                 aria-label={`Play video: ${project.title}`}
-                className="relative block w-full aspect-[16/10] overflow-hidden bg-[#102A43] text-left focus-visible:outline-offset-[-2px]"
+                className="relative block w-full aspect-video overflow-hidden bg-[#0B1F33] text-left focus-visible:outline-offset-[-2px]"
               >
-                <MediaImage
-                  src={project.thumbnail}
-                  alt={`${project.title} — ${project.category} real estate video thumbnail`}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  fallbackTitle={project.title}
-                />
+                {project.videoUrl ? (
+                  <video
+                    src={`${project.videoUrl}#t=1`}
+                    preload="metadata"
+                    muted
+                    playsInline
+                    aria-hidden="true"
+                    className="w-full h-full object-contain bg-[#0B1F33] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <MediaImage
+                    src={project.thumbnail}
+                    alt={`${project.title} — ${project.category} real estate video thumbnail`}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    fallbackTitle={project.title}
+                  />
+                )}
 
                 {/* Measured Dark Scrim for Play Button & Duration Contrast */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/75 via-[#0B1F33]/20 to-transparent transition-opacity duration-200 group-hover:from-[#0B1F33]/85"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/75 via-[#0B1F33]/15 to-transparent transition-opacity duration-200 group-hover:from-[#0B1F33]/85"
                 />
 
                 {/* Centered Play Control */}

@@ -42,8 +42,24 @@ test('formatTimecode formats zero, single-digit, and multi-minute durations clea
   assert.equal(formatTimecode(128.9), '02:08');
 });
 
+test('uploaded videos are registered in Modern Residential and Short-Form Ads with matching durations', () => {
+  const modern = PORTFOLIO_PROJECTS.find((p) => p.id === 'modern-living-showcase');
+  assert.ok(modern);
+  assert.equal(modern.videoUrl, '/assets/aistudio/HarborLine_45s_Clean_End_29e0be54.mp4');
+  assert.equal(modern.durationSec, 45);
+  assert.equal(modern.aspectRatio, '16:9');
+
+  const reel = PORTFOLIO_PROJECTS.find((p) => p.id === 'harborline-property-reel');
+  assert.ok(reel);
+  assert.equal(reel.videoUrl, '/assets/aistudio/HarborLine_Modern_Blue_Greener_Grass_3c843535.mp4');
+  assert.equal(reel.durationSec, 35);
+  assert.equal(reel.aspectRatio, '9:16');
+});
+
 test('getActiveChapter resolves chapter transitions accurately', () => {
-  const chapters = PORTFOLIO_PROJECTS[0].chapters;
+  const bayview = PORTFOLIO_PROJECTS.find((p) => p.id === 'bayview-bluff-estate');
+  assert.ok(bayview);
+  const chapters = bayview.chapters;
   assert.equal(getActiveChapter(chapters, 0).id, 'ch-1');
   assert.equal(getActiveChapter(chapters, 35).id, 'ch-1');
   assert.equal(getActiveChapter(chapters, 36).id, 'ch-2');
