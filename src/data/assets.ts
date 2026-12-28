@@ -9,3 +9,5 @@ export const SITE_IMAGES = {
   penthouseReel: `${assetBase}property_vertical_reel_1797282624722.jpg`,
   studioGrading: `${assetBase}studio_color_grading_1797282625559.jpg`,
 } as const;
+
+export const PRICING_SHEET_IMAGE = `${BASE_URL}assets/aistudio/IMG_7743_6a4a1f04.PNG`;

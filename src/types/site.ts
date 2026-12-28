@@ -1,4 +1,4 @@
-export type PageRoute = 'home' | 'services' | 'portfolio' | 'about' | 'contact';
+export type PageRoute = 'home' | 'services' | 'portfolio' | 'pricing' | 'about' | 'contact';
 
 export type PortfolioCategory =
   | 'All'

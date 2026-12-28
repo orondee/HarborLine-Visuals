@@ -9,9 +9,17 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { PortfolioPage } from './pages/PortfolioPage';
+import { PricingPage } from './pages/PricingPage';
 import { ServicesPage } from './pages/ServicesPage';
 
-const VALID_ROUTES: PageRoute[] = ['home', 'services', 'portfolio', 'about', 'contact'];
+const VALID_ROUTES: PageRoute[] = [
+  'home',
+  'services',
+  'portfolio',
+  'pricing',
+  'about',
+  'contact',
+];
 
 function resolveInitialRoute(): PageRoute {
   if (typeof window === 'undefined') return 'home';
@@ -109,6 +117,13 @@ export default function App() {
         {activePage === 'portfolio' && (
           <PortfolioPage
             onOpenProject={setActiveVideoProject}
+            onStartProject={() => navigateTo('contact')}
+          />
+        )}
+
+        {activePage === 'pricing' && (
+          <PricingPage
+            onSelectPackage={handleInquireService}
             onStartProject={() => navigateTo('contact')}
           />
         )}

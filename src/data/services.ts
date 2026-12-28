@@ -203,7 +203,63 @@ export const WORKFLOW_STEPS = [
   },
 ] as const;
 
+export const PRICING_SPECIAL = {
+  label: 'First-Time Customer Special',
+  price: '$60',
+  subtitle: 'Your first reel',
+  projectTypeValue: 'First-Time Customer Special ($60)',
+} as const;
+
+export const PRICING_INDIVIDUAL_SERVICES = [
+  {
+    name: 'Standard 30-second reel',
+    price: '$80',
+    projectTypeValue: 'Standard 30-second reel ($80)',
+  },
+  {
+    name: 'Branded and unbranded versions',
+    price: '$90',
+    projectTypeValue: 'Branded and unbranded versions ($90)',
+  },
+  {
+    name: 'Luxury coastal property reel',
+    price: '$120',
+    projectTypeValue: 'Luxury coastal property reel ($120)',
+  },
+  {
+    name: 'Day-to-night transformation',
+    price: '+$25',
+    projectTypeValue: 'Day-to-night transformation (+$25 add-on)',
+  },
+] as const;
+
+export const PRICING_BUNDLES = [
+  {
+    id: 'bundle-3',
+    name: '3-Reel Bundle',
+    price: '$220',
+    savings: 'Save $20 vs. individual standard reels',
+    featured: false,
+    projectTypeValue: '3-Reel Bundle ($220)',
+  },
+  {
+    id: 'bundle-5',
+    name: '5-Reel Bundle',
+    price: '$350',
+    savings: 'Save $50 vs. individual standard reels',
+    featured: true,
+    projectTypeValue: '5-Reel Bundle ($350)',
+  },
+] as const;
+
 export const PROJECT_TYPE_OPTIONS = [
+  'First-Time Customer Special ($60)',
+  'Standard 30-second reel ($80)',
+  'Branded and unbranded versions ($90)',
+  'Luxury coastal property reel ($120)',
+  'Day-to-night transformation (+$25 add-on)',
+  '3-Reel Bundle ($220)',
+  '5-Reel Bundle ($350)',
   'Standard Property Walkthrough Editing',
   'Luxury Real Estate Video Editing',
   'Social Media Property Reels',

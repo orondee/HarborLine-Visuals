@@ -12,6 +12,7 @@ const NAV_ITEMS: { label: string; page: PageRoute }[] = [
   { label: 'Home', page: 'home' },
   { label: 'Services', page: 'services' },
   { label: 'Portfolio', page: 'portfolio' },
+  { label: 'Pricing', page: 'pricing' },
   { label: 'About Us', page: 'about' },
   { label: 'Contact', page: 'contact' },
 ];
@@ -68,7 +69,7 @@ export function Navbar({ activePage, onNavigate, onRequestQuote }: NavbarProps) 
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7"
+          className="hidden md:flex items-center gap-6"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activePage === item.page;

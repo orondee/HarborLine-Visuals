@@ -61,6 +61,7 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
                   ['Home', 'home'],
                   ['Services', 'services'],
                   ['Portfolio', 'portfolio'],
+                  ['Pricing', 'pricing'],
                   ['About Us', 'about'],
                   ['Contact', 'contact'],
                 ] as [string, PageRoute][]
