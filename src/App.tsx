@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { PORTFOLIO_PROJECTS } from './data/portfolio';
+import { testConnection } from './firebase';
 import type { PageRoute, PortfolioProject } from './types/site';
 import { getAdjacentProject } from './utils/portfolio';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { VideoPlayerModal } from './components/VideoPlayerModal';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
+import { InboxPage } from './pages/InboxPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { PricingPage } from './pages/PricingPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -19,6 +22,7 @@ const VALID_ROUTES: PageRoute[] = [
   'pricing',
   'about',
   'contact',
+  'inbox',
 ];
 
 function resolveInitialRoute(): PageRoute {
@@ -49,6 +53,11 @@ export default function App() {
   const [preselectedProjectType, setPreselectedProjectType] = useState<string | undefined>(
     undefined
   );
+
+  // Validate Firestore connectivity once at startup
+  useEffect(() => {
+    void testConnection();
+  }, []);
 
   // Sync browser hash navigation (back/forward buttons)
   useEffect(() => {
@@ -91,7 +100,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#202B35]">
+    <ErrorBoundary>
+      <div className="min-h-screen flex flex-col bg-white text-[#202B35]">
       <Navbar
         activePage={activePage}
         onNavigate={navigateTo}
@@ -138,6 +148,8 @@ export default function App() {
         {activePage === 'contact' && (
           <ContactPage preselectedProjectType={preselectedProjectType} />
         )}
+
+        {activePage === 'inbox' && <InboxPage />}
       </main>
 
       <Footer
@@ -151,6 +163,7 @@ export default function App() {
         onSelectProject={handleSelectAdjacentVideo}
         onInquireSimilar={handleInquireSimilarProject}
       />
-    </div>
+      </div>
+    </ErrorBoundary>
   );
 }

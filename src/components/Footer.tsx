@@ -46,9 +46,9 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
               <span>HarborLine Visuals</span>
             </a>
             <p className="text-sm text-[#BCCCDC] leading-relaxed max-w-sm">
-              Dedicated real estate video editing studio partnering with luxury agents,
-              architectural photographers, videographers, and brokerages to deliver
-              cinema-grade property films.
+              Dedicated real estate video editing studio turning listing photos, phone clips,
+              and camera footage into polished property films for agents, photographers, and
+              brokerages.
             </p>
           </div>
 
@@ -64,6 +64,7 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
                   ['Pricing', 'pricing'],
                   ['About Us', 'about'],
                   ['Contact', 'contact'],
+                  ['Studio Inbox', 'inbox'],
                 ] as [string, PageRoute][]
               ).map(([label, page]) => (
                 <li key={page}>

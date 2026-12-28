@@ -8,7 +8,7 @@ export const HOME_SERVICE_PREVIEWS: ServicePreviewItem[] = [
     title: 'Real Estate Video Editing',
     projectTypeValue: 'Luxury Real Estate Video Editing',
     shortDescription:
-      'Refined property walkthrough edits engineered to communicate architectural scale, natural flow, and timeless appeal.',
+      'Refined property walkthrough edits crafted from phone clips, listing photos, or camera footage to showcase scale, flow, and timeless appeal.',
     features: [
       'Cinematic property walkthroughs',
       'Professional transitions',
@@ -24,7 +24,7 @@ export const HOME_SERVICE_PREVIEWS: ServicePreviewItem[] = [
     title: 'Social Media Content',
     projectTypeValue: 'Social Media Property Reels',
     shortDescription:
-      'Vertical short-form edits paced for immediate viewer retention while maintaining an elevated luxury brand presence.',
+      'Vertical short-form edits turned from phone videos, photos, or walkthrough clips for strong retention and an elevated brand look.',
     features: [
       'Instagram Reels',
       'TikTok property videos',
@@ -40,7 +40,7 @@ export const HOME_SERVICE_PREVIEWS: ServicePreviewItem[] = [
     title: 'Custom Video Projects',
     projectTypeValue: 'Custom Editing Packages',
     shortDescription:
-      'Tailored post-production solutions for signature estates, brokerage campaigns, and ongoing volume editing partnerships.',
+      'Tailored post-production for signature estates, photo-to-video showcases, brokerage campaigns, and ongoing editing partnerships.',
     features: [
       'Luxury property showcases',
       'Promotional videos',
@@ -59,10 +59,10 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
     title: 'Standard Property Walkthrough Editing',
     subtitle: 'Clean, architectural listing films ready for MLS and brokerage portals',
     description:
-      'Designed for residential agents, property photographers, and production teams who need dependable, refined walkthrough edits on every listing. We assemble your gimbal, tripod, and aerial clips into a fluid architectural story with balanced exposure, true-to-life white balance, and seamless pacing.',
+      'Designed for residential agents, property photographers, and production teams who need dependable, refined walkthrough edits on every listing. We assemble your phone clips, listing photos, gimbal, tripod, or aerial footage into a fluid architectural story with balanced exposure, true-to-life white balance, and seamless pacing.',
     deliverables: [
       'Structured room-to-room narrative flow and clip curation',
-      'Exposure balancing, color correction, and lens distortion cleanup',
+      'Photo motion integration, exposure balancing, color correction, and lens cleanup',
       'Optical stabilization and clean, non-distracting transitions',
       'Licensed background music synchronized to scene changes',
       'Branded and unbranded MLS-ready 4K / 1080p master exports',
@@ -79,10 +79,10 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
     title: 'Luxury Real Estate Video Editing',
     subtitle: 'Bespoke architectural cinema for premier estates and waterfront properties',
     description:
-      'High-value properties demand unhurried, deliberate storytelling. Our senior editors craft signature listing films from raw LOG, 10-bit, or multi-camera cinema footage—combining precision film color grading, subtle speed ramping, custom architectural typography, and layered sound design.',
+      'High-value properties demand unhurried, deliberate storytelling. Our editors craft signature listing films from phone HDR/ProRes, high-resolution photos, or raw LOG and multi-camera cinema footage—combining precision color grading, subtle speed ramping, custom architectural typography, and layered sound design.',
     deliverables: [
-      'Dedicated film-grade color pipeline for LOG / RAW camera profiles',
-      'Multi-camera matching across cinema bodies, drones, and FPV',
+      'Dedicated color grading pipeline for phone HDR/ProRes, photos, and LOG/RAW files',
+      'Multi-source matching across phones, cameras, drones, and FPV',
       'Layered sound design including subtle ambient foley and mastered score',
       'Minimalist bespoke opening titles and architectural lower-thirds',
       'Direct editorial revision round with frame-accurate review links',
@@ -99,9 +99,9 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
     title: 'Social Media Property Reels',
     subtitle: 'Vertical 9:16 edits crafted for Instagram Reels, TikTok, and YouTube Shorts',
     description:
-      'Turn horizontal or vertical listing footage into sharp, scroll-stopping short-form videos without resorting to loud templates. We design clean hooks, rhythmic beat-matched cuts, and refined on-screen typography framed inside social safe zones so every listing looks unmistakably premium on mobile.',
+      'Turn vertical phone clips, listing photos, or horizontal walkthrough footage into sharp, scroll-stopping short-form videos without loud templates. We design clean hooks, rhythmic beat-matched cuts, and refined on-screen typography framed inside social safe zones so every listing looks unmistakably premium on mobile.',
     deliverables: [
-      'Native 9:16 reframing optimized for Instagram, TikTok, and Shorts',
+      'Native 9:16 reframing from phone, photo, or widescreen camera footage',
       'High-retention 2-second visual opening hooks and precision speed ramps',
       'Clean architectural captions, property specs, and agent branding',
       'Audio mixing for trending or licensed instrumental tracks',
@@ -119,7 +119,7 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
     title: 'Promotional Property Videos',
     subtitle: 'Brand films, commercial leasing showcases, and new-development launches',
     description:
-      'Position commercial assets, architectural developments, or real estate teams with persuasive promotional films. We blend property footage, lifestyle b-roll, agent or developer interviews, and clean motion graphics into a clear visual pitch designed to win listings and close buyers.',
+      'Position commercial assets, architectural developments, or real estate teams with persuasive promotional films. We blend listing photos, phone or camera footage, lifestyle b-roll, agent or developer interviews, and clean motion graphics into a clear visual pitch designed to win listings and close buyers.',
     deliverables: [
       'Story-driven assembly integrating interviews, voiceovers, and property b-roll',
       'Clean motion graphics for site plans, neighborhood highlights, and specs',
@@ -142,7 +142,7 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
       'If you shoot multiple properties each week or require tailored deliverables across horizontal walkthroughs, vertical reels, and teaser cuts, we build a custom editing partnership around your exact LUTs, pacing preferences, music library, and delivery workflow.',
     deliverables: [
       'Dedicated editing workflow matched to your studio style guide',
-      'Combined walkthrough, drone-only, and social reel bundle exports',
+      'Combined walkthrough, photo-highlight, drone-only, and social reel bundle exports',
       'Streamlined cloud transfer intake and organized master archives',
       'Priority queue scheduling for recurring monthly volume',
       'Transparent custom quote structured around your exact project scope',
@@ -160,7 +160,7 @@ export const WHY_CHOOSE_BENEFITS = [
     number: '01',
     title: 'Attention to Detail',
     description:
-      'Every frame is carefully edited to showcase the property—from balanced highlights in sunlit windows to smooth camera rhythm and clean vertical lines.',
+      'Every photo and video clip is carefully edited to showcase the property—from balanced highlights in sunlit windows to smooth camera rhythm and clean vertical lines.',
   },
   {
     number: '02',
@@ -185,9 +185,9 @@ export const WHY_CHOOSE_BENEFITS = [
 export const WORKFLOW_STEPS = [
   {
     step: '01',
-    title: 'Share Your Raw Footage',
+    title: 'Share Your Photos & Footage',
     description:
-      'Send your camera, drone, and gimbal files via your preferred cloud link along with any property highlights or brand preferences.',
+      'Send your listing photos, phone video clips, or camera and drone files via cloud link (iCloud, Drive, Dropbox, or WeTransfer) along with any property highlights or brand preferences.',
   },
   {
     step: '02',

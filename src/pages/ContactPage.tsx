@@ -1,18 +1,45 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, CheckCircle2, Copy, Mail } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  Film,
+  Image as ImageIcon,
+  Link2,
+  Mail,
+  Upload,
+  X,
+} from 'lucide-react';
 import { PROJECT_TYPE_OPTIONS } from '../data/services';
+import { submitInquiryToCloud } from '../services/inquiryService';
 import type {
   InquiryFormData,
+  InquiryMediaKind,
   InquirySubmission,
   InquiryValidationErrors,
 } from '../types/site';
 import {
+  ACCEPTED_MEDIA_INPUT,
+  classifyMediaFile,
   createInquiryRecord,
+  formatFileSize,
   hasValidationErrors,
   loadStoredInquiries,
+  MAX_ATTACHMENTS,
   saveStoredInquiry,
+  toAttachmentMeta,
   validateInquiry,
+  validateMediaFiles,
 } from '../utils/inquiryValidation';
+
+interface SelectedMediaItem {
+  id: string;
+  file: File;
+  kind: InquiryMediaKind;
+  previewUrl: string;
+}
 
 interface ContactPageProps {
   preselectedProjectType?: string;
@@ -25,18 +52,37 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
     fullName: '',
     email: '',
     companyName: '',
+    propertyAddress: '',
     projectType: preselectedProjectType || PROJECT_TYPE_OPTIONS[0],
+    footageLink: '',
     projectDescription: '',
     additionalInfo: '',
   });
   const [errors, setErrors] = useState<InquiryValidationErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRecord, setSubmittedRecord] = useState<InquirySubmission | null>(null);
   const [recentInquiries, setRecentInquiries] = useState<InquirySubmission[]>(() =>
     loadStoredInquiries()
   );
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [selectedMedia, setSelectedMedia] = useState<SelectedMediaItem[]>([]);
+  const [mediaErrors, setMediaErrors] = useState<string[]>([]);
+  const [isDraggingOver, setIsDraggingOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const selectedMediaRef = useRef<SelectedMediaItem[]>([]);
 
-  // Sync preselected project type when user arrives from a Service card or Video Player
+  selectedMediaRef.current = selectedMedia;
+
+  useEffect(() => {
+    return () => {
+      selectedMediaRef.current.forEach((item) => {
+        URL.revokeObjectURL(item.previewUrl);
+      });
+    };
+  }, []);
+
+  // Sync preselected project type when user arrives from a Service card, Pricing card, or Video Player
   useEffect(() => {
     if (preselectedProjectType) {
       setFormData((prev) => ({
@@ -58,29 +104,124 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
     }
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const addIncomingFiles = (fileList: FileList | File[]) => {
+    const incoming = Array.from(fileList);
+    if (incoming.length === 0) return;
+
+    const { acceptedIndices, errors: nextErrors } = validateMediaFiles(
+      incoming,
+      selectedMedia.length
+    );
+
+    setMediaErrors(nextErrors);
+
+    if (acceptedIndices.length > 0) {
+      const additions: SelectedMediaItem[] = acceptedIndices.map((idx, offset) => {
+        const file = incoming[idx];
+        const kind = classifyMediaFile(file) ?? 'image';
+        return {
+          id: `media_${Date.now()}_${offset}_${Math.random().toString(36).slice(2, 7)}`,
+          file,
+          kind,
+          previewUrl: URL.createObjectURL(file),
+        };
+      });
+      setSelectedMedia((prev) => [...prev, ...additions]);
+    }
+  };
+
+  const handleFileInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+      addIncomingFiles(event.target.files);
+    }
+    event.target.value = '';
+  };
+
+  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
+    event.stopPropagation();
+    setIsDraggingOver(false);
+    if (event.dataTransfer.files && event.dataTransfer.files.length > 0) {
+      addIncomingFiles(event.dataTransfer.files);
+    }
+  };
+
+  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!isDraggingOver) {
+      setIsDraggingOver(true);
+    }
+  };
+
+  const handleDragLeave = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setIsDraggingOver(false);
+    }
+  };
+
+  const handleRemoveMedia = (id: string) => {
+    setSelectedMedia((prev) => {
+      const target = prev.find((item) => item.id === id);
+      if (target) {
+        URL.revokeObjectURL(target.previewUrl);
+      }
+      return prev.filter((item) => item.id !== id);
+    });
+    setMediaErrors([]);
+  };
+
+  const handleClearAllMedia = () => {
+    selectedMedia.forEach((item) => {
+      URL.revokeObjectURL(item.previewUrl);
+    });
+    setSelectedMedia([]);
+    setMediaErrors([]);
+  };
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setSubmitError(null);
     const validationErrors = validateInquiry(formData);
     if (hasValidationErrors(validationErrors)) {
       setErrors(validationErrors);
       return;
     }
 
-    const record = createInquiryRecord(formData);
-    const updatedList = saveStoredInquiry(record);
-    setRecentInquiries(updatedList);
-    setSubmittedRecord(record);
-    setErrors({});
-    setFormData({
-      fullName: '',
-      email: '',
-      companyName: '',
-      projectType: preselectedProjectType || PROJECT_TYPE_OPTIONS[0],
-      projectDescription: '',
-      additionalInfo: '',
-    });
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 180, behavior: 'smooth' });
+    const attachmentMeta = selectedMedia.map((item) =>
+      toAttachmentMeta(item.file, item.id)
+    );
+    const record = createInquiryRecord(formData, new Date(), attachmentMeta);
+
+    setIsSubmitting(true);
+    try {
+      await submitInquiryToCloud(record);
+      const updatedList = saveStoredInquiry(record);
+      setRecentInquiries(updatedList);
+      setSubmittedRecord(record);
+      setErrors({});
+      handleClearAllMedia();
+      setFormData({
+        fullName: '',
+        email: '',
+        companyName: '',
+        propertyAddress: '',
+        projectType: preselectedProjectType || PROJECT_TYPE_OPTIONS[0],
+        footageLink: '',
+        projectDescription: '',
+        additionalInfo: '',
+      });
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      }
+    } catch {
+      setSubmitError(
+        `We couldn't submit your inquiry right now. Please check your connection and try again, or email us directly at ${STUDIO_EMAIL}.`
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -103,8 +244,9 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
               Request a Custom Project Quote.
             </h1>
             <p className="text-base sm:text-lg text-[#202B35]/80 leading-relaxed">
-              Tell us about your listing, footage volume, and timeline. Our studio team will
-              respond with a clear project plan and tailored quote.
+              Send your listing details, phone or camera footage link, and timeline. Every
+              submission goes straight to our editing desk so multiple agents and teams can
+              coordinate seamlessly.
             </p>
           </div>
         </div>
@@ -120,7 +262,7 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                 Direct Studio Contact
               </h2>
               <p className="text-sm text-[#202B35]/80 leading-relaxed">
-                Prefer to email your project brief or raw footage link directly? Reach our
+                Prefer to email your project brief or a shared folder link directly? Reach our
                 post-production desk below.
               </p>
 
@@ -245,10 +387,13 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                       Inquiry Received
                     </h2>
                     <p className="text-sm text-[#202B35]/85 leading-relaxed">
-                      Thank you, {submittedRecord.fullName}. We have logged your project details
-                      for <span className="font-semibold text-[#102A43]">{submittedRecord.projectType}</span>{' '}
-                      and will follow up at <span className="font-medium">{submittedRecord.email}</span>{' '}
-                      with next steps and a custom quote.
+                      Thank you, {submittedRecord.fullName}. Your project details for{' '}
+                      <span className="font-semibold text-[#102A43]">
+                        {submittedRecord.projectType}
+                      </span>{' '}
+                      have been delivered to our studio inbox. We will follow up at{' '}
+                      <span className="font-medium">{submittedRecord.email}</span> with next
+                      steps and a tailored quote.
                     </p>
                   </div>
                 </div>
@@ -267,12 +412,83 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                       {submittedRecord.projectType}
                     </dd>
                   </div>
+                  {submittedRecord.propertyAddress && (
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-[#627D98]">Property Address</dt>
+                      <dd className="font-medium text-[#102A43] mt-0.5">
+                        {submittedRecord.propertyAddress}
+                      </dd>
+                    </div>
+                  )}
+                  {submittedRecord.footageLink && (
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-[#627D98]">Shared Footage Link</dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={submittedRecord.footageLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-medium text-[#102A43] underline underline-offset-4 hover:text-[#627D98] break-all"
+                        >
+                          <span>{submittedRecord.footageLink}</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      </dd>
+                    </div>
+                  )}
                   <div className="sm:col-span-2">
                     <dt className="text-xs text-[#627D98]">Project Summary</dt>
                     <dd className="text-[#202B35] mt-0.5 leading-relaxed">
                       {submittedRecord.projectDescription}
                     </dd>
                   </div>
+                  {submittedRecord.attachments && submittedRecord.attachments.length > 0 && (
+                    <div className="sm:col-span-2 pt-3 border-t border-[#DCE3EA]">
+                      <dt className="text-xs text-[#627D98]">
+                        Selected File Details ({submittedRecord.attachments.length})
+                      </dt>
+                      <dd className="mt-2 space-y-1.5">
+                        {submittedRecord.attachments.map((file) => (
+                          <div
+                            key={file.id}
+                            className="flex items-center justify-between gap-3 py-1.5 px-3 rounded bg-white border border-[#DCE3EA] text-xs"
+                          >
+                            <span className="flex items-center gap-2 min-w-0">
+                              {file.kind === 'video' ? (
+                                <Film
+                                  className="w-3.5 h-3.5 text-[#102A43] shrink-0"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <ImageIcon
+                                  className="w-3.5 h-3.5 text-[#102A43] shrink-0"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span className="font-medium text-[#102A43] truncate">
+                                {file.name}
+                              </span>
+                            </span>
+                            <span className="text-[#627D98] font-mono tabular-nums shrink-0">
+                              {file.kind === 'video' ? 'Video' : 'Photo'} ·{' '}
+                              {formatFileSize(file.sizeBytes)}
+                            </span>
+                          </div>
+                        ))}
+                        <p className="text-[11px] text-[#627D98] pt-1 leading-relaxed">
+                          If you did not include a cloud folder link above, please email your
+                          original photo and video files to{' '}
+                          <a
+                            href={`mailto:${STUDIO_EMAIL}`}
+                            className="underline hover:text-[#102A43]"
+                          >
+                            {STUDIO_EMAIL}
+                          </a>{' '}
+                          referencing {submittedRecord.referenceCode}.
+                        </p>
+                      </dd>
+                    </div>
+                  )}
                 </dl>
 
                 <div className="pt-2">
@@ -299,6 +515,15 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                     Fields marked with <span className="text-[#102A43]">*</span> are required.
                   </p>
                 </div>
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800 leading-relaxed"
+                  >
+                    {submitError}
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Full Name */}
@@ -373,7 +598,7 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                       htmlFor="contact-company"
                       className="block text-sm font-medium text-[#102A43]"
                     >
-                      Business / Company Name
+                      Business / Brokerage Name
                     </label>
                     <input
                       id="contact-company"
@@ -420,6 +645,80 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                     {errors.projectType && (
                       <p id="error-project-type" role="alert" className="text-xs text-red-700">
                         {errors.projectType}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Property Address + Cloud Footage Link */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="contact-property-address"
+                      className="block text-sm font-medium text-[#102A43]"
+                    >
+                      Property Address{' '}
+                      <span className="text-[#627D98] font-normal">(Optional)</span>
+                    </label>
+                    <input
+                      id="contact-property-address"
+                      name="propertyAddress"
+                      type="text"
+                      value={formData.propertyAddress}
+                      onChange={(e) => handleFieldChange('propertyAddress', e.target.value)}
+                      placeholder="e.g. 420 Harbor Bluff Dr, Newport Beach"
+                      aria-invalid={Boolean(errors.propertyAddress)}
+                      className={`w-full px-4 py-3 text-sm rounded-md border bg-white text-[#202B35] placeholder:text-[#627D98]/60 transition-colors ${
+                        errors.propertyAddress
+                          ? 'border-red-600 focus:border-red-600'
+                          : 'border-[#DCE3EA] focus:border-[#102A43]'
+                      }`}
+                    />
+                    {errors.propertyAddress && (
+                      <p role="alert" className="text-xs text-red-700">
+                        {errors.propertyAddress}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="contact-footage-link"
+                      className="block text-sm font-medium text-[#102A43]"
+                    >
+                      Cloud Footage Link{' '}
+                      <span className="text-[#627D98] font-normal">(Recommended)</span>
+                    </label>
+                    <div className="relative">
+                      <Link2
+                        className="w-4 h-4 text-[#627D98] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                        aria-hidden="true"
+                      />
+                      <input
+                        id="contact-footage-link"
+                        name="footageLink"
+                        type="url"
+                        value={formData.footageLink}
+                        onChange={(e) => handleFieldChange('footageLink', e.target.value)}
+                        placeholder="https://icloud.com, Drive, Dropbox, or WeTransfer"
+                        aria-invalid={Boolean(errors.footageLink)}
+                        aria-describedby={
+                          errors.footageLink ? 'error-footage-link' : 'help-footage-link'
+                        }
+                        className={`w-full pl-10 pr-4 py-3 text-sm rounded-md border bg-white text-[#202B35] placeholder:text-[#627D98]/60 transition-colors ${
+                          errors.footageLink
+                            ? 'border-red-600 focus:border-red-600'
+                            : 'border-[#DCE3EA] focus:border-[#102A43]'
+                        }`}
+                      />
+                    </div>
+                    {errors.footageLink ? (
+                      <p id="error-footage-link" role="alert" className="text-xs text-red-700">
+                        {errors.footageLink}
+                      </p>
+                    ) : (
+                      <p id="help-footage-link" className="text-[11px] text-[#627D98]">
+                        Best way to share full-resolution phone or camera video folders.
                       </p>
                     )}
                   </div>
@@ -472,9 +771,161 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                     rows={3}
                     value={formData.additionalInfo}
                     onChange={(e) => handleFieldChange('additionalInfo', e.target.value)}
-                    placeholder="Optional: camera format (LOG/RAW), cloud footage link, music style preferences, or monthly listing volume."
+                    placeholder="Optional: shooting device (phone, camera, drone, or LOG/RAW), music preferences, branding notes, or monthly listing volume."
                     className="w-full px-4 py-3 text-sm rounded-md border border-[#DCE3EA] bg-white text-[#202B35] placeholder:text-[#627D98]/60 focus:border-[#102A43] transition-colors resize-y"
                   />
+                </div>
+
+                {/* Photos & Videos Upload */}
+                <div className="space-y-3">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <label
+                      htmlFor="contact-media-upload"
+                      className="block text-sm font-medium text-[#102A43]"
+                    >
+                      Photos &amp; Videos{' '}
+                      <span className="text-[#627D98] font-normal">(Optional)</span>
+                    </label>
+                    {selectedMedia.length > 0 && (
+                      <div className="flex items-center gap-3 text-xs text-[#627D98]">
+                        <span className="tabular-nums">
+                          {selectedMedia.length} of {MAX_ATTACHMENTS} selected
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleClearAllMedia}
+                          className="font-medium text-[#102A43] hover:text-[#627D98] transition-colors"
+                        >
+                          Clear all
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <div
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                    className={`rounded-md border border-dashed p-6 transition-colors ${
+                      isDraggingOver
+                        ? 'border-[#102A43] bg-[#E8EEF4]'
+                        : 'border-[#C7D2DE] bg-[#F3F5F7]/70'
+                    }`}
+                  >
+                    <input
+                      ref={fileInputRef}
+                      id="contact-media-upload"
+                      name="mediaAttachments"
+                      type="file"
+                      multiple
+                      accept={ACCEPTED_MEDIA_INPUT}
+                      onChange={handleFileInputChange}
+                      className="sr-only"
+                      aria-describedby="contact-media-help"
+                    />
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-start gap-3">
+                        <Upload
+                          className="w-5 h-5 text-[#102A43] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <div className="space-y-1">
+                          <p className="text-sm font-medium text-[#102A43]">
+                            Preview listing photos or video clips from your phone or computer
+                          </p>
+                          <p
+                            id="contact-media-help"
+                            className="text-xs text-[#627D98] leading-relaxed"
+                          >
+                            HEIC, JPG, PNG, WEBP up to 25 MB · MOV, MP4, WEBM up to 250 MB · Up to{' '}
+                            {MAX_ATTACHMENTS} files
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        disabled={selectedMedia.length >= MAX_ATTACHMENTS}
+                        className="px-4 py-2.5 text-xs font-semibold text-[#102A43] bg-white border border-[#102A43]/25 rounded-md hover:border-[#102A43] hover:bg-[#102A43] hover:text-white transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        Add Photos or Videos
+                      </button>
+                    </div>
+                  </div>
+
+                  {mediaErrors.length > 0 && (
+                    <div
+                      role="alert"
+                      data-testid="media-upload-error"
+                      className="rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-800 space-y-1"
+                    >
+                      {mediaErrors.map((err, idx) => (
+                        <p key={`${idx}_${err}`}>{err}</p>
+                      ))}
+                    </div>
+                  )}
+
+                  {selectedMedia.length > 0 && (
+                    <ul
+                      data-testid="selected-media-list"
+                      className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                    >
+                      {selectedMedia.map((item) => (
+                        <li
+                          key={item.id}
+                          className="flex items-center gap-3 p-2.5 rounded-md border border-[#DCE3EA] bg-white"
+                        >
+                          <div className="relative w-14 h-14 rounded overflow-hidden bg-[#0B1F33] shrink-0 flex items-center justify-center">
+                            {item.kind === 'video' ? (
+                              <>
+                                <video
+                                  src={item.previewUrl}
+                                  muted
+                                  playsInline
+                                  preload="metadata"
+                                  className="w-full h-full object-cover opacity-85"
+                                  aria-hidden="true"
+                                />
+                                <div className="absolute inset-0 flex items-center justify-center bg-[#0B1F33]/30">
+                                  <Film className="w-4 h-4 text-white" aria-hidden="true" />
+                                </div>
+                              </>
+                            ) : (
+                              <img
+                                src={item.previewUrl}
+                                alt={`Preview of ${item.file.name}`}
+                                className="w-full h-full object-cover"
+                              />
+                            )}
+                          </div>
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <p className="text-xs font-medium text-[#102A43] truncate">
+                              {item.file.name}
+                            </p>
+                            <p className="text-[11px] text-[#627D98] font-mono tabular-nums">
+                              {item.kind === 'video' ? 'Video' : 'Photo'} ·{' '}
+                              {formatFileSize(item.file.size)}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveMedia(item.id)}
+                            aria-label={`Remove ${item.file.name}`}
+                            className="p-1.5 rounded text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7] transition-colors shrink-0"
+                          >
+                            <X className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <p className="text-[11px] text-[#627D98] leading-relaxed">
+                    Supports phone libraries (including iPhone HEIC/MOV and Android photos/clips).
+                    Selected file names and sizes are sent with your inquiry to our Studio Inbox;
+                    to transfer the full-resolution media files, paste a Cloud Footage Link above
+                    or email {STUDIO_EMAIL}.
+                  </p>
                 </div>
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -483,15 +934,16 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                   </p>
                   <button
                     type="submit"
-                    className="px-8 py-3.5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap"
+                    disabled={isSubmitting}
+                    className="px-8 py-3.5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap disabled:opacity-60"
                   >
-                    Submit Inquiry
+                    {isSubmitting ? 'Submitting…' : 'Submit Inquiry'}
                   </button>
                 </div>
               </form>
             )}
 
-            {/* Saved Recent Inquiries List (only shown once user submits an inquiry) */}
+            {/* Saved Recent Inquiries List (visitor's own browser history) */}
             {recentInquiries.length > 0 && (
               <div className="pt-6 border-t border-[#DCE3EA] space-y-4">
                 <h3 className="text-sm font-semibold text-[#102A43]">
@@ -504,10 +956,18 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                       className="p-4 rounded-md bg-[#F3F5F7] border border-[#DCE3EA] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                     >
                       <div className="space-y-0.5">
-                        <p className="font-semibold text-[#102A43]">{item.projectType}</p>
+                        <p className="font-semibold text-[#102A43]">
+                          {item.projectType}
+                          {item.propertyAddress ? ` · ${item.propertyAddress}` : ''}
+                        </p>
                         <p className="text-[#627D98]">
                           {item.fullName}
                           {item.companyName ? ` · ${item.companyName}` : ''} · {item.email}
+                          {item.attachments && item.attachments.length > 0
+                            ? ` · ${item.attachments.length} ${
+                                item.attachments.length === 1 ? 'file' : 'files'
+                              } listed`
+                            : ''}
                         </p>
                       </div>
                       <span className="font-mono tabular-nums text-[#627D98] shrink-0">

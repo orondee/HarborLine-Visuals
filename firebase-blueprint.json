@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A project editing inquiry submitted by a real estate agent, photographer, videographer, or brokerage, including optional property address, cloud footage link, and bounded attachment metadata.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "description": "Human-readable studio reference code.",
+          "minLength": 13,
+          "maxLength": 20,
+          "pattern": "^HLV-[0-9]{4}-[0-9]{4}$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Submitting agent or client full name.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact email address for quote follow-up.",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Optional brokerage, studio, or agency name.",
+          "maxLength": 140
+        },
+        "propertyAddress": {
+          "type": "string",
+          "description": "Optional listing address or property label to organize multiple agent submissions.",
+          "maxLength": 200
+        },
+        "projectType": {
+          "type": "string",
+          "description": "Selected editing service or launch pricing package.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "footageLink": {
+          "type": "string",
+          "description": "Optional shared cloud folder URL (iCloud, Google Drive, Dropbox, WeTransfer, Frame.io).",
+          "maxLength": 500
+        },
+        "projectDescription": {
+          "type": "string",
+          "description": "Brief overview of listing goals, footage, and timeline.",
+          "minLength": 12,
+          "maxLength": 2500
+        },
+        "additionalInfo": {
+          "type": "string",
+          "description": "Optional notes about shooting device, music preferences, or volume.",
+          "maxLength": 1500
+        },
+        "attachments": {
+          "type": "array",
+          "description": "Bounded list (max 25) of selected photo and video metadata objects. Binary files are never stored inside Firestore documents."
+        },
+        "status": {
+          "type": "string",
+          "description": "Studio workflow status for the inquiry.",
+          "enum": ["new", "in_review", "in_progress", "delivered", "archived"]
+        },
+        "studioNotes": {
+          "type": "string",
+          "description": "Private internal studio notes editable only by authenticated administrators.",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp (request.time)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned last update timestamp (request.time)."
+        }
+      },
+      "required": [
+        "referenceCode",
+        "fullName",
+        "email",
+        "companyName",
+        "propertyAddress",
+        "projectType",
+        "footageLink",
+        "projectDescription",
+        "additionalInfo",
+        "attachments",
+        "status",
+        "studioNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit administrator membership marker keyed by Firebase Auth UID. Client writes are disabled.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/Inquiry"
+      },
+      "description": "Multi-agent project inquiry records. Publicly creatable with strict schema validation and status forced to 'new'; readable, listable, updatable, and deletable exclusively by verified HarborLine Visuals administrators."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminRecord"
+      },
+      "description": "Administrator allowlist documents. A signed-in user may only check their own document; all client writes are forbidden."
+    }
+  }
+}

@@ -13,8 +13,8 @@ export function CtaSection({ onStartProject }: CtaSectionProps) {
             Ready to Make Your Listings Stand Out?
           </h2>
           <p className="text-base sm:text-lg text-[#D9E2EC] leading-relaxed max-w-2xl mx-auto">
-            Let&apos;s transform your footage into professional real estate content that captures
-            attention.
+            Let&apos;s transform your listing photos, phone clips, and camera footage into
+            professional real estate content that captures attention.
           </p>
           <div className="pt-2 flex justify-center">
             <button

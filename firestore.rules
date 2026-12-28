@@ -1,0 +1,163 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          request.auth.token.email == 'orondestewart1@gmail.com'
+          && request.auth.token.email_verified == true
+        )
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidAttachmentItem(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'name', 'sizeBytes', 'mimeType', 'kind'])
+        && item.keys().hasOnly(['id', 'name', 'sizeBytes', 'mimeType', 'kind'])
+        && item.id is string && item.id.size() >= 1 && item.id.size() <= 128
+        && item.name is string && item.name.size() >= 1 && item.name.size() <= 200
+        && item.sizeBytes is number && item.sizeBytes >= 0 && item.sizeBytes <= 262144000
+        && item.mimeType is string && item.mimeType.size() >= 1 && item.mimeType.size() <= 120
+        && item.kind in ['image', 'video'];
+    }
+
+    function isValidAttachmentsList(list) {
+      return list is list
+        && list.size() <= 25
+        && (list.size() == 0 || isValidAttachmentItem(list[0]));
+    }
+
+    function isValidOptionalUrl(url) {
+      return url is string
+        && url.size() <= 500
+        && (url == '' || url.matches('^https?://[^\\s]+$'));
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+          'referenceCode',
+          'fullName',
+          'email',
+          'companyName',
+          'propertyAddress',
+          'projectType',
+          'footageLink',
+          'projectDescription',
+          'additionalInfo',
+          'attachments',
+          'status',
+          'studioNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode',
+          'fullName',
+          'email',
+          'companyName',
+          'propertyAddress',
+          'projectType',
+          'footageLink',
+          'projectDescription',
+          'additionalInfo',
+          'attachments',
+          'status',
+          'studioNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.referenceCode is string
+          && data.referenceCode.size() >= 13
+          && data.referenceCode.size() <= 20
+          && data.referenceCode.matches('^HLV-[0-9]{4}-[0-9]{4}$')
+        && data.fullName is string
+          && data.fullName.size() >= 2
+          && data.fullName.size() <= 120
+        && data.email is string
+          && data.email.size() >= 5
+          && data.email.size() <= 160
+          && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && data.companyName is string && data.companyName.size() <= 140
+        && data.propertyAddress is string && data.propertyAddress.size() <= 200
+        && data.projectType is string
+          && data.projectType.size() >= 2
+          && data.projectType.size() <= 120
+        && isValidOptionalUrl(data.footageLink)
+        && data.projectDescription is string
+          && data.projectDescription.size() >= 12
+          && data.projectDescription.size() <= 2500
+        && data.additionalInfo is string && data.additionalInfo.size() <= 1500
+        && isValidAttachmentsList(data.attachments)
+        && data.status in ['new', 'in_review', 'in_progress', 'delivered', 'archived']
+        && data.studioNotes is string && data.studioNotes.size() <= 2000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /inquiries/{inquiryId} {
+      // Multi-agent intake: visitors may submit new inquiries with strict validation,
+      // forced initial status ('new'), empty studioNotes, and server timestamps.
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == 'new'
+        && incoming().studioNotes == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Strict PII isolation: only verified studio admins may read or list inquiries.
+      allow get: if isAdmin() && isValidId(inquiryId);
+      allow list: if isAdmin();
+
+      // Action-based update: verified studio admins may update workflow status and notes only.
+      allow update: if isAdmin()
+        && isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'studioNotes', 'updatedAt'])
+        && incoming().referenceCode == existing().referenceCode
+        && incoming().fullName == existing().fullName
+        && incoming().email == existing().email
+        && incoming().companyName == existing().companyName
+        && incoming().propertyAddress == existing().propertyAddress
+        && incoming().projectType == existing().projectType
+        && incoming().footageLink == existing().footageLink
+        && incoming().projectDescription == existing().projectDescription
+        && incoming().additionalInfo == existing().additionalInfo
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+
+    match /admins/{adminId} {
+      // Signed-in users can check only their own admin record; no client writes allowed.
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

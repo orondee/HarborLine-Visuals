@@ -55,9 +55,9 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
                 teams who refuse to settle for templated edits.
               </p>
               <p className="text-base text-[#202B35]/85 leading-relaxed">
-                We take raw drone, gimbal, and cinema footage and shape it into polished visual
-                presentations that honor architectural craftsmanship and command buyer
-                attention.
+                We take listing photos, phone video clips, and drone, gimbal, or cinema
+                footage and shape them into polished visual presentations that honor
+                architectural craftsmanship and command buyer attention.
               </p>
             </div>
           </div>
@@ -87,7 +87,7 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
             <p className="text-base text-[#202B35]/80 max-w-2xl mx-auto leading-relaxed">
               Every listing represents an owner’s investment and an agent’s reputation. By
               handling the intricate post-production work behind the scenes, we let real estate
-              professionals stay focused on clients, shoots, and closing deals.
+              professionals stay focused on clients, listings, and closing deals.
             </p>
           </div>
         </div>

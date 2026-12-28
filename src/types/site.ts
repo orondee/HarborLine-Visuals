@@ -1,4 +1,11 @@
-export type PageRoute = 'home' | 'services' | 'portfolio' | 'pricing' | 'about' | 'contact';
+export type PageRoute =
+  | 'home'
+  | 'services'
+  | 'portfolio'
+  | 'pricing'
+  | 'about'
+  | 'contact'
+  | 'inbox';
 
 export type PortfolioCategory =
   | 'All'
@@ -68,7 +75,9 @@ export interface InquiryFormData {
   fullName: string;
   email: string;
   companyName: string;
+  propertyAddress: string;
   projectType: string;
+  footageLink: string;
   projectDescription: string;
   additionalInfo: string;
 }
@@ -76,12 +85,30 @@ export interface InquiryFormData {
 export interface InquiryValidationErrors {
   fullName?: string;
   email?: string;
+  propertyAddress?: string;
   projectType?: string;
+  footageLink?: string;
   projectDescription?: string;
+}
+
+export type InquiryMediaKind = 'image' | 'video';
+
+export type InquiryStatus = 'new' | 'in_review' | 'in_progress' | 'delivered' | 'archived';
+
+export interface InquiryAttachmentMeta {
+  id: string;
+  name: string;
+  sizeBytes: number;
+  mimeType: string;
+  kind: InquiryMediaKind;
 }
 
 export interface InquirySubmission extends InquiryFormData {
   id: string;
   referenceCode: string;
   submittedAt: string;
+  updatedAt?: string;
+  status?: InquiryStatus;
+  studioNotes?: string;
+  attachments?: InquiryAttachmentMeta[];
 }

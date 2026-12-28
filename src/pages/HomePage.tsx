@@ -66,9 +66,9 @@ export function HomePage({
             </div>
 
             <p className="text-base sm:text-lg text-[#D9E2EC] leading-relaxed max-w-xl">
-              Professional real estate video editing that transforms property footage into
-              cinematic experiences. Helping real estate professionals make every listing
-              stand out.
+              Professional real estate video editing that transforms listing photos, phone
+              clips, and camera footage into cinematic experiences. Helping real estate
+              professionals make every listing stand out.
             </p>
 
             <div className="pt-3 flex flex-wrap items-center gap-4">
@@ -122,7 +122,7 @@ export function HomePage({
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm text-[#202B35]">
             <div className="flex items-center gap-2">
               <span className="font-mono text-[#627D98] tabular-nums">01</span>
-              <span className="font-medium">4K &amp; 6K Walkthrough Editing</span>
+              <span className="font-medium">Phone &amp; Camera Footage Editing</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="font-mono text-[#627D98] tabular-nums">02</span>
@@ -250,9 +250,10 @@ export function HomePage({
                   Why Choose HarborLine Visuals?
                 </h2>
                 <p className="text-base text-[#202B35]/80 leading-relaxed">
-                  Real estate video editing is more than cutting clips to music. We approach
-                  every property film with architectural discipline, consistent color science,
-                  and seamless partner communication.
+                  Real estate video editing is more than cutting clips to music. Whether we
+                  work from phone photos and video or a full camera shoot, we bring
+                  architectural discipline, consistent color science, and seamless partner
+                  communication.
                 </p>
               </div>
 

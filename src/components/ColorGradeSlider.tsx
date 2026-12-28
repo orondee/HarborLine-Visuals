@@ -11,7 +11,7 @@ export function ColorGradeSlider() {
       <div className="flex items-center justify-between text-xs text-[#627D98]">
         <span>Interactive Finishing Preview</span>
         <span className="font-mono tabular-nums">
-          Raw LOG ({position}%) / HarborLine Grade ({100 - position}%)
+          Original Footage ({position}%) / HarborLine Grade ({100 - position}%)
         </span>
       </div>
 
@@ -31,9 +31,9 @@ export function ColorGradeSlider() {
         >
           <MediaImage
             src={SITE_IMAGES.luxuryInterior}
-            alt="Unprocessed flat camera LOG footage before HarborLine editing"
+            alt="Original unedited phone or camera footage before HarborLine editing"
             className="absolute inset-0 w-full h-full object-cover"
-            fallbackTitle="Raw Camera LOG"
+            fallbackTitle="Original Footage"
           />
           <div
             aria-hidden="true"
@@ -44,7 +44,7 @@ export function ColorGradeSlider() {
 
         {/* Clean Corner Labels (unboxed measured scrim, no pills) */}
         <div className="pointer-events-none absolute top-4 left-4 bg-[#0B1F33]/75 px-3 py-1.5 text-xs font-medium text-white rounded-sm">
-          Raw Camera LOG
+          Original Footage
         </div>
         <div className="pointer-events-none absolute top-4 right-4 bg-[#102A43]/85 px-3 py-1.5 text-xs font-medium text-white rounded-sm">
           HarborLine Grade
@@ -68,14 +68,14 @@ export function ColorGradeSlider() {
           max={95}
           value={position}
           onChange={(e) => setPosition(Number(e.target.value))}
-          aria-label="Compare raw camera footage with HarborLine Visuals color grading"
+          aria-label="Compare original phone or camera footage with HarborLine Visuals color grading"
           className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
         />
       </div>
 
       <p className="text-xs text-[#627D98] leading-relaxed">
-        Drag the divider to compare flat raw camera footage against balanced architectural highlights,
-        natural travertine tones, and controlled window exposure.
+        Drag the divider to compare unedited phone or camera footage against balanced architectural
+        highlights, natural travertine tones, and controlled window exposure.
       </p>
     </div>
   );

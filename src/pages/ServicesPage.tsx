@@ -20,9 +20,10 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
               Tailored Real Estate Video Editing for Every Listing.
             </h1>
             <p className="text-base sm:text-lg text-[#202B35]/80 leading-relaxed">
-              Every property, camera package, and brokerage brand is distinct. We quote each
-              project based on your footage scope, creative direction, and delivery schedule—so
-              you only invest in the exact finishing your listing requires.
+              Whether you shoot on a phone or a full camera package, every property and brand
+              is distinct. We quote each project based on your photo and video scope, creative
+              direction, and delivery schedule—so you only invest in the exact finishing your
+              listing requires.
             </p>
           </div>
         </div>

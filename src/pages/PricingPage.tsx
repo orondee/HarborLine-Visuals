@@ -45,8 +45,9 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
               Transparent Rates for Real Estate Video Editing.
             </h1>
             <p className="text-base sm:text-lg text-[#202B35]/80 leading-relaxed">
-              Start with our $60 first-time customer special, choose individual services as you
-              list, or save on multi-reel bundles tailored to active agents and studios.
+              Send us listing photos, phone clips, or professional camera footage. Start with
+              our $60 first-time customer special, choose individual services as you list, or
+              save on multi-reel bundles tailored to active agents and studios.
             </p>
           </div>
         </div>
@@ -120,7 +121,8 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                   Individual Services
                 </h2>
                 <p className="text-sm text-[#627D98]">
-                  Select any individual option to request a booking with your footage.
+                  Select any individual option to book an edit using your listing photos, phone
+                  clips, or camera footage.
                 </p>
               </div>
 

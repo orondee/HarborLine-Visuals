@@ -19,8 +19,8 @@ export function PortfolioPage({ onOpenProject, onStartProject }: PortfolioPagePr
             </h1>
             <p className="text-base sm:text-lg text-[#202B35]/80 leading-relaxed">
               Select any film below to open the interactive screening player, jump between
-              edited chapters, and compare raw camera footage against our final architectural
-              color grade.
+              edited chapters, and compare original photo or video footage against our final
+              architectural color grade.
             </p>
           </div>
         </div>
