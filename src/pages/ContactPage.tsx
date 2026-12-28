@@ -4,6 +4,7 @@ import {
   CalendarClock,
   Check,
   CheckCircle2,
+  Clock,
   Copy,
   ExternalLink,
   Film,
@@ -49,6 +50,27 @@ interface ContactPageProps {
 
 const STUDIO_EMAIL = 'harborlinevisuals@gmail.com';
 
+const TURNAROUND_OPTIONS = [
+  {
+    id: '24h',
+    window: '24 Hours',
+    tier: 'Rush Delivery',
+    detail: 'Ideal for a single urgent short-form reel or quick listing teaser.',
+  },
+  {
+    id: '48h',
+    window: '48 Hours',
+    tier: 'Standard Delivery',
+    detail: 'Most listing reels, photo-to-video edits, and standard walkthroughs.',
+  },
+  {
+    id: '72h',
+    window: '72 Hours',
+    tier: 'Full Production',
+    detail: 'Longer property walkthroughs, multi-reel bundles, or day-to-night edits.',
+  },
+] as const;
+
 export function ContactPage({ preselectedProjectType }: ContactPageProps) {
   const [formData, setFormData] = useState<InquiryFormData>({
     fullName: '',
@@ -68,6 +90,8 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
     loadStoredInquiries()
   );
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [selectedTurnaround, setSelectedTurnaround] =
+    useState<(typeof TURNAROUND_OPTIONS)[number]['id']>('48h');
   const [selectedMedia, setSelectedMedia] = useState<SelectedMediaItem[]>([]);
   const [mediaErrors, setMediaErrors] = useState<string[]>([]);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
@@ -299,6 +323,62 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                     </>
                   )}
                 </button>
+              </div>
+
+              {/* Quick Turnaround Option (24–72 Hours) */}
+              <div
+                data-testid="quick-turnaround"
+                className="p-5 rounded-lg bg-[#F3F5F7] border border-[#DCE3EA] space-y-3.5"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#627D98]">
+                    <Clock className="w-4 h-4" aria-hidden="true" />
+                    <span>Quick Turnaround</span>
+                  </div>
+                  <span className="text-xs font-mono tabular-nums font-medium text-[#102A43]">
+                    24 – 72 Hours
+                  </span>
+                </div>
+
+                <div
+                  role="tablist"
+                  aria-label="Estimated video turnaround options"
+                  className="grid grid-cols-3 border border-[#DCE3EA] rounded-md overflow-hidden bg-white"
+                >
+                  {TURNAROUND_OPTIONS.map((option) => {
+                    const active = selectedTurnaround === option.id;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setSelectedTurnaround(option.id)}
+                        className={`py-2 px-1 text-xs font-semibold font-mono tabular-nums transition-colors ${
+                          active
+                            ? 'bg-[#102A43] text-white'
+                            : 'text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7]'
+                        }`}
+                      >
+                        {option.window.replace(' Hours', 'h')}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {(() => {
+                  const activeOption =
+                    TURNAROUND_OPTIONS.find((o) => o.id === selectedTurnaround) ??
+                    TURNAROUND_OPTIONS[1];
+                  return (
+                    <div className="space-y-1 text-xs leading-relaxed">
+                      <p className="font-semibold text-[#102A43]">
+                        {activeOption.window} · {activeOption.tier}
+                      </p>
+                      <p className="text-[#202B35]/80">{activeOption.detail}</p>
+                    </div>
+                  );
+                })()}
               </div>
             </div>
 
