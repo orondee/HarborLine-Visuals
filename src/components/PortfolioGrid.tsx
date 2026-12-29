@@ -30,8 +30,8 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
               Our Work Speaks for Itself.
             </h2>
             <p className="text-base text-[#202B35]/80 leading-relaxed">
-              Explore curated real estate edits spanning luxury estates, modern residential
-              listings, waterfront architecture, commercial spaces, and vertical social reels.
+              Explore curated real estate edits spanning modern residential listings,
+              waterfront architecture, and vertical social reels.
             </p>
           </div>
         )}
@@ -73,8 +73,12 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
       >
         {filteredProjects.map((project, index) => {
           const isFeaturedSlot = selectedCategory === 'All' && index < 2;
+          const isWideFeatureRow =
+            selectedCategory === 'All' && filteredProjects.length === 3 && index === 2;
           const colSpanClass = isFeaturedSlot
             ? 'md:col-span-3'
+            : isWideFeatureRow
+            ? 'md:col-span-6'
             : selectedCategory === 'All'
             ? 'md:col-span-2'
             : filteredProjects.length === 1
@@ -87,7 +91,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
             <article
               key={project.id}
               className={`${colSpanClass} group flex flex-col ${
-                isVerticalVideo ? 'lg:flex-row' : ''
+                isVerticalVideo || isWideFeatureRow ? 'lg:flex-row' : ''
               } bg-white rounded-lg overflow-hidden border border-[#DCE3EA] transition-all duration-200 hover:border-[#627D98] hover:shadow-md`}
             >
               {/* Video Thumbnail Trigger */}
@@ -98,6 +102,8 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                 className={`relative block overflow-hidden bg-[#0B1F33] text-left focus-visible:outline-offset-[-2px] ${
                   isVerticalVideo
                     ? 'w-full aspect-video lg:aspect-auto lg:w-[270px] xl:w-[294px] lg:shrink-0 lg:self-stretch'
+                    : isWideFeatureRow
+                    ? 'w-full aspect-video lg:w-[60%] lg:shrink-0'
                     : 'w-full aspect-video'
                 }`}
               >
@@ -173,7 +179,9 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                   </h3>
                   <p
                     className={`text-sm text-[#202B35]/80 leading-relaxed ${
-                      isVerticalVideo ? 'lg:line-clamp-none line-clamp-2' : 'line-clamp-2'
+                      isVerticalVideo || isWideFeatureRow
+                        ? 'lg:line-clamp-none line-clamp-2'
+                        : 'line-clamp-2'
                     }`}
                   >
                     {project.summary}

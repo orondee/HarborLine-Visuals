@@ -22,16 +22,22 @@ test('filterPortfolioProjects returns all items for All and filters specific cat
   assert.equal(shortForm[0].aspectRatio, '9:16');
 });
 
-test('getCategoryCounts totals match All count across categories', () => {
+test('getCategoryCounts totals match All count across active categories', () => {
   const counts = getCategoryCounts(PORTFOLIO_PROJECTS, PORTFOLIO_CATEGORIES);
   assert.equal(counts.All, PORTFOLIO_PROJECTS.length);
-  const sumSpecific =
-    counts['Luxury Walkthroughs'] +
-    counts['Modern Residential'] +
-    counts.Waterfront +
-    counts.Commercial +
-    counts['Short-Form Ads'];
+  const sumSpecific = PORTFOLIO_CATEGORIES.filter((cat) => cat !== 'All').reduce(
+    (sum, cat) => sum + counts[cat],
+    0
+  );
   assert.equal(sumSpecific, counts.All);
+  assert.equal(
+    PORTFOLIO_PROJECTS.some((p) => p.id === 'cypress-pavilion-residence'),
+    false
+  );
+  assert.equal(
+    PORTFOLIO_PROJECTS.some((p) => p.id === 'meridian-tower-atrium'),
+    false
+  );
 });
 
 test('formatTimecode formats zero, single-digit, and multi-minute durations cleanly', () => {
