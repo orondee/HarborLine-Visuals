@@ -73,7 +73,7 @@ export function Navbar({ activePage, onNavigate, onRequestQuote }: NavbarProps) 
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#102A43] transition-transform duration-200 origin-left ${
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#CA9C2B] transition-transform duration-200 origin-left ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />

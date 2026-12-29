@@ -65,11 +65,13 @@ test('uploaded videos are registered in Modern Residential and Short-Form Ads wi
 test('getActiveChapter resolves chapter transitions accurately', () => {
   const bayview = PORTFOLIO_PROJECTS.find((p) => p.id === 'bayview-bluff-estate');
   assert.ok(bayview);
+  assert.equal(bayview.location, 'Wilmington, NC');
+  assert.equal(bayview.durationSec, 40);
   const chapters = bayview.chapters;
   assert.equal(getActiveChapter(chapters, 0).id, 'ch-1');
-  assert.equal(getActiveChapter(chapters, 35).id, 'ch-1');
-  assert.equal(getActiveChapter(chapters, 36).id, 'ch-2');
-  assert.equal(getActiveChapter(chapters, 90).id, 'ch-3');
+  assert.equal(getActiveChapter(chapters, 13).id, 'ch-1');
+  assert.equal(getActiveChapter(chapters, 14).id, 'ch-2');
+  assert.equal(getActiveChapter(chapters, 28).id, 'ch-3');
 });
 
 test('getAdjacentProject wraps around forward and backward', () => {

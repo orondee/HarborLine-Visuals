@@ -116,6 +116,32 @@
         }
       },
       "required": ["email", "createdAt"]
+    },
+    "LaunchSignup": {
+      "title": "LaunchSignup",
+      "description": "Pre-launch email notification request submitted by a visitor while project inquiries are paused.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Normalized lowercase visitor email address to notify on launch day.",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "source": {
+          "type": "string",
+          "description": "Location on the site where the visitor subscribed.",
+          "enum": ["contact_page", "cta_banner"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned signup timestamp (request.time)."
+        }
+      },
+      "required": ["email", "source", "createdAt"]
     }
   },
   "firestore": {
@@ -124,6 +150,12 @@
         "$ref": "#/entities/Inquiry"
       },
       "description": "Multi-agent project inquiry records. Publicly creatable with strict schema validation and status forced to 'new'; readable, listable, updatable, and deletable exclusively by verified HarborLine Visuals administrators."
+    },
+    "/launch_signups/{signupId}": {
+      "schema": {
+        "$ref": "#/entities/LaunchSignup"
+      },
+      "description": "Pre-launch email waitlist entries. Publicly creatable with strict schema validation and server timestamps; readable, listable, and deletable exclusively by verified HarborLine Visuals administrators. Updates are disallowed."
     },
     "/admins/{adminId}": {
       "schema": {

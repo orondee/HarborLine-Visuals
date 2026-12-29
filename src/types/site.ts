@@ -124,3 +124,13 @@ export interface InquirySubmission extends InquiryFormData {
   studioNotes?: string;
   attachments?: InquiryAttachmentMeta[];
 }
+
+export type WaitlistSource = 'contact_page' | 'cta_banner';
+
+export interface LaunchSignup {
+  id: string;
+  email: string;
+  source: WaitlistSource;
+  createdAt: string;
+}
+

@@ -95,7 +95,11 @@ export function BrandLogoReveal({
       {(eyebrow || heading || caption) && (
         <div className="text-center max-w-2xl mx-auto space-y-2.5">
           {eyebrow && (
-            <p className="text-sm font-medium text-[#627D98]">{eyebrow}</p>
+            <div className="inline-flex items-center gap-2.5">
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B]" />
+              <p className="text-sm font-medium text-[#9A7418]">{eyebrow}</p>
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B]" />
+            </div>
           )}
           {heading && (
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#102A43]">
@@ -110,20 +114,39 @@ export function BrandLogoReveal({
         </div>
       )}
 
-      <div className="rounded-lg overflow-hidden border border-[#DCE3EA] bg-[#ECECEB] shadow-sm aspect-video w-full">
-        <video
-          ref={videoRef}
-          src={`${BRAND_LOGO_VIDEO}#t=0.05`}
-          muted={isMuted}
-          loop
-          playsInline
-          preload="metadata"
-          aria-label="HarborLine Visuals animated brand logo reveal"
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-          onClick={handleTogglePlay}
-          className="w-full h-full object-cover cursor-pointer"
+      <div className="relative p-2 sm:p-3">
+        {/* Subtle camera-viewfinder corner ticks echoing the HarborLine mark */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-[#CA9C2B]/70"
         />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-[#CA9C2B]/70"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-[#CA9C2B]/70"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-[#CA9C2B]/70"
+        />
+        <div className="rounded-md overflow-hidden bg-[#EAEAEA] aspect-video w-full">
+          <video
+            ref={videoRef}
+            src={`${BRAND_LOGO_VIDEO}#t=0.05`}
+            muted={isMuted}
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="HarborLine Visuals animated brand logo reveal"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onClick={handleTogglePlay}
+            className="w-full h-full object-cover cursor-pointer"
+          />
+        </div>
       </div>
 
       {/* Unobtrusive controls placed cleanly below the frame so waves & mark stay clear */}

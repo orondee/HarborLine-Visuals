@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
+import { BRAND_LOGO_FOOTER_DARK } from '../data/assets';
 import { SERVICE_AREA_SUMMARY, SERVICE_REGION_SHORT } from '../data/location';
-import { BrandLogo } from './BrandLogo';
 import type { PageRoute } from '../types/site';
 
 interface FooterProps {
@@ -16,7 +16,7 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#0B1F33] text-white border-t border-white/10">
+    <footer className="relative bg-[#0B1F33] text-white border-t border-[#E5C15C]/25">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
           {/* Brand Column */}
@@ -25,9 +25,14 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
               href="#home"
               onClick={(e) => handleLink(e, 'home')}
               aria-label="HarborLine Visuals — Home"
-              className="inline-flex items-center justify-center rounded-lg bg-white p-3.5 shadow-sm hover:opacity-95 transition-opacity"
+              className="inline-block hover:opacity-90 transition-opacity"
             >
-              <BrandLogo variant="full" alt="HarborLine Visuals — Real Estate Video" className="w-28 h-28" />
+              <img
+                src={BRAND_LOGO_FOOTER_DARK}
+                alt="HarborLine Visuals — Real Estate Video"
+                className="w-36 h-auto select-none"
+                draggable={false}
+              />
             </a>
             <p className="text-sm text-[#BCCCDC] leading-relaxed max-w-sm">
               Dedicated real estate video editing studio turning listing photos, phone clips,

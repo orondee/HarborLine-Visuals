@@ -25,7 +25,10 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         {showHeader && (
           <div className="space-y-3 max-w-2xl">
-            <p className="text-sm font-medium text-[#627D98]">Selected Showcase</p>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+              <p className="text-sm font-medium text-[#9A7418]">Selected Showcase</p>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#102A43]">
               Our Work Speaks for Itself.
             </h2>
@@ -150,7 +153,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                   aria-hidden="true"
                   className="absolute inset-0 z-20 flex items-center justify-center"
                 >
-                  <span className="w-14 h-14 rounded-full bg-white/95 text-[#102A43] flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-105">
+                  <span className="w-14 h-14 rounded-full bg-white/95 text-[#102A43] flex items-center justify-center shadow-lg transition-all duration-200 group-hover:scale-105 group-hover:ring-2 group-hover:ring-[#E5C15C] group-hover:ring-offset-2 group-hover:ring-offset-[#0B1F33]/40">
                     <Play className="w-5 h-5 ml-0.5 fill-current" />
                   </span>
                 </span>
@@ -165,16 +168,20 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
               </button>
 
               {/* Card Editorial Info */}
-              <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4 min-w-0">
-                <div className={isVerticalVideo ? 'space-y-3' : 'space-y-2'}>
+              <div className="p-5 sm:p-6 lg:p-7 flex flex-col flex-1 justify-between gap-5 min-w-0">
+                <div className={isVerticalVideo || isWideFeatureRow ? 'space-y-3.5' : 'space-y-2'}>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#627D98]">
-                    <span>{project.category}</span>
+                    <span className="text-[#9A7418] font-medium">{project.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{project.location}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums">{project.aspectRatio}</span>
                   </div>
-                  <h3 className="text-lg font-bold text-[#102A43] tracking-tight">
+                  <h3
+                    className={`font-bold text-[#102A43] tracking-tight ${
+                      isWideFeatureRow ? 'text-xl sm:text-2xl' : 'text-lg'
+                    }`}
+                  >
                     {project.title}
                   </h3>
                   <p
@@ -186,6 +193,19 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                   >
                     {project.summary}
                   </p>
+
+                  {(isWideFeatureRow || isVerticalVideo) && project.editingHighlights.length > 0 && (
+                    <ul className="hidden lg:block pt-3 border-t border-[#F3F5F7] space-y-2 text-xs text-[#202B35]/85">
+                      {project.editingHighlights.slice(0, isWideFeatureRow ? 4 : 3).map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <span className="text-[#CA9C2B] shrink-0 select-none" aria-hidden="true">
+                            —
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
                 <div className="pt-3 border-t border-[#F3F5F7] flex items-center justify-between text-xs">
@@ -193,7 +213,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                   <button
                     type="button"
                     onClick={() => onOpenProject(project)}
-                    className="font-semibold text-[#102A43] hover:text-[#627D98] transition-colors whitespace-nowrap"
+                    className="font-semibold text-[#102A43] hover:text-[#9A7418] transition-colors whitespace-nowrap"
                   >
                     Watch Film
                   </button>

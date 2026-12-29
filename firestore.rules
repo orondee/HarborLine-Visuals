@@ -154,6 +154,31 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(inquiryId);
     }
 
+    function isValidLaunchSignup(data) {
+      return data.keys().hasAll(['email', 'source', 'createdAt'])
+        && data.keys().hasOnly(['email', 'source', 'createdAt'])
+        && data.email is string
+          && data.email.size() >= 5
+          && data.email.size() <= 160
+          && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && data.source in ['contact_page', 'cta_banner']
+        && data.createdAt is timestamp;
+    }
+
+    match /launch_signups/{signupId} {
+      // Pre-launch notification signup: visitors may create a minimal, strictly validated
+      // email record with server timestamp. No public read, list, update, or delete.
+      allow create: if isValidId(signupId)
+        && isValidLaunchSignup(incoming())
+        && incoming().createdAt == request.time;
+
+      // Strict PII isolation: only verified studio admins may read, list, or delete signups.
+      allow get: if isAdmin() && isValidId(signupId);
+      allow list: if isAdmin();
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(signupId);
+    }
+
     match /admins/{adminId} {
       // Signed-in users can check only their own admin record; no client writes allowed.
       allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;

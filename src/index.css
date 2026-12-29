@@ -7,7 +7,11 @@
   --color-soft-gray: #F3F5F7;
   --color-muted-blue: #627D98;
   --color-hairline: #DCE3EA;
+  --color-gold: #CA9C2B;
+  --color-gold-deep: #9A7418;
+  --color-gold-soft: #E5C15C;
   --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }

@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import {
+  Check,
+  Copy,
+  Download,
   ExternalLink,
   Film,
   Image as ImageIcon,
@@ -21,14 +24,21 @@ import {
   fetchAllInquiries,
   updateInquiryStatusAndNotes,
 } from '../services/inquiryService';
-import type { InquiryStatus, InquirySubmission } from '../types/site';
+import { deleteLaunchSignup, fetchLaunchSignups } from '../services/waitlistService';
+import type { InquiryStatus, InquirySubmission, LaunchSignup } from '../types/site';
 import {
   formatFileSize,
   INQUIRY_STATUS_LABELS,
   INQUIRY_STATUSES,
 } from '../utils/inquiryValidation';
+import {
+  dedupeWaitlistEmails,
+  formatWaitlistCsv,
+  WAITLIST_SOURCE_LABELS,
+} from '../utils/waitlistValidation';
 
 type StatusFilter = 'all' | InquiryStatus;
+type InboxTab = 'inquiries' | 'waitlist';
 
 function formatSubmittedDate(iso: string): string {
   const date = new Date(iso);
@@ -79,6 +89,16 @@ export function InboxPage() {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
+  const [activeTab, setActiveTab] = useState<InboxTab>('inquiries');
+  const [waitlist, setWaitlist] = useState<LaunchSignup[]>([]);
+  const [waitlistLoaded, setWaitlistLoaded] = useState(false);
+  const [loadingWaitlist, setLoadingWaitlist] = useState(false);
+  const [waitlistError, setWaitlistError] = useState<string | null>(null);
+  const [waitlistSearch, setWaitlistSearch] = useState('');
+  const [copiedWaitlist, setCopiedWaitlist] = useState(false);
+  const [confirmDeleteWaitlistId, setConfirmDeleteWaitlistId] = useState<string | null>(null);
+  const [deletingWaitlistId, setDeletingWaitlistId] = useState<string | null>(null);
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
@@ -86,6 +106,8 @@ export function InboxPage() {
       setAuthError(null);
       setInquiries([]);
       setSelectedId(null);
+      setWaitlist([]);
+      setWaitlistLoaded(false);
 
       if (!nextUser) {
         setIsAdmin(false);
@@ -123,11 +145,31 @@ export function InboxPage() {
     }
   };
 
+  const loadWaitlist = async () => {
+    setLoadingWaitlist(true);
+    setWaitlistError(null);
+    try {
+      const rows = await fetchLaunchSignups(200);
+      setWaitlist(rows);
+      setWaitlistLoaded(true);
+    } catch {
+      setWaitlistError('Could not load the launch waitlist right now. Please try refreshing.');
+    } finally {
+      setLoadingWaitlist(false);
+    }
+  };
+
   useEffect(() => {
     if (authReady && isAdmin) {
       void loadInquiries();
     }
   }, [authReady, isAdmin]);
+
+  useEffect(() => {
+    if (authReady && isAdmin && activeTab === 'waitlist' && !waitlistLoaded && !loadingWaitlist) {
+      void loadWaitlist();
+    }
+  }, [authReady, isAdmin, activeTab, waitlistLoaded, loadingWaitlist]);
 
   const selectedInquiry = useMemo(
     () => inquiries.find((item) => item.id === selectedId) ?? null,
@@ -179,6 +221,19 @@ export function InboxPage() {
     return counts;
   }, [inquiries]);
 
+  const filteredWaitlist = useMemo(() => {
+    const q = waitlistSearch.trim().toLowerCase();
+    if (!q) return waitlist;
+    return waitlist.filter((row) =>
+      [row.email, WAITLIST_SOURCE_LABELS[row.source] ?? row.source]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [waitlist, waitlistSearch]);
+
+  const uniqueWaitlistEmails = useMemo(() => dedupeWaitlistEmails(waitlist), [waitlist]);
+
   const handleSignIn = async () => {
     setAuthError(null);
     try {
@@ -192,6 +247,8 @@ export function InboxPage() {
     setIsAdmin(false);
     setInquiries([]);
     setSelectedId(null);
+    setWaitlist([]);
+    setWaitlistLoaded(false);
     await signOut(auth);
   };
 
@@ -233,6 +290,42 @@ export function InboxPage() {
       setSaveMessage('Unable to delete this inquiry. Please try again.');
     } finally {
       setDeletingId(null);
+    }
+  };
+
+  const handleCopyWaitlistEmails = () => {
+    if (uniqueWaitlistEmails.length === 0) return;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(uniqueWaitlistEmails.join(', ')).catch(() => {});
+    }
+    setCopiedWaitlist(true);
+    window.setTimeout(() => setCopiedWaitlist(false), 2000);
+  };
+
+  const handleExportWaitlistCsv = () => {
+    if (waitlist.length === 0) return;
+    const csv = formatWaitlistCsv(waitlist);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'harborline-launch-waitlist.csv';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleDeleteWaitlistEntry = async (id: string) => {
+    setDeletingWaitlistId(id);
+    try {
+      await deleteLaunchSignup(id);
+      setWaitlist((prev) => prev.filter((row) => row.id !== id));
+      setConfirmDeleteWaitlistId(null);
+    } catch {
+      setWaitlistError('Unable to delete this signup. Please try again.');
+    } finally {
+      setDeletingWaitlistId(null);
     }
   };
 
@@ -311,36 +404,97 @@ export function InboxPage() {
   return (
     <div className="bg-[#F3F5F7] min-h-[80vh]">
       {/* Header Band */}
-      <section className="bg-white border-b border-[#DCE3EA] py-10">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium text-[#627D98]">Private Administrator Desk</p>
-            <h1 className="text-3xl font-bold tracking-tight text-[#102A43]">Studio Inbox</h1>
-            <p className="text-sm text-[#627D98]">
-              {inquiries.length} {inquiries.length === 1 ? 'submission' : 'submissions'} ·{' '}
-              {statusCounts.new} new · Signed in as {user.email}
-            </p>
+      <section className="bg-white border-b border-[#DCE3EA] pt-10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-1.5">
+              <p className="text-xs font-medium text-[#627D98]">Private Administrator Desk</p>
+              <h1 className="text-3xl font-bold tracking-tight text-[#102A43]">Studio Inbox</h1>
+              <p className="text-sm text-[#627D98]">
+                {activeTab === 'inquiries' ? (
+                  <>
+                    {inquiries.length} {inquiries.length === 1 ? 'submission' : 'submissions'} ·{' '}
+                    {statusCounts.new} new · Signed in as {user.email}
+                  </>
+                ) : (
+                  <>
+                    {waitlistLoaded
+                      ? `${uniqueWaitlistEmails.length} unique ${
+                          uniqueWaitlistEmails.length === 1 ? 'email' : 'emails'
+                        } (${waitlist.length} total) · `
+                      : ''}
+                    Signed in as {user.email}
+                  </>
+                )}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={activeTab === 'inquiries' ? loadInquiries : loadWaitlist}
+                disabled={activeTab === 'inquiries' ? loadingList : loadingWaitlist}
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#102A43] bg-white border border-[#DCE3EA] rounded-md hover:border-[#102A43] transition-colors disabled:opacity-60"
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 ${
+                    (activeTab === 'inquiries' ? loadingList : loadingWaitlist)
+                      ? 'animate-spin'
+                      : ''
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>Refresh</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#627D98] hover:text-[#102A43] border border-[#DCE3EA] rounded-md bg-white transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Sign Out</span>
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+
+          {/* Primary Section Tabs */}
+          <div
+            role="tablist"
+            aria-label="Studio inbox sections"
+            className="flex items-center gap-6"
+          >
             <button
               type="button"
-              onClick={loadInquiries}
-              disabled={loadingList}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#102A43] bg-white border border-[#DCE3EA] rounded-md hover:border-[#102A43] transition-colors disabled:opacity-60"
+              role="tab"
+              aria-selected={activeTab === 'inquiries'}
+              onClick={() => setActiveTab('inquiries')}
+              className={`pb-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+                activeTab === 'inquiries'
+                  ? 'border-[#102A43] text-[#102A43]'
+                  : 'border-transparent text-[#627D98] hover:text-[#102A43]'
+              }`}
             >
-              <RefreshCw
-                className={`w-3.5 h-3.5 ${loadingList ? 'animate-spin' : ''}`}
-                aria-hidden="true"
-              />
-              <span>Refresh</span>
+              Project Inquiries{' '}
+              <span className="font-mono tabular-nums text-xs opacity-75 ml-1">
+                {inquiries.length}
+              </span>
             </button>
             <button
               type="button"
-              onClick={handleSignOut}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#627D98] hover:text-[#102A43] border border-[#DCE3EA] rounded-md bg-white transition-colors"
+              role="tab"
+              aria-selected={activeTab === 'waitlist'}
+              onClick={() => setActiveTab('waitlist')}
+              className={`pb-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+                activeTab === 'waitlist'
+                  ? 'border-[#102A43] text-[#102A43]'
+                  : 'border-transparent text-[#627D98] hover:text-[#102A43]'
+              }`}
             >
-              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Sign Out</span>
+              Launch Waitlist{' '}
+              {waitlistLoaded && (
+                <span className="font-mono tabular-nums text-xs opacity-75 ml-1">
+                  {waitlist.length}
+                </span>
+              )}
             </button>
           </div>
         </div>
@@ -348,6 +502,139 @@ export function InboxPage() {
 
       {/* Main Content */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 py-8 space-y-6">
+        {activeTab === 'waitlist' ? (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="relative w-full sm:w-80">
+                <Search
+                  className="w-4 h-4 text-[#627D98] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={waitlistSearch}
+                  onChange={(e) => setWaitlistSearch(e.target.value)}
+                  placeholder="Search email or source…"
+                  aria-label="Search launch waitlist"
+                  className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-[#DCE3EA] rounded-md text-[#202B35] placeholder:text-[#627D98]/70 focus:border-[#102A43]"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleCopyWaitlistEmails}
+                  disabled={uniqueWaitlistEmails.length === 0}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#102A43] bg-white border border-[#DCE3EA] rounded-md hover:border-[#102A43] transition-colors disabled:opacity-50"
+                >
+                  {copiedWaitlist ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#22543D]" aria-hidden="true" />
+                      <span>Copied {uniqueWaitlistEmails.length}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy Unique Emails</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleExportWaitlistCsv}
+                  disabled={waitlist.length === 0}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors disabled:opacity-50"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+
+            {waitlistError && (
+              <div
+                role="alert"
+                className="p-4 rounded-md bg-red-50 border border-red-200 text-xs text-red-800"
+              >
+                {waitlistError}
+              </div>
+            )}
+
+            {loadingWaitlist && waitlist.length === 0 ? (
+              <div className="bg-white border border-[#DCE3EA] rounded-lg p-12 text-center text-sm text-[#627D98]">
+                Loading launch waitlist…
+              </div>
+            ) : filteredWaitlist.length === 0 ? (
+              <div className="bg-white border border-[#DCE3EA] rounded-lg p-12 text-center space-y-2">
+                <Mail className="w-6 h-6 text-[#627D98] mx-auto" aria-hidden="true" />
+                <p className="text-sm font-medium text-[#102A43]">No launch signups yet</p>
+                <p className="text-xs text-[#627D98]">
+                  Visitors who enter their email for launch-day alerts will appear here.
+                </p>
+              </div>
+            ) : (
+              <div className="bg-white border border-[#DCE3EA] rounded-lg overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-[#DCE3EA] bg-[#F3F5F7]/70 text-xs font-semibold text-[#627D98]">
+                      <th className="py-3 px-4">Email Address</th>
+                      <th className="py-3 px-4">Source</th>
+                      <th className="py-3 px-4">Signed Up</th>
+                      <th className="py-3 px-4 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#DCE3EA]">
+                    {filteredWaitlist.map((row) => (
+                      <tr key={row.id} className="hover:bg-[#F3F5F7]/40 transition-colors">
+                        <td className="py-3 px-4 font-medium text-[#102A43] break-all">
+                          {row.email}
+                        </td>
+                        <td className="py-3 px-4 text-xs text-[#627D98] whitespace-nowrap">
+                          {WAITLIST_SOURCE_LABELS[row.source] ?? row.source}
+                        </td>
+                        <td className="py-3 px-4 text-xs font-mono tabular-nums text-[#627D98] whitespace-nowrap">
+                          {formatSubmittedDate(row.createdAt)}
+                        </td>
+                        <td className="py-3 px-4 text-right whitespace-nowrap">
+                          {confirmDeleteWaitlistId === row.id ? (
+                            <span className="inline-flex items-center gap-2 text-xs">
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteWaitlistEntry(row.id)}
+                                disabled={deletingWaitlistId === row.id}
+                                className="px-2.5 py-1 font-semibold text-white bg-red-700 rounded hover:bg-red-800 transition-colors"
+                              >
+                                {deletingWaitlistId === row.id ? 'Removing…' : 'Confirm'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteWaitlistId(null)}
+                                className="text-[#627D98] hover:text-[#102A43]"
+                              >
+                                Cancel
+                              </button>
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteWaitlistId(row.id)}
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#627D98] hover:text-red-700 transition-colors"
+                              aria-label={`Remove ${row.email}`}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Remove</span>
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
         {/* Filter & Search Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b lg:border-b-0 border-[#DCE3EA] pb-2 lg:pb-0">
@@ -656,6 +943,8 @@ export function InboxPage() {
               </div>
             )}
           </div>
+        )}
+          </>
         )}
       </section>
     </div>

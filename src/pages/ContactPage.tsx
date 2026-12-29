@@ -17,6 +17,7 @@ import {
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import { LOCAL_COMMUNITIES_TEXT, STUDIO_REGION } from '../data/location';
 import { getPackageDetail, PROJECT_TYPE_OPTIONS } from '../data/services';
+import { LaunchNotifyForm } from '../components/LaunchNotifyForm';
 import { PackageSummaryCard } from '../components/PackageSummaryCard';
 import { submitInquiryToCloud } from '../services/inquiryService';
 import type {
@@ -608,49 +609,57 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                 </div>
               </div>
             ) : (
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="p-6 sm:p-10 rounded-lg bg-white border border-[#DCE3EA] space-y-6"
-              >
-                <div className="space-y-1.5 pb-2 border-b border-[#F3F5F7]">
-                  <h2 className="text-2xl font-bold text-[#102A43] tracking-tight">
-                    Project Inquiry Form
-                  </h2>
-                  <p className="text-sm text-[#627D98]">
-                    {INQUIRIES_OPEN ? (
-                      <>
-                        Fields marked with <span className="text-[#102A43]">*</span> are
-                        required.
-                      </>
-                    ) : (
-                      `Preview the fields below—submissions open ${LAUNCH_DATE_LABEL}.`
-                    )}
-                  </p>
-                </div>
-
+              <div className="space-y-6">
                 {!INQUIRIES_OPEN && (
                   <div
-                    role="status"
                     data-testid="prelaunch-banner"
-                    className="rounded-md border border-[#102A43]/20 bg-[#F3F5F7] px-5 py-4 flex items-start gap-3.5"
+                    className="rounded-lg border border-[#DCE3EA] border-t-2 border-t-[#CA9C2B] bg-[#F3F5F7] p-6 sm:p-7 space-y-4"
                   >
-                    <CalendarClock
-                      className="w-5 h-5 text-[#102A43] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div className="space-y-1">
-                      <p className="text-sm font-semibold text-[#102A43]">
-                        Public Launch — {LAUNCH_DATE_LABEL}
-                      </p>
-                      <p className="text-xs sm:text-sm text-[#202B35]/80 leading-relaxed">
-                        Project submissions are paused while we finish preparing the studio.
-                        Please check back on {LAUNCH_DATE_LABEL} to send your listing photos,
-                        video links, and quote request.
-                      </p>
+                    <div className="flex items-start gap-3.5">
+                      <CalendarClock
+                        className="w-5 h-5 text-[#102A43] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <div className="space-y-1">
+                        <p className="text-base font-semibold text-[#102A43]">
+                          Get Notified on Launch Day — {LAUNCH_DATE_LABEL}
+                        </p>
+                        <p className="text-xs sm:text-sm text-[#202B35]/80 leading-relaxed">
+                          Project submissions are paused while we finish preparing the studio.
+                          Drop your email below and we&apos;ll send one quick note the moment
+                          bookings open for Wilmington, coastal NC, and nationwide clients.
+                        </p>
+                      </div>
                     </div>
+                    <LaunchNotifyForm
+                      source="contact_page"
+                      variant="light"
+                      inputId="contact-launch-email"
+                      buttonLabel="Notify Me"
+                    />
                   </div>
                 )}
+
+                <form
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="p-6 sm:p-10 rounded-lg bg-white border border-[#DCE3EA] space-y-6"
+                >
+                  <div className="space-y-1.5 pb-2 border-b border-[#F3F5F7]">
+                    <h2 className="text-2xl font-bold text-[#102A43] tracking-tight">
+                      Project Inquiry Form
+                    </h2>
+                    <p className="text-sm text-[#627D98]">
+                      {INQUIRIES_OPEN ? (
+                        <>
+                          Fields marked with <span className="text-[#102A43]">*</span> are
+                          required.
+                        </>
+                      ) : (
+                        `Preview the fields below—submissions open ${LAUNCH_DATE_LABEL}.`
+                      )}
+                    </p>
+                  </div>
 
                 {(() => {
                   const selectedDetail = getPackageDetail(formData.projectType);
@@ -1100,7 +1109,8 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                   </button>
                 </div>
                 </fieldset>
-              </form>
+                </form>
+              </div>
             )}
 
             {/* Saved Recent Inquiries List (visitor's own browser history) */}

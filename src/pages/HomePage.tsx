@@ -51,24 +51,27 @@ export function HomePage({
             }`}
             fallbackTitle="HarborLine Visuals"
           />
-          {/* Measured deep-navy contrast scrim for WCAG AAA legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F33]/92 via-[#102A43]/72 to-[#102A43]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/80 via-transparent to-[#0B1F33]/25" />
+          {/* Measured deep-navy contrast scrim letting warm twilight architecture pop on the right */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F33]/88 via-[#102A43]/55 to-[#102A43]/12" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/78 via-transparent to-[#0B1F33]/20" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 lg:py-32 w-full">
           <div className="max-w-2xl space-y-6 animate-hero-enter">
-            <p className="text-sm font-medium text-[#BCCCDC] tracking-wide">
-              {INQUIRIES_OPEN
-                ? `HarborLine Visuals · ${SERVICE_REGION_SHORT}`
-                : `HarborLine Visuals · ${SERVICE_REGION_SHORT} · Launching ${LAUNCH_DATE_LABEL}`}
-            </p>
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="w-7 h-[1.5px] bg-[#E5C15C] shrink-0" />
+              <p className="text-sm font-medium text-[#E8C872] tracking-wide">
+                {INQUIRIES_OPEN
+                  ? `HarborLine Visuals · ${SERVICE_REGION_SHORT}`
+                  : `HarborLine Visuals · ${SERVICE_REGION_SHORT} · Launching ${LAUNCH_DATE_LABEL}`}
+              </p>
+            </div>
 
-            <div className="space-y-3.5">
+            <div className="space-y-3">
               <h1 className="text-4xl sm:text-5xl lg:text-[3.625rem] font-bold tracking-tight text-white leading-[1.08]">
                 Elevate Every Property. Capture Every Detail.
               </h1>
-              <p className="text-lg sm:text-xl italic font-medium text-[#E6EEF5] tracking-wide">
+              <p className="font-serif italic text-2xl sm:text-[1.75rem] font-medium text-[#F0D589] tracking-wide leading-snug">
                 &ldquo;Making luxury look effortless.&rdquo;
               </p>
             </div>
@@ -128,20 +131,20 @@ export function HomePage({
       <div className="bg-[#F3F5F7] border-b border-[#DCE3EA]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm text-[#202B35]">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[#627D98] tabular-nums">01</span>
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono font-medium text-[#9A7418] tabular-nums">01</span>
               <span className="font-medium">Phone &amp; Camera Footage Editing</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[#627D98] tabular-nums">02</span>
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono font-medium text-[#9A7418] tabular-nums">02</span>
               <span className="font-medium">Architectural Color Grading</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[#627D98] tabular-nums">03</span>
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono font-medium text-[#9A7418] tabular-nums">03</span>
               <span className="font-medium">Vertical Social Media Reels</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[#627D98] tabular-nums">04</span>
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono font-medium text-[#9A7418] tabular-nums">04</span>
               <span className="font-medium">24–72 Hour Turnaround</span>
             </div>
           </div>
@@ -153,7 +156,10 @@ export function HomePage({
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="space-y-3 max-w-2xl">
-              <p className="text-sm font-medium text-[#627D98]">Our Capabilities</p>
+              <div className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+                <p className="text-sm font-medium text-[#9A7418]">Our Capabilities</p>
+              </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#102A43]">
                 Professional Editing. Exceptional Presentation.
               </h2>
@@ -187,7 +193,7 @@ export function HomePage({
                 <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-6">
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <span className="text-xs font-mono text-[#627D98] tabular-nums">
+                      <span className="text-xs font-mono font-medium text-[#9A7418] tabular-nums">
                         {service.index}
                       </span>
                       <h3 className="text-xl font-bold text-[#102A43] tracking-tight">
@@ -202,7 +208,7 @@ export function HomePage({
                     <ul className="space-y-2 pt-2 border-t border-[#F3F5F7] text-sm text-[#202B35]">
                       {service.features.map((feature) => (
                         <li key={feature} className="flex items-start gap-2.5">
-                          <span className="text-[#627D98] select-none" aria-hidden="true">
+                          <span className="text-[#CA9C2B] select-none" aria-hidden="true">
                             —
                           </span>
                           <span>{feature}</span>
@@ -253,7 +259,10 @@ export function HomePage({
             {/* Left Column: Statement + Interactive Raw vs. Graded Proof */}
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-3">
-                <p className="text-sm font-medium text-[#627D98]">The HarborLine Standard</p>
+                <div className="flex items-center gap-2.5">
+                  <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+                  <p className="text-sm font-medium text-[#9A7418]">The HarborLine Standard</p>
+                </div>
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#102A43]">
                   Why Choose HarborLine Visuals?
                 </h2>
@@ -263,7 +272,7 @@ export function HomePage({
                   architectural discipline, consistent color science, and seamless partner
                   communication.
                 </p>
-                <p className="text-sm text-[#627D98] leading-relaxed pt-1 border-t border-[#DCE3EA]">
+                <p className="text-sm text-[#627D98] leading-relaxed pt-2 border-t border-[#DCE3EA]">
                   <span className="font-semibold text-[#102A43]">
                     {SERVICE_REGION_SHORT}.
                   </span>{' '}
@@ -280,9 +289,13 @@ export function HomePage({
               {WHY_CHOOSE_BENEFITS.map((benefit) => (
                 <div
                   key={benefit.title}
-                  className="pt-6 border-t border-[#DCE3EA] space-y-3"
+                  className="pt-6 border-t border-[#DCE3EA] space-y-3 relative"
                 >
-                  <span className="text-xs font-mono text-[#627D98] tabular-nums">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-[-1px] w-8 h-[1.5px] bg-[#CA9C2B]"
+                  />
+                  <span className="text-xs font-mono font-medium text-[#9A7418] tabular-nums">
                     {benefit.number}
                   </span>
                   <h3 className="text-xl font-bold text-[#102A43] tracking-tight">
@@ -298,8 +311,8 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 5. Signature Animated Brand Reveal */}
-      <section className="bg-[#F3F5F7] border-t border-[#DCE3EA] py-16 lg:py-24">
+      {/* 5. Signature Animated Brand Reveal — matched to video background #EAEAEA */}
+      <section className="bg-[#EAEAEA] border-t border-[#D6D6D3] py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <BrandLogoReveal
             eyebrow="HarborLine Visuals"

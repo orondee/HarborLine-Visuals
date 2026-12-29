@@ -9,6 +9,7 @@ import {
   OPTIONAL_URL_PATTERN,
   REFERENCE_CODE_PATTERN,
 } from './src/utils/inquiryValidation';
+import { WAITLIST_SOURCES } from './src/utils/waitlistValidation';
 
 const rulesPath = path.resolve(process.cwd(), 'firestore.rules');
 const blueprintPath = path.resolve(process.cwd(), 'firebase-blueprint.json');
@@ -21,8 +22,10 @@ test('firestore.rules enforces default-deny safety net and covers all blueprint 
 
   const paths = Object.keys(blueprint.firestore);
   assert.ok(paths.includes('/inquiries/{inquiryId}'));
+  assert.ok(paths.includes('/launch_signups/{signupId}'));
   assert.ok(paths.includes('/admins/{adminId}'));
   assert.match(rulesText, /match \/inquiries\/\{inquiryId\}/);
+  assert.match(rulesText, /match \/launch_signups\/\{signupId\}/);
   assert.match(rulesText, /match \/admins\/\{adminId\}/);
 });
 
@@ -65,6 +68,12 @@ test('Dirty Dozen rule guards are present in firestore.rules', () => {
 
   // #12 admins collection denies all client writes
   assert.match(rulesText, /allow list, create, update, delete: if false;/);
+
+  // #13 launch_signups enforces strict schema, admin-only reads/deletes, and denies updates
+  assert.match(rulesText, /function isValidLaunchSignup\(data\)/);
+  assert.match(rulesText, /allow get: if isAdmin\(\) && isValidId\(signupId\);/);
+  assert.match(rulesText, /allow update: if false;/);
+  assert.match(rulesText, /allow delete: if isAdmin\(\) && isValidId\(signupId\);/);
 });
 
 test('validation regexes and status enums stay synchronized with firebase-blueprint.json', () => {
@@ -72,4 +81,8 @@ test('validation regexes and status enums stay synchronized with firebase-bluepr
   assert.equal(props.referenceCode.pattern, REFERENCE_CODE_PATTERN.source);
   assert.equal(props.email.pattern, EMAIL_PATTERN.source);
   assert.deepEqual(props.status.enum, [...INQUIRY_STATUSES]);
+
+  const signupProps = blueprint.entities.LaunchSignup.properties;
+  assert.equal(signupProps.email.pattern, EMAIL_PATTERN.source);
+  assert.deepEqual(signupProps.source.enum, [...WAITLIST_SOURCES]);
 });

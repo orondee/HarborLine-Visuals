@@ -8,11 +8,13 @@ export const SITE_IMAGES = {
   commercialAtrium: `${assetBase}property_commercial_atrium_1797282625184.jpg`,
   penthouseReel: `${assetBase}property_vertical_reel_1797282624722.jpg`,
   estateCourtyard: `${assetBase}luxury_estate_courtyard_1798497397852.jpg`,
+  wilmingtonWaterfront: `${assetBase}wilmington_waterfront_1798508470066.jpg`,
 } as const;
 
 export const PRICING_SHEET_IMAGE = `${BASE_URL}assets/pricing-sheet-2027-no-bundles.png`;
 
 export const BRAND_LOGO_IMAGE = `${BASE_URL}assets/aistudio/394651C9-80A4-4D86-A3AB-89A6232B021A_2f759ce1.png`;
+export const BRAND_LOGO_FOOTER_DARK = `${BASE_URL}assets/logo-footer-dark.png`;
 export const BRAND_LOGO_VIDEO = `${BASE_URL}assets/aistudio/authenticated_video_608f81b0a2a896735a516416df08afd6abfb8109d04cd75139f6ee5bd5474c27_a7b3faa1.mp4`;
 export const VERTICAL_REEL_BACKDROP = `${BASE_URL}assets/vertical-reel-backdrop.jpg`;
 
