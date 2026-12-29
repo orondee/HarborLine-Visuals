@@ -140,6 +140,152 @@ export function VideoPlayerModal({
     }
   };
 
+  const isVerticalVideo = project.aspectRatio === '9:16' && Boolean(project.videoUrl);
+
+  const modalHeader = (
+    <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-3.5 border-b border-[#DCE3EA] bg-white shrink-0">
+      <div className="min-w-0">
+        <div className="flex items-center gap-2 text-xs text-[#627D98] truncate">
+          <span>{project.category}</span>
+          <span aria-hidden="true">·</span>
+          <span>{project.location}</span>
+          <span aria-hidden="true">·</span>
+          <span>{project.deliverable}</span>
+        </div>
+        <h2
+          id="video-modal-title"
+          className="text-lg sm:text-xl font-bold text-[#102A43] truncate mt-0.5"
+        >
+          {project.title}
+        </h2>
+      </div>
+
+      <div className="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onClick={() => onSelectProject('prev')}
+          aria-label="Previous portfolio video"
+          className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7] transition-colors"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => onSelectProject('next')}
+          aria-label="Next portfolio video"
+          className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7] transition-colors"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close video player"
+          className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#102A43] hover:bg-[#F3F5F7] transition-colors ml-1"
+        >
+          <X className="w-5 h-5" />
+        </button>
+      </div>
+    </div>
+  );
+
+  const playerControls = (
+    <div className="bg-[#0B1F33] border-t border-white/10 px-4 sm:px-6 py-3 shrink-0">
+      {/* Timeline Scrubber */}
+      <div className="relative flex items-center mb-3">
+        <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-white transition-[width] duration-150"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={Math.max(1, Math.floor(effectiveDuration))}
+          step={1}
+          value={Math.floor(currentSec)}
+          onChange={(e) => handleSeek(Number(e.target.value))}
+          aria-label="Seek video timeline"
+          className="absolute inset-0 w-full h-5 -top-1.5 opacity-0 cursor-pointer"
+        />
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 text-white">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => setIsPlaying((prev) => !prev)}
+            aria-label={isPlaying ? 'Pause video' : 'Play video'}
+            className="w-10 h-10 inline-flex items-center justify-center rounded-md bg-white/12 hover:bg-white/20 transition-colors"
+          >
+            {isPlaying ? (
+              <Pause className="w-4 h-4 fill-current" />
+            ) : (
+              <Play className="w-4 h-4 ml-0.5 fill-current" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              handleSeek(0);
+              setIsPlaying(true);
+            }}
+            aria-label="Restart video"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-md bg-white/10 hover:bg-white/20 transition-colors"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+
+          <span className="text-xs font-mono tabular-nums text-[#D9E2EC] ml-1">
+            {formatTimecode(currentSec)} / {formatTimecode(effectiveDuration)}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {project.videoUrl ? (
+            <button
+              type="button"
+              onClick={() => setIsMuted((prev) => !prev)}
+              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+              className="w-10 h-10 inline-flex items-center justify-center rounded-md bg-white/12 hover:bg-white/20 transition-colors"
+            >
+              {isMuted ? (
+                <VolumeX className="w-4 h-4" />
+              ) : (
+                <Volume2 className="w-4 h-4" />
+              )}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPreviewRawLog((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                previewRawLog
+                  ? 'bg-white text-[#102A43]'
+                  : 'bg-white/12 text-white hover:bg-white/20'
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{previewRawLog ? 'Showing Raw LOG' : 'Compare Raw LOG'}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setPlaybackRate((prev) => (prev === 1 ? 1.5 : 1))}
+            aria-label={`Playback speed ${playbackRate}x`}
+            className="px-3 py-2 text-xs font-mono tabular-nums rounded-md bg-white/12 hover:bg-white/20 transition-colors"
+          >
+            {playbackRate}x
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div
       role="dialog"
@@ -152,53 +298,105 @@ export function VideoPlayerModal({
         }
       }}
     >
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-white rounded-lg overflow-hidden shadow-2xl border border-[#DCE3EA] my-auto">
-        {/* Top Modal Header */}
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-3.5 border-b border-[#DCE3EA] bg-white shrink-0">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs text-[#627D98] truncate">
-              <span>{project.category}</span>
-              <span aria-hidden="true">·</span>
-              <span>{project.location}</span>
-              <span aria-hidden="true">·</span>
-              <span>{project.deliverable}</span>
+      <div
+        className={`relative w-full ${
+          isVerticalVideo ? 'max-w-4xl lg:max-w-5xl' : 'max-w-4xl'
+        } max-h-[92vh] flex flex-col bg-white rounded-lg overflow-hidden shadow-2xl border border-[#DCE3EA] my-auto`}
+      >
+        {isVerticalVideo ? (
+          <div className="w-full min-w-0 grid grid-cols-1 lg:grid-cols-[400px_minmax(0,1fr)] xl:grid-cols-[430px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] max-h-[92vh] overflow-y-auto lg:overflow-hidden">
+            {/* Single Header: top on mobile, top-right on desktop */}
+            <div className="order-1 lg:order-none lg:col-start-2 lg:row-start-1 min-w-0">
+              {modalHeader}
             </div>
-            <h2
-              id="video-modal-title"
-              className="text-lg sm:text-xl font-bold text-[#102A43] truncate mt-0.5"
-            >
-              {project.title}
-            </h2>
-          </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => onSelectProject('prev')}
-              aria-label="Previous portfolio video"
-              className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7] transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectProject('next')}
-              aria-label="Next portfolio video"
-              className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7] transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Close video player"
-              className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#102A43] hover:bg-[#F3F5F7] transition-colors ml-1"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            {/* Tall Unobstructed Vertical Video Stage: second on mobile, full-height left pane on desktop */}
+            <div className="order-2 lg:order-none lg:col-start-1 lg:row-start-1 lg:row-span-2 bg-[#0B1F33] flex flex-col min-h-0">
+              <div className="relative bg-[#0B1F33] flex items-center justify-center flex-1 min-h-0 overflow-hidden">
+                <video
+                  key={project.id}
+                  ref={videoRef}
+                  src={project.videoUrl}
+                  playsInline
+                  muted={isMuted}
+                  onClick={() => setIsPlaying((prev) => !prev)}
+                  onLoadedMetadata={(e) => {
+                    const dur = e.currentTarget.duration;
+                    if (Number.isFinite(dur) && dur > 0) {
+                      setVideoDuration(dur);
+                    }
+                  }}
+                  onTimeUpdate={(e) => setCurrentSec(e.currentTarget.currentTime)}
+                  onEnded={() => setIsPlaying(false)}
+                  className="h-full max-h-[52vh] lg:max-h-[calc(92vh-96px)] w-auto max-w-full aspect-[9/16] object-contain bg-[#0B1F33] cursor-pointer"
+                />
+              </div>
+              {playerControls}
+            </div>
+
+            {/* Project Details: third on mobile, bottom-right on desktop */}
+            <div className="order-3 lg:order-none lg:col-start-2 lg:row-start-2 min-w-0 p-5 sm:p-7 flex flex-col justify-between gap-6 bg-white lg:overflow-y-auto">
+              <div className="space-y-6">
+                <p className="text-sm sm:text-base text-[#202B35] leading-relaxed">
+                  {project.summary}
+                </p>
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold text-[#627D98]">Scene Chapters</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.chapters.map((chapter) => {
+                      const isCurrent = chapter.id === activeChapter.id;
+                      return (
+                        <button
+                          key={chapter.id}
+                          type="button"
+                          onClick={() => {
+                            handleSeek(chapter.startSec);
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-2 text-xs font-medium rounded-md border transition-colors whitespace-nowrap ${
+                            isCurrent
+                              ? 'bg-[#102A43] text-white border-[#102A43]'
+                              : 'bg-[#F3F5F7] text-[#202B35] border-[#DCE3EA] hover:border-[#627D98]'
+                          }`}
+                        >
+                          <span className="font-mono tabular-nums opacity-75 mr-1.5">
+                            {formatTimecode(chapter.startSec)}
+                          </span>
+                          {chapter.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="pt-5 border-t border-[#DCE3EA] space-y-2.5">
+                  <p className="text-xs font-semibold text-[#627D98]">Post-Production Scope</p>
+                  <ul className="space-y-2 text-sm text-[#202B35]">
+                    {project.editingHighlights.map((highlight) => (
+                      <li key={highlight} className="flex items-start gap-2">
+                        <span className="text-[#627D98] mt-0.5" aria-hidden="true">
+                          —
+                        </span>
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onInquireSimilar(project)}
+                className="w-full py-3.5 px-5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors"
+              >
+                Request a Similar Edit
+              </button>
+            </div>
           </div>
-        </div>
+        ) : (
+          <>
+            {/* Top Modal Header */}
+            {modalHeader}
+
 
         {/* Cinema Viewport (unobstructed frame) */}
         <div className="relative bg-[#0B1F33] aspect-video max-h-[48vh] w-full overflow-hidden shrink-0">
@@ -278,99 +476,7 @@ export function VideoPlayerModal({
         </div>
 
         {/* Dedicated Player Controls Bar (below video so no video text is covered) */}
-        <div className="bg-[#0B1F33] border-t border-white/10 px-4 sm:px-6 py-3 shrink-0">
-            {/* Timeline Scrubber */}
-            <div className="relative flex items-center mb-3">
-              <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-white transition-[width] duration-150"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={Math.max(1, Math.floor(effectiveDuration))}
-                step={1}
-                value={Math.floor(currentSec)}
-                onChange={(e) => handleSeek(Number(e.target.value))}
-                aria-label="Seek video timeline"
-                className="absolute inset-0 w-full h-5 -top-1.5 opacity-0 cursor-pointer"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 text-white">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={() => setIsPlaying((prev) => !prev)}
-                  aria-label={isPlaying ? 'Pause video' : 'Play video'}
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-md bg-white/12 hover:bg-white/20 transition-colors"
-                >
-                  {isPlaying ? (
-                    <Pause className="w-4 h-4 fill-current" />
-                  ) : (
-                    <Play className="w-4 h-4 ml-0.5 fill-current" />
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleSeek(0);
-                    setIsPlaying(true);
-                  }}
-                  aria-label="Restart video"
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-md bg-white/10 hover:bg-white/20 transition-colors"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                </button>
-
-                <span className="text-xs font-mono tabular-nums text-[#D9E2EC] ml-1">
-                  {formatTimecode(currentSec)} / {formatTimecode(effectiveDuration)}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                {project.videoUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => setIsMuted((prev) => !prev)}
-                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                    className="w-10 h-10 inline-flex items-center justify-center rounded-md bg-white/12 hover:bg-white/20 transition-colors"
-                  >
-                    {isMuted ? (
-                      <VolumeX className="w-4 h-4" />
-                    ) : (
-                      <Volume2 className="w-4 h-4" />
-                    )}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setPreviewRawLog((prev) => !prev)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                      previewRawLog
-                        ? 'bg-white text-[#102A43]'
-                        : 'bg-white/12 text-white hover:bg-white/20'
-                    }`}
-                  >
-                    <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{previewRawLog ? 'Showing Raw LOG' : 'Compare Raw LOG'}</span>
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setPlaybackRate((prev) => (prev === 1 ? 1.5 : 1))}
-                  aria-label={`Playback speed ${playbackRate}x`}
-                  className="px-3 py-2 text-xs font-mono tabular-nums rounded-md bg-white/12 hover:bg-white/20 transition-colors"
-                >
-                  {playbackRate}x
-                </button>
-              </div>
-            </div>
-        </div>
+        {playerControls}
 
         {/* Chapters & Project Details */}
         <div className="p-5 sm:p-6 bg-white grid grid-cols-1 lg:grid-cols-12 gap-5 overflow-y-auto">
@@ -430,6 +536,8 @@ export function VideoPlayerModal({
             </button>
           </div>
         </div>
+          </>
+        )}
       </div>
     </div>
   );

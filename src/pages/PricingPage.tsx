@@ -74,7 +74,7 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
             >
               <MediaImage
                 src={PRICING_SHEET_IMAGE}
-                alt="HarborLine Visuals 2027 Launch Pricing sheet showing First-Time Customer Special $60, individual reel services, and 3-Reel and 5-Reel bundles"
+                alt="HarborLine Visuals 2027 Launch Pricing sheet showing First-Time Customer Special $60 and individual reel services"
                 loading="eager"
                 className="w-full h-auto block object-contain"
                 fallbackTitle="2027 Launch Pricing"

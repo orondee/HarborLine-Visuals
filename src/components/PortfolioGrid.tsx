@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Play } from 'lucide-react';
+import { VERTICAL_REEL_BACKDROP } from '../data/assets';
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS } from '../data/portfolio';
 import type { PortfolioCategory, PortfolioProject } from '../types/site';
 import {
@@ -80,27 +81,49 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
             ? 'md:col-span-6 lg:col-span-4'
             : 'md:col-span-3';
 
+          const isVerticalVideo = project.aspectRatio === '9:16' && Boolean(project.videoUrl);
+
           return (
             <article
               key={project.id}
-              className={`${colSpanClass} group flex flex-col bg-white rounded-lg overflow-hidden border border-[#DCE3EA] transition-all duration-200 hover:border-[#627D98] hover:shadow-md`}
+              className={`${colSpanClass} group flex flex-col ${
+                isVerticalVideo ? 'lg:flex-row' : ''
+              } bg-white rounded-lg overflow-hidden border border-[#DCE3EA] transition-all duration-200 hover:border-[#627D98] hover:shadow-md`}
             >
               {/* Video Thumbnail Trigger */}
               <button
                 type="button"
                 onClick={() => onOpenProject(project)}
                 aria-label={`Play video: ${project.title}`}
-                className="relative block w-full aspect-video overflow-hidden bg-[#0B1F33] text-left focus-visible:outline-offset-[-2px]"
+                className={`relative block overflow-hidden bg-[#0B1F33] text-left focus-visible:outline-offset-[-2px] ${
+                  isVerticalVideo
+                    ? 'w-full aspect-video lg:aspect-auto lg:w-[270px] xl:w-[294px] lg:shrink-0 lg:self-stretch'
+                    : 'w-full aspect-video'
+                }`}
               >
                 {project.videoUrl ? (
-                  <video
-                    src={`${project.videoUrl}#t=1`}
-                    preload="metadata"
-                    muted
-                    playsInline
-                    aria-hidden="true"
-                    className="w-full h-full object-contain bg-[#0B1F33] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                  />
+                  <>
+                    {isVerticalVideo && (
+                      <img
+                        src={VERTICAL_REEL_BACKDROP}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover scale-105 opacity-90 lg:hidden"
+                      />
+                    )}
+                    <video
+                      src={`${project.videoUrl}#t=1`}
+                      preload="metadata"
+                      muted
+                      playsInline
+                      aria-hidden="true"
+                      className={`relative z-10 w-full h-full ${
+                        isVerticalVideo
+                          ? 'object-contain lg:object-cover lg:object-center'
+                          : 'object-contain bg-[#0B1F33]'
+                      } transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
+                    />
+                  </>
                 ) : (
                   <MediaImage
                     src={project.thumbnail}
@@ -113,13 +136,13 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                 {/* Measured Dark Scrim for Play Button & Duration Contrast */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/75 via-[#0B1F33]/15 to-transparent transition-opacity duration-200 group-hover:from-[#0B1F33]/85"
+                  className="absolute inset-0 z-20 bg-gradient-to-t from-[#0B1F33]/75 via-[#0B1F33]/15 to-transparent transition-opacity duration-200 group-hover:from-[#0B1F33]/85"
                 />
 
                 {/* Centered Play Control */}
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 flex items-center justify-center"
+                  className="absolute inset-0 z-20 flex items-center justify-center"
                 >
                   <span className="w-14 h-14 rounded-full bg-white/95 text-[#102A43] flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-105">
                     <Play className="w-5 h-5 ml-0.5 fill-current" />
@@ -127,7 +150,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                 </span>
 
                 {/* Bottom Unboxed Timecode & Format */}
-                <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-xs text-white/95">
+                <div className="absolute bottom-3.5 left-4 right-4 z-20 flex items-center justify-between text-xs text-white/95">
                   <span className="font-medium truncate">{project.deliverable}</span>
                   <span className="font-mono tabular-nums shrink-0 ml-3">
                     {formatTimecode(project.durationSec)}
@@ -136,9 +159,9 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
               </button>
 
               {/* Card Editorial Info */}
-              <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs text-[#627D98]">
+              <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4 min-w-0">
+                <div className={isVerticalVideo ? 'space-y-3' : 'space-y-2'}>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#627D98]">
                     <span>{project.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{project.location}</span>
@@ -148,7 +171,11 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                   <h3 className="text-lg font-bold text-[#102A43] tracking-tight">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-[#202B35]/80 leading-relaxed line-clamp-2">
+                  <p
+                    className={`text-sm text-[#202B35]/80 leading-relaxed ${
+                      isVerticalVideo ? 'lg:line-clamp-none line-clamp-2' : 'line-clamp-2'
+                    }`}
+                  >
                     {project.summary}
                   </p>
                 </div>
