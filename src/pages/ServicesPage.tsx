@@ -152,8 +152,12 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
             {WORKFLOW_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="bg-white p-7 rounded-lg border border-[#DCE3EA] transition-colors hover:border-[#CA9C2B]/60 space-y-3"
+                className="relative bg-white p-7 rounded-lg border border-[#DCE3EA] transition-colors hover:border-[#CA9C2B]/60 space-y-3"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute left-7 top-[-1px] w-8 h-[1.5px] bg-[#CA9C2B]"
+                />
                 <span className="text-xs font-mono font-semibold text-[#9A7418] tabular-nums">
                   {item.step}
                 </span>

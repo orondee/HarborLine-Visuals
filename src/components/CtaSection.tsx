@@ -9,8 +9,12 @@ interface CtaSectionProps {
 
 export function CtaSection({ onStartProject }: CtaSectionProps) {
   return (
-    <section className="relative bg-[#102A43] text-white border-t border-[#E5C15C]/25">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-[#102A43] text-white border-t border-[#E5C15C]/25">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(229,193,92,0.12),rgba(16,42,67,0)_70%)]"
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-24">
         <div className="max-w-3xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-3">
             <span aria-hidden="true" className="w-6 h-[1px] bg-[#E5C15C]/70" />

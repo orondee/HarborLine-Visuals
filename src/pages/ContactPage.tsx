@@ -269,9 +269,12 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
       <section className="bg-[#F3F5F7] border-b border-[#DCE3EA] py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-sm font-medium text-[#627D98]">
-              {INQUIRIES_OPEN ? 'Start a Conversation' : `Launching ${LAUNCH_DATE_LABEL}`}
-            </p>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+              <p className="text-sm font-medium text-[#9A7418]">
+                {INQUIRIES_OPEN ? 'Start a Conversation' : `Launching ${LAUNCH_DATE_LABEL}`}
+              </p>
+            </div>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#102A43] leading-[1.1]">
               Request a Custom Project Quote.
             </h1>

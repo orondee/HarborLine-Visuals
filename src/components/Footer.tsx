@@ -42,7 +42,9 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
 
           {/* Navigation Column */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-sm font-semibold text-white tracking-wide">Navigation</h3>
+            <h3 className="text-sm font-semibold text-white tracking-wide pb-2 border-b border-[#E5C15C]/20 inline-block">
+              Navigation
+            </h3>
             <ul className="space-y-2.5 text-sm text-[#BCCCDC]">
               {(
                 [
@@ -52,14 +54,13 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
                   ['Pricing', 'pricing'],
                   ['About Us', 'about'],
                   ['Contact', 'contact'],
-                  ['Studio Inbox', 'inbox'],
                 ] as [string, PageRoute][]
               ).map(([label, page]) => (
                 <li key={page}>
                   <a
                     href={`#${page}`}
                     onClick={(e) => handleLink(e, page)}
-                    className="hover:text-white transition-colors"
+                    className="hover:text-[#F0D589] transition-colors"
                   >
                     {label}
                   </a>
@@ -70,7 +71,9 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
 
           {/* Services Column */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-sm font-semibold text-white tracking-wide">Editing Services</h3>
+            <h3 className="text-sm font-semibold text-white tracking-wide pb-2 border-b border-[#E5C15C]/20 inline-block">
+              Editing Services
+            </h3>
             <ul className="space-y-2.5 text-sm text-[#BCCCDC]">
               {[
                 'Standard Property Walkthrough Editing',
@@ -83,7 +86,7 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onSelectServiceQuote(service)}
-                    className="text-left hover:text-white transition-colors"
+                    className="text-left hover:text-[#F0D589] transition-colors"
                   >
                     {service}
                   </button>
@@ -94,12 +97,14 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
 
           {/* Contact Column */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-sm font-semibold text-white tracking-wide">Studio Inquiries</h3>
+            <h3 className="text-sm font-semibold text-white tracking-wide pb-2 border-b border-[#E5C15C]/20 inline-block">
+              Studio Inquiries
+            </h3>
             <div className="space-y-2.5 text-sm text-[#BCCCDC]">
               <p>
                 <a
                   href="mailto:harborlinevisuals@gmail.com"
-                  className="text-white hover:underline underline-offset-4"
+                  className="text-white hover:text-[#F0D589] hover:underline underline-offset-4 transition-colors"
                 >
                   harborlinevisuals@gmail.com
                 </a>
@@ -121,7 +126,7 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#BCCCDC] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 text-[#BCCCDC] hover:text-[#F0D589] transition-colors"
                   >
                     <span>{social.label}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
@@ -134,7 +139,19 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9FB3C8]">
           <p>© {new Date().getFullYear()} HarborLine Visuals. All rights reserved.</p>
-          <p>{SERVICE_REGION_SHORT} · Real Estate Post-Production</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p>{SERVICE_REGION_SHORT} · Real Estate Post-Production</p>
+            <span aria-hidden="true" className="hidden sm:inline opacity-40">
+              ·
+            </span>
+            <a
+              href="#inbox"
+              onClick={(e) => handleLink(e, 'inbox')}
+              className="hover:text-[#F0D589] transition-colors"
+            >
+              Studio Inbox
+            </a>
+          </div>
         </div>
       </div>
     </footer>

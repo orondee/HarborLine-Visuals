@@ -131,20 +131,20 @@ export function HomePage({
       {/* Quiet Discipline Strip below Hero */}
       <div className="bg-[#F3F5F7] border-b border-[#DCE3EA]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm text-[#202B35]">
-            <div className="flex items-center gap-2.5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-[#DCE3EA] text-xs sm:text-sm text-[#202B35]">
+            <div className="flex items-center gap-2.5 lg:pr-6">
               <span className="font-mono font-medium text-[#9A7418] tabular-nums">01</span>
               <span className="font-medium">Phone &amp; Camera Footage Editing</span>
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 lg:px-6">
               <span className="font-mono font-medium text-[#9A7418] tabular-nums">02</span>
               <span className="font-medium">Architectural Color Grading</span>
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 lg:px-6">
               <span className="font-mono font-medium text-[#9A7418] tabular-nums">03</span>
               <span className="font-medium">Vertical Social Media Reels</span>
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 lg:pl-6">
               <span className="font-mono font-medium text-[#9A7418] tabular-nums">04</span>
               <span className="font-medium">24–72 Hour Turnaround</span>
             </div>

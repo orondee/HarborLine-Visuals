@@ -85,7 +85,7 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
       {/* Mission Statement Band */}
       <section className="bg-[#F3F5F7] border-y border-[#DCE3EA] py-20 lg:py-24">
         <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto bg-white p-3 sm:p-5 rounded-xl border border-[#DCE3EA] shadow-xs">
             <BrandLogoReveal />
           </div>
           <div className="max-w-4xl mx-auto text-center space-y-6">
@@ -156,7 +156,11 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 content-center">
             {STUDIO_STANDARDS.map((item) => (
-              <div key={item.index} className="pt-6 border-t border-[#DCE3EA] space-y-3">
+              <div key={item.index} className="relative pt-6 border-t border-[#DCE3EA] space-y-3">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-[-1px] w-8 h-[1.5px] bg-[#CA9C2B]"
+                />
                 <span className="text-xs font-mono font-semibold text-[#9A7418] tabular-nums">
                   {item.index}
                 </span>
