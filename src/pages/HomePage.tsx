@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import { SITE_IMAGES } from '../data/assets';
+import {
+  LOCAL_COMMUNITIES_TEXT,
+  SERVICE_REGION_SHORT,
+} from '../data/location';
 import { HOME_SERVICE_PREVIEWS, WHY_CHOOSE_BENEFITS } from '../data/services';
 import type { PageRoute, PortfolioProject } from '../types/site';
 import { BrandLogoReveal } from '../components/BrandLogoReveal';
@@ -56,8 +60,8 @@ export function HomePage({
           <div className="max-w-2xl space-y-6 animate-hero-enter">
             <p className="text-sm font-medium text-[#BCCCDC] tracking-wide">
               {INQUIRIES_OPEN
-                ? 'HarborLine Visuals · Real Estate Post-Production'
-                : `HarborLine Visuals · Launching ${LAUNCH_DATE_LABEL}`}
+                ? `HarborLine Visuals · ${SERVICE_REGION_SHORT}`
+                : `HarborLine Visuals · ${SERVICE_REGION_SHORT} · Launching ${LAUNCH_DATE_LABEL}`}
             </p>
 
             <div className="space-y-3.5">
@@ -258,6 +262,13 @@ export function HomePage({
                   work from phone photos and video or a full camera shoot, we bring
                   architectural discipline, consistent color science, and seamless partner
                   communication.
+                </p>
+                <p className="text-sm text-[#627D98] leading-relaxed pt-1 border-t border-[#DCE3EA]">
+                  <span className="font-semibold text-[#102A43]">
+                    {SERVICE_REGION_SHORT}.
+                  </span>{' '}
+                  Locally rooted serving {LOCAL_COMMUNITIES_TEXT}, with seamless remote
+                  delivery nationwide.
                 </p>
               </div>
 

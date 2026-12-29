@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
+import { LOCAL_COMMUNITIES_TEXT, STUDIO_REGION } from '../data/location';
 import { getPackageDetail, PROJECT_TYPE_OPTIONS } from '../data/services';
 import { PackageSummaryCard } from '../components/PackageSummaryCard';
 import { submitInquiryToCloud } from '../services/inquiryService';
@@ -274,9 +275,9 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
               Request a Custom Project Quote.
             </h1>
             <p className="text-base sm:text-lg text-[#202B35]/80 leading-relaxed">
-              Send your listing details, phone or camera footage link, and timeline. Every
-              submission goes straight to our editing desk so multiple agents and teams can
-              coordinate seamlessly.
+              Send your listing details, phone or camera footage link, and timeline. Based in{' '}
+              {STUDIO_REGION} and serving Wilmington, Burgaw, Jacksonville, Surf City, and
+              clients nationwide, every submission goes straight to our editing desk.
             </p>
           </div>
         </div>
@@ -392,13 +393,32 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-[#627D98]">Hours</dt>
-                  <dd className="text-[#202B35] font-medium">9:00 AM – 6:00 PM PST</dd>
+                  <dd className="text-[#202B35] font-medium">9:00 AM – 6:00 PM ET</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-[#627D98]">Quote Response</dt>
                   <dd className="text-[#202B35] font-medium">Within 1 Business Day</dd>
                 </div>
               </dl>
+            </div>
+
+            <div className="pt-8 border-t border-[#DCE3EA] space-y-3">
+              <h3 className="text-sm font-semibold text-[#102A43]">Service Area</h3>
+              <dl className="space-y-2.5 text-sm">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-[#627D98]">Studio Base</dt>
+                  <dd className="text-[#202B35] font-medium text-right">{STUDIO_REGION}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-[#627D98]">Remote Delivery</dt>
+                  <dd className="text-[#202B35] font-medium text-right">
+                    Nationwide (U.S.)
+                  </dd>
+                </div>
+              </dl>
+              <p className="text-xs text-[#627D98] leading-relaxed pt-1">
+                Locally serving {LOCAL_COMMUNITIES_TEXT}.
+              </p>
             </div>
 
             <div className="pt-8 border-t border-[#DCE3EA] space-y-4">
@@ -799,7 +819,7 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                       type="text"
                       value={formData.propertyAddress}
                       onChange={(e) => handleFieldChange('propertyAddress', e.target.value)}
-                      placeholder="e.g. 420 Harbor Bluff Dr, Newport Beach"
+                      placeholder="e.g. 420 Market St, Wilmington, NC"
                       aria-invalid={Boolean(errors.propertyAddress)}
                       className={`w-full px-4 py-3 text-sm rounded-md border bg-white text-[#202B35] placeholder:text-[#627D98]/60 transition-colors ${
                         errors.propertyAddress

@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { SERVICE_AREA_SUMMARY } from '../data/location';
 import { DETAILED_SERVICES, WORKFLOW_STEPS } from '../data/services';
 import { CtaSection } from '../components/CtaSection';
 import { MediaImage } from '../components/MediaImage';
@@ -25,6 +26,7 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
               direction, and delivery schedule—so you only invest in the exact finishing your
               listing requires.
             </p>
+            <p className="text-sm text-[#627D98] leading-relaxed">{SERVICE_AREA_SUMMARY}</p>
           </div>
         </div>
       </section>

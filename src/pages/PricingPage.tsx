@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Maximize2, X } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import { PRICING_SHEET_IMAGE } from '../data/assets';
+import { SERVICE_AREA_SUMMARY } from '../data/location';
 import {
   getPackageDetail,
   PRICING_BUNDLES,
@@ -57,6 +58,7 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
               our $60 first-time customer special, choose individual services as you list, or
               save on multi-reel bundles tailored to active agents and studios.
             </p>
+            <p className="text-sm text-[#627D98] leading-relaxed">{SERVICE_AREA_SUMMARY}</p>
           </div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import type { PortfolioProject } from '../types/site';
+import { SERVICE_AREA_SUMMARY } from '../data/location';
 import { CtaSection } from '../components/CtaSection';
 import { PortfolioGrid } from '../components/PortfolioGrid';
 
@@ -22,6 +23,7 @@ export function PortfolioPage({ onOpenProject, onStartProject }: PortfolioPagePr
               edited chapters, and compare original photo or video footage against our final
               architectural color grade.
             </p>
+            <p className="text-sm text-[#627D98] leading-relaxed">{SERVICE_AREA_SUMMARY}</p>
           </div>
         </div>
       </section>

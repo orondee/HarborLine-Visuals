@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
+import { SERVICE_AREA_SUMMARY, SERVICE_REGION_SHORT } from '../data/location';
 import { BrandLogo } from './BrandLogo';
 import type { PageRoute } from '../types/site';
 
@@ -30,8 +31,7 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
             </a>
             <p className="text-sm text-[#BCCCDC] leading-relaxed max-w-sm">
               Dedicated real estate video editing studio turning listing photos, phone clips,
-              and camera footage into polished property films for agents, photographers, and
-              brokerages.
+              and camera footage into polished property films. {SERVICE_AREA_SUMMARY}
             </p>
           </div>
 
@@ -129,7 +129,7 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9FB3C8]">
           <p>© {new Date().getFullYear()} HarborLine Visuals. All rights reserved.</p>
-          <p>Real Estate Post-Production &amp; Architectural Visual Storytelling</p>
+          <p>{SERVICE_REGION_SHORT} · Real Estate Post-Production</p>
         </div>
       </div>
     </footer>
