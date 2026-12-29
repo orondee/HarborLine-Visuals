@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
-import { SITE_IMAGES } from '../data/assets';
+import { HOME_HERO_PIER_IMAGE } from '../data/assets';
 import {
   LOCAL_COMMUNITIES_TEXT,
   SERVICE_REGION_SHORT,
@@ -44,17 +44,17 @@ export function HomePage({
         {/* Background Cinematic Architectural Frame */}
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
           <MediaImage
-            src={SITE_IMAGES.heroWaterfront}
-            alt="Luxury coastal glass estate illuminated at twilight overlooking calm navy waters"
+            src={HOME_HERO_PIER_IMAGE}
+            alt="Local coastal North Carolina pier stretching into ocean waves under a pastel twilight sky"
             loading="eager"
-            className={`w-full h-full object-cover object-center ${
+            className={`w-full h-full object-cover object-[center_42%] ${
               ambientMotionActive ? 'animate-hero-drift' : ''
             }`}
             fallbackTitle="HarborLine Visuals"
           />
-          {/* Measured deep-navy contrast scrim letting warm twilight architecture pop on the right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F33]/88 via-[#102A43]/55 to-[#102A43]/12" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/78 via-transparent to-[#0B1F33]/20" />
+          {/* Measured deep-navy contrast scrim keeping left copy crisp while showcasing the pier & sky */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F33]/88 via-[#102A43]/52 to-[#102A43]/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/75 via-transparent to-[#0B1F33]/25" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 lg:py-32 w-full">
