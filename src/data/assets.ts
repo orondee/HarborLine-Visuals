@@ -18,4 +18,8 @@ export const BRAND_LOGO_FOOTER_DARK = `${BASE_URL}assets/logo-footer-dark.png`;
 export const BRAND_LOGO_VIDEO = `${BASE_URL}assets/aistudio/authenticated_video_608f81b0a2a896735a516416df08afd6abfb8109d04cd75139f6ee5bd5474c27_a7b3faa1.mp4`;
 export const VERTICAL_REEL_BACKDROP = `${BASE_URL}assets/vertical-reel-backdrop.jpg`;
 export const HOME_HERO_PIER_IMAGE = `${assetBase}coastal_pier_hero_1798571257949.jpg`;
+export const PORTFOLIO_THUMBS = {
+  modernLiving: `${BASE_URL}assets/thumb-modern-living.jpg`,
+  verticalReel: `${BASE_URL}assets/thumb-vertical-reel.jpg`,
+} as const;
 

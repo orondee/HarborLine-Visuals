@@ -1,4 +1,4 @@
-import { BASE_URL, SITE_IMAGES } from './assets';
+import { BASE_URL, PORTFOLIO_THUMBS, SITE_IMAGES } from './assets';
 import type { PortfolioCategory, PortfolioProject } from '../types/site';
 
 export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
@@ -31,7 +31,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Balanced daylight interiors transitioning into dusk and pool scenes',
       'Synchronized soundtrack with branded HarborLine Visuals end slate',
     ],
-    thumbnail: SITE_IMAGES.modernResidential,
+    thumbnail: PORTFOLIO_THUMBS.modernLiving,
     videoUrl: `${BASE_URL}assets/aistudio/HarborLine_45s_Clean_End_29e0be54.mp4`,
     featured: true,
     chapters: [
@@ -77,7 +77,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Dynamic room transitions with bed/bath and feature callouts',
       'Day-to-twilight exterior transformation with music sync',
     ],
-    thumbnail: SITE_IMAGES.penthouseReel,
+    thumbnail: PORTFOLIO_THUMBS.verticalReel,
     videoUrl: `${BASE_URL}assets/aistudio/HarborLine_Modern_Blue_Greener_Grass_3c843535.mp4`,
     featured: true,
     chapters: [
@@ -85,7 +85,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         id: 'ch-1',
         label: 'Exterior Hook & Living Space',
         startSec: 0,
-        image: SITE_IMAGES.penthouseReel,
+        image: PORTFOLIO_THUMBS.verticalReel,
         cameraNote: '9:16 Vertical · First Impression Opening',
         motionVariant: 'zoom',
       },

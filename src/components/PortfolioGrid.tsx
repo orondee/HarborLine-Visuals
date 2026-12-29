@@ -113,7 +113,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                   src={project.thumbnail}
                   alt={`${project.title} — ${project.category} real estate video thumbnail`}
                   className={`w-full h-full object-cover ${
-                    isVerticalVideo ? 'object-[68%_center]' : 'object-center'
+                    isVerticalVideo ? 'object-[center_45%]' : 'object-center'
                   } transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
                   fallbackTitle={project.title}
                 />
