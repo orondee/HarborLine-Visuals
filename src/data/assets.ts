@@ -21,5 +21,6 @@ export const HOME_HERO_PIER_IMAGE = `${assetBase}coastal_pier_hero_1798571257949
 export const PORTFOLIO_THUMBS = {
   modernLiving: `${BASE_URL}assets/thumb-modern-living.jpg`,
   verticalReel: `${BASE_URL}assets/thumb-vertical-reel.jpg`,
+  wilmingtonReel: `${BASE_URL}assets/thumb-wilmington-reel.jpg`,
 } as const;
 

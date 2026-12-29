@@ -53,8 +53,8 @@ export function HomePage({
             fallbackTitle="HarborLine Visuals"
           />
           {/* Measured deep-navy contrast scrim keeping left copy crisp while showcasing the pier & sky */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F33]/88 via-[#102A43]/52 to-[#102A43]/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/75 via-transparent to-[#0B1F33]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F33]/92 via-[#102A43]/72 to-[#102A43]/35 sm:from-[#0B1F33]/88 sm:via-[#102A43]/52 sm:to-[#102A43]/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/75 via-[#0B1F33]/12 to-[#0B1F33]/48 sm:via-transparent sm:to-[#0B1F33]/25" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 lg:py-32 w-full">

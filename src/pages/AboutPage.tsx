@@ -4,6 +4,7 @@ import { LOCAL_COMMUNITIES, STUDIO_REGION } from '../data/location';
 import { BrandLogoReveal } from '../components/BrandLogoReveal';
 import { CtaSection } from '../components/CtaSection';
 import { MediaImage } from '../components/MediaImage';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 interface AboutPageProps {
   onNavigateContact: () => void;
@@ -45,7 +46,10 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
             <div className="lg:col-span-7 space-y-5">
-              <p className="text-sm font-medium text-[#627D98]">About HarborLine Visuals</p>
+              <div className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+                <p className="text-sm font-medium text-[#9A7418]">About HarborLine Visuals</p>
+              </div>
               <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#102A43] leading-[1.1]">
                 Bringing Properties to Life Through Visual Storytelling.
               </h1>
@@ -66,12 +70,12 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
           </div>
 
           {/* Large Cinematic Property Image */}
-          <div className="rounded-lg overflow-hidden border border-[#DCE3EA] bg-[#102A43] aspect-[16/9] max-h-[600px] w-full">
+          <div className="group rounded-lg overflow-hidden border border-[#DCE3EA] bg-[#102A43] aspect-[16/9] max-h-[600px] w-full">
             <MediaImage
               src={SITE_IMAGES.heroWaterfront}
               alt="Twilight luxury waterfront glass residence showcasing HarborLine Visuals editorial finish"
               loading="eager"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               fallbackTitle="HarborLine Visuals"
             />
           </div>
@@ -80,13 +84,17 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
 
       {/* Mission Statement Band */}
       <section className="bg-[#F3F5F7] border-y border-[#DCE3EA] py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+        <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
           <div className="max-w-3xl mx-auto">
             <BrandLogoReveal />
           </div>
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <p className="text-sm font-medium text-[#627D98]">Our Mission</p>
-            <blockquote className="text-2xl sm:text-3xl lg:text-[2.125rem] font-bold tracking-tight text-[#102A43] leading-[1.25]">
+            <div className="inline-flex items-center gap-2.5">
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B]" />
+              <p className="text-sm font-medium text-[#9A7418]">Our Mission</p>
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B]" />
+            </div>
+            <blockquote className="font-serif italic font-medium text-3xl sm:text-4xl lg:text-[2.625rem] text-[#102A43] leading-[1.2]">
               &ldquo;Our mission is to help real estate professionals elevate their marketing
               through visually compelling video content.&rdquo;
             </blockquote>
@@ -96,15 +104,18 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
               professionals stay focused on clients, listings, and closing deals.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Studio Craft & Approach */}
       <section className="bg-white py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+        <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
           <div className="lg:col-span-5 flex flex-col justify-between gap-8">
             <div className="space-y-4">
-              <p className="text-sm font-medium text-[#627D98]">Inside the Edit Suite</p>
+              <div className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+                <p className="text-sm font-medium text-[#9A7418]">Inside the Edit Suite</p>
+              </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#102A43]">
                 Quiet Precision Behind Every Frame.
               </h2>
@@ -115,11 +126,11 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
               </p>
             </div>
 
-            <div className="rounded-lg overflow-hidden border border-[#DCE3EA] bg-[#102A43] aspect-[16/10]">
+            <div className="group rounded-lg overflow-hidden border border-[#DCE3EA] bg-[#102A43] aspect-[16/10]">
               <MediaImage
                 src={SITE_IMAGES.estateCourtyard}
                 alt="Twilight coastal estate courtyard and infinity pool reflecting warm interior lighting"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 fallbackTitle="HarborLine Visuals"
               />
             </div>
@@ -146,7 +157,7 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 content-center">
             {STUDIO_STANDARDS.map((item) => (
               <div key={item.index} className="pt-6 border-t border-[#DCE3EA] space-y-3">
-                <span className="text-xs font-mono text-[#627D98] tabular-nums">
+                <span className="text-xs font-mono font-semibold text-[#9A7418] tabular-nums">
                   {item.index}
                 </span>
                 <h3 className="text-xl font-bold text-[#102A43] tracking-tight">
@@ -158,14 +169,17 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
               </div>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Local Roots & Nationwide Service Area */}
       <section className="bg-[#F3F5F7] border-t border-[#DCE3EA] py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-3">
-            <p className="text-sm font-medium text-[#627D98]">Where We Work</p>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+              <p className="text-sm font-medium text-[#9A7418]">Where We Work</p>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#102A43]">
               Local Roots. Nationwide Reach.
             </h2>
@@ -176,9 +190,9 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
-            <div className="bg-white p-7 rounded-lg border border-[#DCE3EA] space-y-4">
+            <div className="bg-white p-7 rounded-lg border border-[#DCE3EA] border-t-2 border-t-[#CA9C2B]/70 space-y-4">
               <div className="space-y-1">
-                <p className="text-xs font-mono text-[#627D98]">01 · Local</p>
+                <p className="text-xs font-mono font-semibold text-[#9A7418]">01 · Local</p>
                 <h3 className="text-lg font-bold text-[#102A43]">
                   {STUDIO_REGION}
                 </h3>
@@ -189,7 +203,7 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#102A43]">
                 {LOCAL_COMMUNITIES.map((town) => (
                   <li key={town} className="flex items-center gap-2">
-                    <span className="text-[#627D98]" aria-hidden="true">
+                    <span className="text-[#CA9C2B]" aria-hidden="true">
                       —
                     </span>
                     <span>{town}</span>
@@ -198,10 +212,10 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
               </ul>
             </div>
 
-            <div className="bg-white p-7 rounded-lg border border-[#DCE3EA] space-y-4 flex flex-col justify-between">
+            <div className="bg-white p-7 rounded-lg border border-[#DCE3EA] border-t-2 border-t-[#102A43] space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <p className="text-xs font-mono text-[#627D98]">02 · Nationwide</p>
+                  <p className="text-xs font-mono font-semibold text-[#9A7418]">02 · Nationwide</p>
                   <h3 className="text-lg font-bold text-[#102A43]">
                     Serving All 50 States
                   </h3>
@@ -217,7 +231,7 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
               </p>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <CtaSection onStartProject={onNavigateContact} />

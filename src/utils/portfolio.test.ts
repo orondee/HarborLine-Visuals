@@ -57,8 +57,8 @@ test('uploaded videos are registered in Modern Residential and Short-Form Ads wi
 
   const reel = PORTFOLIO_PROJECTS.find((p) => p.id === 'harborline-property-reel');
   assert.ok(reel);
-  assert.equal(reel.videoUrl, '/assets/aistudio/HarborLine_Modern_Blue_Greener_Grass_3c843535.mp4');
-  assert.equal(reel.durationSec, 35);
+  assert.equal(reel.videoUrl, '/assets/aistudio/4f123e1d-8fc5-44e6-85a6-deaf823394cf_4a94345f.mp4');
+  assert.equal(reel.durationSec, 20);
   assert.equal(reel.aspectRatio, '9:16');
 });
 

@@ -3,6 +3,7 @@ import { SERVICE_AREA_SUMMARY } from '../data/location';
 import { DETAILED_SERVICES, WORKFLOW_STEPS } from '../data/services';
 import { CtaSection } from '../components/CtaSection';
 import { MediaImage } from '../components/MediaImage';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 interface ServicesPageProps {
   onInquireService: (projectType: string) => void;
@@ -16,7 +17,10 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
       <section className="bg-[#F3F5F7] border-b border-[#DCE3EA] py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl space-y-5">
-            <p className="text-sm font-medium text-[#627D98]">Post-Production Services</p>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+              <p className="text-sm font-medium text-[#9A7418]">Post-Production Services</p>
+            </div>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#102A43] leading-[1.1]">
               Tailored Real Estate Video Editing for Every Listing.
             </h1>
@@ -37,38 +41,42 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
           {DETAILED_SERVICES.map((service, index) => {
             const imageFirst = index % 2 === 0;
             return (
-              <article
+              <ScrollReveal
                 key={service.id}
-                id={service.id}
-                className="py-14 lg:py-20 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch"
+                delayMs={index * 60}
+                className="py-14 lg:py-20 first:pt-0 last:pb-0"
               >
-                {/* Visual Column */}
-                <div
-                  className={`lg:col-span-6 ${
-                    imageFirst ? 'lg:order-1' : 'lg:order-2'
-                  }`}
+                <article
+                  id={service.id}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch"
                 >
-                  <div className="h-full min-h-[280px] lg:min-h-[380px] rounded-lg overflow-hidden border border-[#DCE3EA] bg-[#102A43]">
-                    <MediaImage
-                      src={service.image}
-                      alt={service.imageAlt}
-                      className="w-full h-full object-cover"
-                      fallbackTitle={service.title}
-                    />
+                  {/* Visual Column */}
+                  <div
+                    className={`lg:col-span-6 ${
+                      imageFirst ? 'lg:order-1' : 'lg:order-2'
+                    }`}
+                  >
+                    <div className="group h-full min-h-[280px] lg:min-h-[380px] rounded-lg overflow-hidden border border-[#DCE3EA] bg-[#102A43]">
+                      <MediaImage
+                        src={service.image}
+                        alt={service.imageAlt}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        fallbackTitle={service.title}
+                      />
+                    </div>
                   </div>
-                </div>
 
-                {/* Editorial Detail Column */}
-                <div
-                  className={`lg:col-span-6 flex flex-col justify-between gap-8 ${
-                    imageFirst ? 'lg:order-2' : 'lg:order-1'
-                  }`}
-                >
-                  <div className="space-y-5">
-                    <div className="space-y-2">
-                      <span className="text-xs font-mono text-[#627D98] tabular-nums">
-                        {service.index} · Custom Quote
-                      </span>
+                  {/* Editorial Detail Column */}
+                  <div
+                    className={`lg:col-span-6 flex flex-col justify-between gap-8 ${
+                      imageFirst ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <div className="space-y-5">
+                      <div className="space-y-2">
+                        <span className="text-xs font-mono font-semibold text-[#9A7418] tabular-nums">
+                          {service.index} · Custom Quote
+                        </span>
                       <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
                         {service.title}
                       </h2>
@@ -86,7 +94,7 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
                       <ul className="space-y-2 text-sm text-[#202B35]">
                         {service.deliverables.map((item) => (
                           <li key={item} className="flex items-start gap-2.5">
-                            <span className="text-[#627D98] select-none" aria-hidden="true">
+                            <span className="text-[#CA9C2B] select-none" aria-hidden="true">
                               —
                             </span>
                             <span>{item}</span>
@@ -120,7 +128,8 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
                     </button>
                   </div>
                 </div>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>
@@ -128,9 +137,12 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
 
       {/* How It Works Editorial Band */}
       <section className="bg-[#F3F5F7] border-t border-[#DCE3EA] py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+        <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-[#627D98]">How We Work</p>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+              <p className="text-sm font-medium text-[#9A7418]">How We Work</p>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#102A43]">
               A Streamlined Post-Production Workflow.
             </h2>
@@ -140,9 +152,9 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
             {WORKFLOW_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="bg-white p-7 rounded-lg border border-[#DCE3EA] space-y-3"
+                className="bg-white p-7 rounded-lg border border-[#DCE3EA] transition-colors hover:border-[#CA9C2B]/60 space-y-3"
               >
-                <span className="text-xs font-mono text-[#627D98] tabular-nums">
+                <span className="text-xs font-mono font-semibold text-[#9A7418] tabular-nums">
                   {item.step}
                 </span>
                 <h3 className="text-lg font-bold text-[#102A43] tracking-tight">
@@ -154,7 +166,7 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
               </div>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <CtaSection onStartProject={onStartProject} />

@@ -143,48 +143,52 @@ export function VideoPlayerModal({
   const isVerticalVideo = project.aspectRatio === '9:16' && Boolean(project.videoUrl);
 
   const modalHeader = (
-    <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-3.5 border-b border-[#DCE3EA] bg-white shrink-0">
+    <div className={`flex items-center justify-between gap-2.5 px-4 py-3 border-b border-[#DCE3EA] bg-white shrink-0 ${isVerticalVideo ? '' : 'sm:gap-4 sm:px-6 sm:py-3.5'}`}>
       <div className="min-w-0">
-        <div className="flex items-center gap-2 text-xs text-[#627D98] truncate">
+        <div className={`flex items-center gap-1.5 text-[11px] text-[#627D98] truncate ${isVerticalVideo ? '' : 'sm:gap-2 sm:text-xs'}`}>
           <span>{project.category}</span>
           <span aria-hidden="true">·</span>
           <span>{project.location}</span>
-          <span aria-hidden="true">·</span>
-          <span>{project.deliverable}</span>
+          {!isVerticalVideo && (
+            <>
+              <span className="hidden sm:inline" aria-hidden="true">·</span>
+              <span className="hidden sm:inline">{project.deliverable}</span>
+            </>
+          )}
         </div>
         <h2
           id="video-modal-title"
-          className="text-lg sm:text-xl font-bold text-[#102A43] truncate mt-0.5"
+          className={`font-bold text-[#102A43] truncate mt-0.5 ${isVerticalVideo ? 'text-[15px]' : 'text-base sm:text-xl'}`}
         >
           {project.title}
         </h2>
       </div>
 
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className={`flex items-center gap-0.5 shrink-0 ${isVerticalVideo ? '' : 'sm:gap-1.5'}`}>
         <button
           type="button"
           onClick={() => onSelectProject('prev')}
           aria-label="Previous portfolio video"
-          className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7] transition-colors"
+          className={`inline-flex items-center justify-center rounded-md text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7] transition-colors ${isVerticalVideo ? 'w-8 h-8' : 'w-8 h-8 sm:w-10 sm:h-10'}`}
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className={isVerticalVideo ? 'w-4 h-4' : 'w-4 h-4 sm:w-5 sm:h-5'} />
         </button>
         <button
           type="button"
           onClick={() => onSelectProject('next')}
           aria-label="Next portfolio video"
-          className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7] transition-colors"
+          className={`inline-flex items-center justify-center rounded-md text-[#627D98] hover:text-[#102A43] hover:bg-[#F3F5F7] transition-colors ${isVerticalVideo ? 'w-8 h-8' : 'w-8 h-8 sm:w-10 sm:h-10'}`}
         >
-          <ChevronRight className="w-5 h-5" />
+          <ChevronRight className={isVerticalVideo ? 'w-4 h-4' : 'w-4 h-4 sm:w-5 sm:h-5'} />
         </button>
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Close video player"
-          className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#102A43] hover:bg-[#F3F5F7] transition-colors ml-1"
+          className={`inline-flex items-center justify-center rounded-md text-[#102A43] hover:bg-[#F3F5F7] transition-colors ml-0.5 ${isVerticalVideo ? 'w-8 h-8' : 'w-8 h-8 sm:w-10 sm:h-10 sm:ml-1'}`}
         >
-          <X className="w-5 h-5" />
+          <X className={isVerticalVideo ? 'w-4 h-4' : 'w-4 h-4 sm:w-5 sm:h-5'} />
         </button>
       </div>
     </div>
@@ -300,7 +304,7 @@ export function VideoPlayerModal({
     >
       <div
         className={`relative w-full ${
-          isVerticalVideo ? 'max-w-[440px]' : 'max-w-4xl'
+          isVerticalVideo ? 'max-w-[388px]' : 'max-w-4xl'
         } max-h-[92vh] flex flex-col bg-white rounded-lg overflow-hidden shadow-2xl border border-[#DCE3EA] my-auto`}
       >
         {isVerticalVideo ? (
