@@ -300,18 +300,13 @@ export function VideoPlayerModal({
     >
       <div
         className={`relative w-full ${
-          isVerticalVideo ? 'max-w-4xl lg:max-w-5xl' : 'max-w-4xl'
+          isVerticalVideo ? 'max-w-[440px]' : 'max-w-4xl'
         } max-h-[92vh] flex flex-col bg-white rounded-lg overflow-hidden shadow-2xl border border-[#DCE3EA] my-auto`}
       >
         {isVerticalVideo ? (
-          <div className="w-full min-w-0 grid grid-cols-1 lg:grid-cols-[400px_minmax(0,1fr)] xl:grid-cols-[430px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] max-h-[92vh] overflow-y-auto lg:overflow-hidden">
-            {/* Single Header: top on mobile, top-right on desktop */}
-            <div className="order-1 lg:order-none lg:col-start-2 lg:row-start-1 min-w-0">
-              {modalHeader}
-            </div>
-
-            {/* Tall Unobstructed Vertical Video Stage: second on mobile, full-height left pane on desktop */}
-            <div className="order-2 lg:order-none lg:col-start-1 lg:row-start-1 lg:row-span-2 bg-[#0B1F33] flex flex-col min-h-0">
+          <>
+            {modalHeader}
+            <div className="bg-[#0B1F33] flex flex-col min-h-0 flex-1 overflow-hidden">
               <div className="relative bg-[#0B1F33] flex items-center justify-center flex-1 min-h-0 overflow-hidden">
                 <video
                   key={project.id}
@@ -328,70 +323,12 @@ export function VideoPlayerModal({
                   }}
                   onTimeUpdate={(e) => setCurrentSec(e.currentTarget.currentTime)}
                   onEnded={() => setIsPlaying(false)}
-                  className="h-full max-h-[52vh] lg:max-h-[calc(92vh-96px)] w-auto max-w-full aspect-[9/16] object-contain bg-[#0B1F33] cursor-pointer"
+                  className="h-full max-h-[calc(92vh-168px)] w-auto max-w-full aspect-[9/16] object-contain bg-[#0B1F33] cursor-pointer"
                 />
               </div>
               {playerControls}
             </div>
-
-            {/* Project Details: third on mobile, bottom-right on desktop */}
-            <div className="order-3 lg:order-none lg:col-start-2 lg:row-start-2 min-w-0 p-5 sm:p-7 flex flex-col justify-between gap-6 bg-white lg:overflow-y-auto">
-              <div className="space-y-6">
-                <p className="text-sm sm:text-base text-[#202B35] leading-relaxed">
-                  {project.summary}
-                </p>
-                <div className="space-y-2.5">
-                  <p className="text-xs font-semibold text-[#627D98]">Scene Chapters</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.chapters.map((chapter) => {
-                      const isCurrent = chapter.id === activeChapter.id;
-                      return (
-                        <button
-                          key={chapter.id}
-                          type="button"
-                          onClick={() => {
-                            handleSeek(chapter.startSec);
-                            setIsPlaying(true);
-                          }}
-                          className={`px-3 py-2 text-xs font-medium rounded-md border transition-colors whitespace-nowrap ${
-                            isCurrent
-                              ? 'bg-[#102A43] text-white border-[#102A43]'
-                              : 'bg-[#F3F5F7] text-[#202B35] border-[#DCE3EA] hover:border-[#627D98]'
-                          }`}
-                        >
-                          <span className="font-mono tabular-nums opacity-75 mr-1.5">
-                            {formatTimecode(chapter.startSec)}
-                          </span>
-                          {chapter.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-                <div className="pt-5 border-t border-[#DCE3EA] space-y-2.5">
-                  <p className="text-xs font-semibold text-[#627D98]">Post-Production Scope</p>
-                  <ul className="space-y-2 text-sm text-[#202B35]">
-                    {project.editingHighlights.map((highlight) => (
-                      <li key={highlight} className="flex items-start gap-2">
-                        <span className="text-[#627D98] mt-0.5" aria-hidden="true">
-                          —
-                        </span>
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onInquireSimilar(project)}
-                className="w-full py-3.5 px-5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors"
-              >
-                Request a Similar Edit
-              </button>
-            </div>
-          </div>
+          </>
         ) : (
           <>
             {/* Top Modal Header */}
