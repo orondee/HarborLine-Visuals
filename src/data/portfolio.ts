@@ -20,7 +20,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Modern Living Showcase',
     location: 'Residential Feature',
     category: 'Modern Residential',
-    durationSec: 45,
+    durationSec: 30,
     aspectRatio: '16:9',
     deliverable: 'Modern Property Showcase',
     clientType: 'HarborLine Visuals',
@@ -32,7 +32,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Synchronized soundtrack with branded HarborLine Visuals end slate',
     ],
     thumbnail: PORTFOLIO_THUMBS.modernLiving,
-    videoUrl: `${BASE_URL}assets/aistudio/HarborLine_45s_Clean_End_29e0be54.mp4`,
+    videoUrl: `${BASE_URL}assets/modern-living-30s.mp4`,
     featured: true,
     chapters: [
       {
@@ -46,7 +46,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       {
         id: 'ch-2',
         label: 'Interiors & Finishes',
-        startSec: 12,
+        startSec: 8,
         image: SITE_IMAGES.luxuryInterior,
         cameraNote: 'Kitchen, Living & Refined Details',
         motionVariant: 'pan',
@@ -54,7 +54,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       {
         id: 'ch-3',
         label: 'Architecture at Dusk',
-        startSec: 28,
+        startSec: 19,
         image: SITE_IMAGES.heroWaterfront,
         cameraNote: 'Twilight Exterior & Poolside Finale',
         motionVariant: 'pull',

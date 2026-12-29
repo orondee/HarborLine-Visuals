@@ -93,7 +93,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
             <article
               key={project.id}
               className={`${colSpanClass} group flex flex-col ${
-                isVerticalVideo || isWideFeatureRow ? 'lg:flex-row' : ''
+                isWideFeatureRow ? 'lg:flex-row' : ''
               } bg-white rounded-lg overflow-hidden border border-[#DCE3EA] transition-all duration-200 hover:border-[#627D98] hover:shadow-md`}
             >
               {/* Video Thumbnail Trigger */}
@@ -102,9 +102,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                 onClick={() => onOpenProject(project)}
                 aria-label={`Play video: ${project.title}`}
                 className={`relative block overflow-hidden bg-[#0B1F33] text-left focus-visible:outline-offset-[-2px] ${
-                  isVerticalVideo
-                    ? 'w-full aspect-video lg:aspect-auto lg:w-[270px] xl:w-[294px] lg:shrink-0 lg:self-stretch'
-                    : isWideFeatureRow
+                  isWideFeatureRow
                     ? 'w-full aspect-video lg:w-[60%] lg:shrink-0'
                     : 'w-full aspect-video'
                 }`}
@@ -145,7 +143,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
 
               {/* Card Editorial Info */}
               <div className="p-5 sm:p-6 lg:p-7 flex flex-col flex-1 justify-between gap-5 min-w-0">
-                <div className={isVerticalVideo || isWideFeatureRow ? 'space-y-3.5' : 'space-y-2'}>
+                <div className={isWideFeatureRow ? 'space-y-3.5' : 'space-y-2'}>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#627D98]">
                     <span className="text-[#9A7418] font-medium">{project.category}</span>
                     <span aria-hidden="true">·</span>
@@ -162,7 +160,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                   </h3>
                   <p
                     className={`text-sm text-[#202B35]/80 leading-relaxed ${
-                      isVerticalVideo || isWideFeatureRow
+                      isWideFeatureRow
                         ? 'lg:line-clamp-none line-clamp-2'
                         : 'line-clamp-2'
                     }`}
@@ -170,9 +168,9 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                     {project.summary}
                   </p>
 
-                  {(isWideFeatureRow || isVerticalVideo) && project.editingHighlights.length > 0 && (
+                  {isWideFeatureRow && project.editingHighlights.length > 0 && (
                     <ul className="hidden lg:block pt-3 border-t border-[#F3F5F7] space-y-2 text-xs text-[#202B35]/85">
-                      {project.editingHighlights.slice(0, isWideFeatureRow ? 4 : 3).map((item) => (
+                      {project.editingHighlights.slice(0, 4).map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <span className="text-[#CA9C2B] shrink-0 select-none" aria-hidden="true">
                             —

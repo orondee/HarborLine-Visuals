@@ -51,8 +51,8 @@ test('formatTimecode formats zero, single-digit, and multi-minute durations clea
 test('uploaded videos are registered in Modern Residential and Short-Form Ads with matching durations', () => {
   const modern = PORTFOLIO_PROJECTS.find((p) => p.id === 'modern-living-showcase');
   assert.ok(modern);
-  assert.equal(modern.videoUrl, '/assets/aistudio/HarborLine_45s_Clean_End_29e0be54.mp4');
-  assert.equal(modern.durationSec, 45);
+  assert.equal(modern.videoUrl, '/assets/modern-living-30s.mp4');
+  assert.equal(modern.durationSec, 30);
   assert.equal(modern.aspectRatio, '16:9');
 
   const reel = PORTFOLIO_PROJECTS.find((p) => p.id === 'harborline-property-reel');
