@@ -13,6 +13,7 @@ import { ColorGradeSlider } from '../components/ColorGradeSlider';
 import { CtaSection } from '../components/CtaSection';
 import { MediaImage } from '../components/MediaImage';
 import { PortfolioGrid } from '../components/PortfolioGrid';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute) => void;
@@ -153,7 +154,7 @@ export function HomePage({
 
       {/* 2. Services Preview Section */}
       <section className="bg-white py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="space-y-3 max-w-2xl">
               <div className="flex items-center gap-2.5">
@@ -239,7 +240,7 @@ export function HomePage({
               </article>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 3. Portfolio Showcase Section */}
@@ -247,14 +248,14 @@ export function HomePage({
         id="home-portfolio"
         className="bg-[#F3F5F7] py-20 lg:py-28 border-y border-[#DCE3EA]"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8">
           <PortfolioGrid onOpenProject={onOpenProject} />
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 4. Why Choose HarborLine Visuals? */}
       <section className="bg-white py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Column: Statement + Interactive Raw vs. Graded Proof */}
             <div className="lg:col-span-5 space-y-8">
@@ -308,18 +309,18 @@ export function HomePage({
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 5. Signature Animated Brand Reveal — matched to video background #EAEAEA */}
       <section className="bg-[#EAEAEA] border-t border-[#D6D6D3] py-16 lg:py-24">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
+        <ScrollReveal className="max-w-4xl mx-auto px-5 sm:px-8">
           <BrandLogoReveal
             eyebrow="HarborLine Visuals"
-            heading="Precision, Restraint, and Coastal Clarity."
+            heading="Precision and Coastal Clarity."
             caption="Every property film carries the same quiet editorial finish—crafted from your listing photos, phone clips, and camera footage."
           />
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 6. Dark Navy Call-to-Action Section */}

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Play } from 'lucide-react';
-import { VERTICAL_REEL_BACKDROP } from '../data/assets';
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS } from '../data/portfolio';
 import type { PortfolioCategory, PortfolioProject } from '../types/site';
 import {
@@ -110,42 +109,19 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                     : 'w-full aspect-video'
                 }`}
               >
-                {project.videoUrl ? (
-                  <>
-                    {isVerticalVideo && (
-                      <img
-                        src={VERTICAL_REEL_BACKDROP}
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 w-full h-full object-cover scale-105 opacity-90 lg:hidden"
-                      />
-                    )}
-                    <video
-                      src={`${project.videoUrl}#t=1`}
-                      preload="metadata"
-                      muted
-                      playsInline
-                      aria-hidden="true"
-                      className={`relative z-10 w-full h-full ${
-                        isVerticalVideo
-                          ? 'object-contain lg:object-cover lg:object-center'
-                          : 'object-contain bg-[#0B1F33]'
-                      } transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
-                    />
-                  </>
-                ) : (
-                  <MediaImage
-                    src={project.thumbnail}
-                    alt={`${project.title} — ${project.category} real estate video thumbnail`}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    fallbackTitle={project.title}
-                  />
-                )}
+                <MediaImage
+                  src={project.thumbnail}
+                  alt={`${project.title} — ${project.category} real estate video thumbnail`}
+                  className={`w-full h-full object-cover ${
+                    isVerticalVideo ? 'object-[68%_center]' : 'object-center'
+                  } transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
+                  fallbackTitle={project.title}
+                />
 
                 {/* Measured Dark Scrim for Play Button & Duration Contrast */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 z-20 bg-gradient-to-t from-[#0B1F33]/75 via-[#0B1F33]/15 to-transparent transition-opacity duration-200 group-hover:from-[#0B1F33]/85"
+                  className="absolute inset-0 z-20 bg-gradient-to-t from-[#0B1F33]/80 via-[#0B1F33]/18 to-transparent transition-opacity duration-200 group-hover:from-[#0B1F33]/88"
                 />
 
                 {/* Centered Play Control */}

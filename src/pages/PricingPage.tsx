@@ -45,11 +45,14 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
       <section className="bg-[#F3F5F7] border-b border-[#DCE3EA] py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl space-y-5">
-            <p className="text-sm font-medium text-[#627D98]">
-              {INQUIRIES_OPEN
-                ? '2027 Launch Pricing'
-                : `2027 Launch Pricing · Opening ${LAUNCH_DATE_LABEL}`}
-            </p>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#CA9C2B] shrink-0" />
+              <p className="text-sm font-medium text-[#9A7418]">
+                {INQUIRIES_OPEN
+                  ? '2027 Launch Pricing'
+                  : `2027 Launch Pricing · Opening ${LAUNCH_DATE_LABEL}`}
+              </p>
+            </div>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#102A43] leading-[1.1]">
               Transparent Rates for Real Estate Video Editing.
             </h1>
@@ -72,7 +75,7 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label="Enlarge 2027 Launch Pricing sheet"
-              className="group relative block w-full overflow-hidden rounded-lg border border-[#DCE3EA] bg-[#F3F5F7] shadow-sm transition-all duration-200 hover:border-[#627D98] hover:shadow-md focus-visible:outline-offset-2"
+              className="group relative block w-full overflow-hidden rounded-lg border border-[#DCE3EA] bg-[#F3F5F7] shadow-sm transition-all duration-200 hover:border-[#CA9C2B] hover:shadow-md focus-visible:outline-offset-2"
             >
               <MediaImage
                 src={PRICING_SHEET_IMAGE}
@@ -98,9 +101,9 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
           {/* Right Column: Interactive Packages Matching the Rate Card */}
           <div className="lg:col-span-7 space-y-12">
             {/* First-Time Customer Special */}
-            <div className="p-7 sm:p-9 rounded-lg bg-[#102A43] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="p-7 sm:p-9 rounded-lg bg-[#102A43] text-white border-t-2 border-t-[#E5C15C] flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
               <div className="space-y-2">
-                <p className="text-xs font-semibold tracking-wide text-[#D9E2EC]">
+                <p className="text-xs font-semibold tracking-wide text-[#E8C872]">
                   {PRICING_SPECIAL.label}
                 </p>
                 <div className="flex items-baseline gap-4">
@@ -233,14 +236,14 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                       onClick={toggleBundle}
                       className={`p-7 rounded-lg border flex flex-col justify-between gap-6 cursor-pointer transition-all ${
                         bundle.featured
-                          ? 'bg-[#102A43] text-white border-[#102A43] hover:border-[#627D98]'
-                          : 'bg-[#F3F5F7] text-[#102A43] border-[#DCE3EA] hover:border-[#102A43]'
-                      } ${isExpanded ? 'ring-2 ring-[#627D98] ring-offset-2' : ''}`}
+                          ? 'bg-[#102A43] text-white border-[#102A43] border-t-2 border-t-[#E5C15C] hover:border-[#E5C15C]/70'
+                          : 'bg-[#F3F5F7] text-[#102A43] border-[#DCE3EA] hover:border-[#CA9C2B]'
+                      } ${isExpanded ? 'ring-2 ring-[#CA9C2B] ring-offset-2' : ''}`}
                     >
                       <div className="space-y-3">
                         <h3
                           className={`text-sm font-semibold tracking-wide ${
-                            bundle.featured ? 'text-[#D9E2EC]' : 'text-[#627D98]'
+                            bundle.featured ? 'text-[#E8C872]' : 'text-[#9A7418]'
                           }`}
                         >
                           {bundle.name}
