@@ -168,7 +168,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Branded HarborLine Visuals closing slate with tour call-to-action',
     ],
     thumbnail: PORTFOLIO_THUMBS.wilmingtonEstateReel,
-    videoUrl: `${BASE_URL}assets/aistudio/a38ebb9d-8cad-4bb3-9dcf-5ae775547054_960869da.mp4`,
+    videoUrl: `${BASE_URL}assets/wilmington-property-tour-reel.mp4`,
     chapters: [
       {
         id: 'ch-1',

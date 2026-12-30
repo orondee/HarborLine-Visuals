@@ -65,7 +65,7 @@ test('uploaded videos are registered in Modern Residential and Short-Form Ads wi
   assert.ok(estateReel);
   assert.equal(
     estateReel.videoUrl,
-    '/assets/aistudio/a38ebb9d-8cad-4bb3-9dcf-5ae775547054_960869da.mp4'
+    '/assets/wilmington-property-tour-reel.mp4'
   );
   assert.equal(estateReel.durationSec, 27);
   assert.equal(estateReel.aspectRatio, '9:16');
