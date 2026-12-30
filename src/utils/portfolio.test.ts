@@ -18,8 +18,8 @@ test('filterPortfolioProjects returns all items for All and filters specific cat
   assert.equal(waterfront[0].id, 'bayview-bluff-estate');
 
   const shortForm = filterPortfolioProjects(PORTFOLIO_PROJECTS, 'Short-Form Ads');
-  assert.equal(shortForm.length, 1);
-  assert.equal(shortForm[0].aspectRatio, '9:16');
+  assert.equal(shortForm.length, 2);
+  assert.ok(shortForm.every((item) => item.aspectRatio === '9:16'));
 });
 
 test('getCategoryCounts totals match All count across active categories', () => {
@@ -57,9 +57,15 @@ test('uploaded videos are registered in Modern Residential and Short-Form Ads wi
 
   const reel = PORTFOLIO_PROJECTS.find((p) => p.id === 'harborline-property-reel');
   assert.ok(reel);
-  assert.equal(reel.videoUrl, '/assets/aistudio/4f123e1d-8fc5-44e6-85a6-deaf823394cf_4a94345f.mp4');
+  assert.equal(reel.videoUrl, '/assets/aistudio/689e9283-5864-4c0c-a618-a73632797da4_5a9685c3.mp4');
   assert.equal(reel.durationSec, 20);
   assert.equal(reel.aspectRatio, '9:16');
+
+  const estateReel = PORTFOLIO_PROJECTS.find((p) => p.id === 'wilmington-property-tour-reel');
+  assert.ok(estateReel);
+  assert.equal(estateReel.videoUrl, '/assets/wilmington-property-tour-reel.mp4');
+  assert.equal(estateReel.durationSec, 27);
+  assert.equal(estateReel.aspectRatio, '9:16');
 });
 
 test('getActiveChapter resolves chapter transitions accurately', () => {

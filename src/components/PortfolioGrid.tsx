@@ -74,7 +74,8 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
         className="grid grid-cols-1 md:grid-cols-6 gap-7"
       >
         {filteredProjects.map((project, index) => {
-          const isFeaturedSlot = selectedCategory === 'All' && index < 2;
+          const isFeaturedSlot =
+            selectedCategory === 'All' && (index < 2 || filteredProjects.length === 4);
           const isWideFeatureRow =
             selectedCategory === 'All' && filteredProjects.length === 3 && index === 2;
           const colSpanClass = isFeaturedSlot
@@ -87,7 +88,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
             ? 'md:col-span-6 lg:col-span-4'
             : 'md:col-span-3';
 
-          const isVerticalVideo = project.aspectRatio === '9:16' && Boolean(project.videoUrl);
+          const needsPortraitOffset = project.id === 'harborline-property-reel';
 
           return (
             <article
@@ -111,7 +112,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                   src={project.thumbnail}
                   alt={`${project.title} — ${project.category} real estate video thumbnail`}
                   className={`w-full h-full object-cover ${
-                    isVerticalVideo ? 'object-[center_52%]' : 'object-center'
+                    needsPortraitOffset ? 'object-[center_52%]' : 'object-center'
                   } transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
                   fallbackTitle={project.title}
                 />

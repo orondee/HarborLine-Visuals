@@ -22,5 +22,6 @@ export const PORTFOLIO_THUMBS = {
   modernLiving: `${BASE_URL}assets/thumb-modern-living.jpg`,
   verticalReel: `${BASE_URL}assets/thumb-vertical-reel.jpg`,
   wilmingtonReel: `${BASE_URL}assets/thumb-wilmington-reel.jpg`,
+  wilmingtonEstateReel: `${BASE_URL}assets/thumb-wilmington-estate-reel.jpg`,
 } as const;
 
