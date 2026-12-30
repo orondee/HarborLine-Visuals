@@ -8,13 +8,13 @@
 export const STUDIO_BILLING_EMAIL = 'harborlinevisuals@gmail.com';
 
 export const STRIPE_PAYMENT_LINKS: Partial<Record<string, string>> = {
-  'First-Time Customer Special ($60)': '',
-  'Standard 30-second reel ($80)': '',
-  'Branded and unbranded versions ($90)': '',
-  'Luxury coastal property reel ($120)': '',
-  'Day-to-night transformation (+$25 add-on)': '',
-  '3-Reel Bundle ($220)': '',
-  '5-Reel Bundle ($350)': '',
+  'First-Time Customer Special ($60)': 'https://buy.stripe.com/14A5kFd1Wejc8r8fnt9R602',
+  'Standard 30-second reel ($80)': 'https://buy.stripe.com/6oU9AVfa43Ey22K4IP9R605',
+  'Branded and unbranded versions ($90)': 'https://buy.stripe.com/9B69AV9PKfngazg8Z59R600',
+  'Luxury coastal property reel ($120)': 'https://buy.stripe.com/4gM4gB1je4ICazgdfl9R603',
+  'Day-to-night transformation (+$25 add-on)': 'https://buy.stripe.com/bJe6oJd1W6QKdLs6QX9R601',
+  '3-Reel Bundle ($220)': 'https://buy.stripe.com/00w28te604IC4aS6QX9R606',
+  '5-Reel Bundle ($350)': 'https://buy.stripe.com/fZudRb0faa2WfTAa399R604',
 };
 
 export const PAYMENT_METHODS_NOTE =
