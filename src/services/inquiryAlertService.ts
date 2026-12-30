@@ -5,10 +5,12 @@ import type { InquirySubmission } from '../types/site';
  * used to send instant email alerts whenever a built-in Contact form inquiry is saved.
  * Configure via `VITE_INQUIRY_ALERT_ENDPOINT` in your environment variables.
  */
+const DEFAULT_ALERT_ENDPOINT = 'https://formspree.io/f/xqpbjaoe';
+
 const CONFIGURED_ALERT_ENDPOINT =
-  typeof import.meta !== 'undefined'
+  (typeof import.meta !== 'undefined'
     ? String(import.meta.env?.VITE_INQUIRY_ALERT_ENDPOINT ?? '').trim()
-    : '';
+    : '') || DEFAULT_ALERT_ENDPOINT;
 
 export function getValidAlertEndpoint(raw = CONFIGURED_ALERT_ENDPOINT): string | null {
   const trimmed = raw.trim();

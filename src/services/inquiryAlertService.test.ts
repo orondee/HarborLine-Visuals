@@ -30,7 +30,8 @@ const SAMPLE_INQUIRY: InquirySubmission = {
   ],
 };
 
-test('getValidAlertEndpoint accepts only valid HTTPS URLs', () => {
+test('getValidAlertEndpoint defaults to the studio Formspree URL and accepts only valid HTTPS URLs', () => {
+  assert.equal(getValidAlertEndpoint(), 'https://formspree.io/f/xqpbjaoe');
   assert.equal(getValidAlertEndpoint(''), null);
   assert.equal(getValidAlertEndpoint('http://formspree.io/f/abc'), null);
   assert.equal(getValidAlertEndpoint('not-a-url'), null);
