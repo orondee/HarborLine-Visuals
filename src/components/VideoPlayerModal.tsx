@@ -353,7 +353,7 @@ export function VideoPlayerModal({
                   </div>
 
                   <div className="pt-4 border-t border-[#F3F5F7] space-y-2.5">
-                    <p className="text-xs font-semibold text-[#627D98]">Post-Production Scope</p>
+                    <p className="text-xs font-semibold text-[#627D98]">What&apos;s Included</p>
                     <ul className="space-y-2 text-sm text-[#202B35]">
                       {project.editingHighlights.map((highlight) => (
                         <li key={highlight} className="flex items-start gap-2.5">
@@ -505,7 +505,7 @@ export function VideoPlayerModal({
 
           <div className="lg:col-span-5 lg:border-l lg:border-[#DCE3EA] lg:pl-6 flex flex-col justify-between gap-5">
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#627D98]">Post-Production Scope</p>
+              <p className="text-xs font-semibold text-[#627D98]">What&apos;s Included</p>
               <ul className="space-y-1.5 text-sm text-[#202B35]">
                 {project.editingHighlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-2">
