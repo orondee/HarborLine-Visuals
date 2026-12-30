@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { SERVICE_AREA_SUMMARY } from '../data/location';
 import { DETAILED_SERVICES, WORKFLOW_STEPS } from '../data/services';
 import { CtaSection } from '../components/CtaSection';
+import { FormatPreviewGuide } from '../components/FormatPreviewGuide';
 import { MediaImage } from '../components/MediaImage';
 import { ScrollReveal } from '../components/ScrollReveal';
 
@@ -135,8 +136,15 @@ export function ServicesPage({ onInquireService, onStartProject }: ServicesPageP
         </div>
       </section>
 
-      {/* How It Works Editorial Band */}
+      {/* Interactive Delivery Format Visual Guide */}
       <section className="bg-[#F3F5F7] border-t border-[#DCE3EA] py-20 lg:py-24">
+        <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8">
+          <FormatPreviewGuide />
+        </ScrollReveal>
+      </section>
+
+      {/* How It Works Editorial Band */}
+      <section className="bg-white border-t border-[#DCE3EA] py-20 lg:py-24">
         <ScrollReveal className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-2.5">

@@ -32,21 +32,20 @@ export function ColorGradeSlider() {
           <MediaImage
             src={SITE_IMAGES.luxuryInterior}
             alt="Original unedited phone or camera footage before HarborLine editing"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover contrast-[0.74] brightness-[1.08] saturate-[0.55]"
             fallbackTitle="Original Footage"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[#627D98]/22 backdrop-saturate-50"
-            style={{ filter: 'contrast(0.76) brightness(1.06)' }}
+            className="absolute inset-0 bg-[#627D98]/14 pointer-events-none"
           />
         </div>
 
         {/* Clean Corner Labels (unboxed measured scrim, no pills) */}
-        <div className="pointer-events-none absolute top-4 left-4 bg-[#0B1F33]/75 px-3 py-1.5 text-xs font-medium text-white rounded-sm">
+        <div className="pointer-events-none absolute top-4 left-4 bg-[#0B1F33]/78 backdrop-blur-[2px] px-3 py-1.5 text-xs font-medium text-white rounded-sm">
           Original Footage
         </div>
-        <div className="pointer-events-none absolute top-4 right-4 bg-[#102A43]/85 px-3 py-1.5 text-xs font-medium text-white rounded-sm">
+        <div className="pointer-events-none absolute top-4 right-4 bg-[#102A43]/88 backdrop-blur-[2px] px-3 py-1.5 text-xs font-medium text-[#F0D589] rounded-sm border border-[#E5C15C]/30">
           HarborLine Grade
         </div>
 
@@ -56,7 +55,7 @@ export function ColorGradeSlider() {
           className="pointer-events-none absolute top-0 bottom-0 w-[2px] bg-white shadow-sm"
           style={{ left: `${position}%`, transform: 'translateX(-50%)' }}
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-[#102A43] shadow-md flex items-center justify-center border border-[#DCE3EA]">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-[#102A43] shadow-lg flex items-center justify-center ring-2 ring-[#E5C15C]/70">
             <MoveHorizontal className="w-4 h-4" />
           </div>
         </div>
