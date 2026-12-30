@@ -27,6 +27,7 @@ import { LOCAL_COMMUNITIES_TEXT, STUDIO_REGION } from '../data/location';
 import { getPackageDetail, PROJECT_TYPE_OPTIONS } from '../data/services';
 import { LaunchNotifyForm } from '../components/LaunchNotifyForm';
 import { PackageSummaryCard } from '../components/PackageSummaryCard';
+import { sendInquiryEmailAlert } from '../services/inquiryAlertService';
 import { submitInquiryToCloud } from '../services/inquiryService';
 import type {
   InquiryFormData,
@@ -238,6 +239,7 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
     setIsSubmitting(true);
     try {
       await submitInquiryToCloud(record);
+      void sendInquiryEmailAlert(record);
       const updatedList = saveStoredInquiry(record);
       setRecentInquiries(updatedList);
       setSubmittedRecord(record);
