@@ -161,14 +161,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     deliverable: 'Vertical Reel · Property Tour',
     clientType: 'HarborLine Visuals',
     summary:
-      'A 27-second vertical listing tour in Wilmington, NC featuring animated room-by-room callouts for 4 beds, 3 baths, and 2,450 sq ft, a backyard deck reveal, and a $649,000 closing slate.',
+      'A 27-second vertical listing tour in Wilmington, NC featuring animated room-by-room callouts for 4 beds, 3 baths, and 2,450 sq ft, a backyard deck reveal, and a $349,000 closing slate.',
     editingHighlights: [
-      'Full HD 9:16 vertical edit built for Reels, TikTok, and Shorts',
+      '9:16 vertical edit built for Reels, TikTok, and Shorts',
       'Animated spec callouts highlighting beds, baths, square footage, and price',
       'Branded HarborLine Visuals closing slate with tour call-to-action',
     ],
     thumbnail: PORTFOLIO_THUMBS.wilmingtonEstateReel,
-    videoUrl: `${BASE_URL}assets/wilmington-property-tour-reel.mp4`,
+    videoUrl: `${BASE_URL}assets/aistudio/a38ebb9d-8cad-4bb3-9dcf-5ae775547054_960869da.mp4`,
     chapters: [
       {
         id: 'ch-1',

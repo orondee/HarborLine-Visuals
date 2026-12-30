@@ -58,6 +58,12 @@ export function VideoPlayerModal({
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        onSelectProject('prev');
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        onSelectProject('next');
       } else if (
         event.key === ' ' &&
         !(event.target instanceof HTMLInputElement) &&
@@ -73,7 +79,7 @@ export function VideoPlayerModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, onSelectProject]);
 
   // Lightweight playback clock for built-in studio showreel preview
   useEffect(() => {
@@ -304,33 +310,76 @@ export function VideoPlayerModal({
     >
       <div
         className={`relative w-full ${
-          isVerticalVideo ? 'max-w-[388px]' : 'max-w-4xl'
+          isVerticalVideo ? 'max-w-[388px] md:max-w-3xl' : 'max-w-4xl'
         } max-h-[92vh] flex flex-col bg-white rounded-lg overflow-hidden shadow-2xl border border-[#DCE3EA] my-auto`}
       >
         {isVerticalVideo ? (
           <>
             {modalHeader}
-            <div className="bg-[#0B1F33] flex flex-col min-h-0 flex-1 overflow-hidden">
-              <div className="relative bg-[#0B1F33] flex items-center justify-center flex-1 min-h-0 overflow-hidden">
-                <video
-                  key={project.id}
-                  ref={videoRef}
-                  src={project.videoUrl}
-                  playsInline
-                  muted={isMuted}
-                  onClick={() => setIsPlaying((prev) => !prev)}
-                  onLoadedMetadata={(e) => {
-                    const dur = e.currentTarget.duration;
-                    if (Number.isFinite(dur) && dur > 0) {
-                      setVideoDuration(dur);
-                    }
-                  }}
-                  onTimeUpdate={(e) => setCurrentSec(e.currentTarget.currentTime)}
-                  onEnded={() => setIsPlaying(false)}
-                  className="h-full max-h-[calc(92vh-168px)] w-auto max-w-full aspect-[9/16] object-contain bg-[#0B1F33] cursor-pointer"
-                />
+            <div className="flex flex-col md:flex-row min-h-0 flex-1 overflow-y-auto md:overflow-hidden">
+              <div className="bg-[#0B1F33] flex flex-col min-h-0 md:w-[340px] lg:w-[368px] shrink-0">
+                <div className="relative bg-[#0B1F33] flex items-center justify-center flex-1 min-h-0 overflow-hidden">
+                  <video
+                    key={project.id}
+                    ref={videoRef}
+                    src={project.videoUrl}
+                    preload="metadata"
+                    playsInline
+                    muted={isMuted}
+                    onClick={() => setIsPlaying((prev) => !prev)}
+                    onLoadedMetadata={(e) => {
+                      const dur = e.currentTarget.duration;
+                      if (Number.isFinite(dur) && dur > 0) {
+                        setVideoDuration(dur);
+                      }
+                    }}
+                    onTimeUpdate={(e) => setCurrentSec(e.currentTarget.currentTime)}
+                    onEnded={() => setIsPlaying(false)}
+                    className="h-full max-h-[calc(92vh-230px)] md:max-h-[calc(92vh-160px)] w-auto max-w-full aspect-[9/16] object-contain bg-[#0B1F33] cursor-pointer"
+                  />
+                </div>
+                {playerControls}
               </div>
-              {playerControls}
+
+              <div className="p-5 sm:p-6 md:p-7 bg-white flex flex-col justify-between gap-6 flex-1 min-w-0 md:overflow-y-auto">
+                <div className="space-y-5">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#627D98]">
+                      <span className="text-[#9A7418] font-medium">{project.deliverable}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono tabular-nums">{project.aspectRatio}</span>
+                    </div>
+                    <p className="text-sm text-[#202B35] leading-relaxed">{project.summary}</p>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#F3F5F7] space-y-2.5">
+                    <p className="text-xs font-semibold text-[#627D98]">Post-Production Scope</p>
+                    <ul className="space-y-2 text-sm text-[#202B35]">
+                      {project.editingHighlights.map((highlight) => (
+                        <li key={highlight} className="flex items-start gap-2.5">
+                          <span className="text-[#CA9C2B] mt-0.5 select-none" aria-hidden="true">
+                            —
+                          </span>
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 pt-4 border-t border-[#DCE3EA]">
+                  <button
+                    type="button"
+                    onClick={() => onInquireSimilar(project)}
+                    className="w-full py-3 px-5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors"
+                  >
+                    Request a Similar Edit
+                  </button>
+                  <p className="text-[11px] text-[#627D98] text-center">
+                    Use ← / → keys to browse films · Space to play or pause
+                  </p>
+                </div>
+              </div>
             </div>
           </>
         ) : (
@@ -346,6 +395,7 @@ export function VideoPlayerModal({
               key={project.id}
               ref={videoRef}
               src={project.videoUrl}
+              preload="metadata"
               playsInline
               muted={isMuted}
               onClick={() => setIsPlaying((prev) => !prev)}
