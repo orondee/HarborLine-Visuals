@@ -78,7 +78,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Transparent HarborLine watermark with custom closing call-to-action slate',
     ],
     thumbnail: PORTFOLIO_THUMBS.wilmingtonReel,
-    videoUrl: `${BASE_URL}assets/aistudio/689e9283-5864-4c0c-a618-a73632797da4_5a9685c3.mp4`,
+    videoUrl: `${BASE_URL}assets/wilmington-just-listed-reel.mp4`,
     featured: true,
     chapters: [
       {

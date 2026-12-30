@@ -57,7 +57,7 @@ test('uploaded videos are registered in Modern Residential and Short-Form Ads wi
 
   const reel = PORTFOLIO_PROJECTS.find((p) => p.id === 'harborline-property-reel');
   assert.ok(reel);
-  assert.equal(reel.videoUrl, '/assets/aistudio/689e9283-5864-4c0c-a618-a73632797da4_5a9685c3.mp4');
+  assert.equal(reel.videoUrl, '/assets/wilmington-just-listed-reel.mp4');
   assert.equal(reel.durationSec, 20);
   assert.equal(reel.aspectRatio, '9:16');
 
