@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Maximize2, X } from 'lucide-react';
+import { ArrowRight, CreditCard, ExternalLink, Lock, Maximize2, X } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
+import {
+  buildPaymentRequestMailto,
+  getStripePaymentUrl,
+  hasAnyStripePaymentLink,
+  PAYMENT_METHODS_NOTE,
+  PAYMENT_STEPS,
+} from '../config/payments';
 import { PRICING_SHEET_IMAGE } from '../data/assets';
 import { SERVICE_AREA_SUMMARY } from '../data/location';
 import {
@@ -66,6 +73,47 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
         </div>
       </section>
 
+      {/* How Payment Works Guide */}
+      <section
+        aria-labelledby="how-payment-works-heading"
+        className="bg-white border-b border-[#DCE3EA] py-10 lg:py-12"
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2
+              id="how-payment-works-heading"
+              className="text-sm font-semibold tracking-wide text-[#102A43]"
+            >
+              How Payment &amp; Delivery Work
+            </h2>
+            <p className="inline-flex items-center gap-1.5 text-xs text-[#627D98]">
+              <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{PAYMENT_METHODS_NOTE}</span>
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {PAYMENT_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="relative pt-4 border-t border-[#DCE3EA] space-y-1.5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-[-1px] w-7 h-[1.5px] bg-[#CA9C2B]"
+                />
+                <p className="text-xs font-mono font-medium text-[#9A7418] tabular-nums">
+                  {item.step}
+                </p>
+                <h3 className="text-sm font-bold text-[#102A43]">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-[#202B35]/80 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Rate Card Photo + Structured Selectable Options */}
       <section className="bg-white py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -117,14 +165,42 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => onSelectPackage(PRICING_SPECIAL.projectTypeValue)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#102A43] bg-white rounded-md hover:bg-[#F3F5F7] transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>Claim First Reel</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              {(() => {
+                const specialPayUrl = getStripePaymentUrl(PRICING_SPECIAL.projectTypeValue);
+                if (specialPayUrl) {
+                  return (
+                    <div className="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
+                      <a
+                        href={specialPayUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#102A43] bg-white rounded-md hover:bg-[#F3F5F7] transition-colors whitespace-nowrap"
+                      >
+                        <CreditCard className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Pay {PRICING_SPECIAL.price} Now</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" aria-hidden="true" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => onSelectPackage(PRICING_SPECIAL.projectTypeValue)}
+                        className="text-xs font-medium text-[#D9E2EC] hover:text-white underline underline-offset-4 transition-colors"
+                      >
+                        Or submit project details first
+                      </button>
+                    </div>
+                  );
+                }
+                return (
+                  <button
+                    type="button"
+                    onClick={() => onSelectPackage(PRICING_SPECIAL.projectTypeValue)}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#102A43] bg-white rounded-md hover:bg-[#F3F5F7] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <span>Claim First Reel</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                );
+              })()}
             </div>
 
             {/* Individual Services */}
@@ -146,6 +222,7 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                   const panelId = `pkg-preview-${service.name
                     .toLowerCase()
                     .replace(/[^a-z0-9]+/g, '-')}`;
+                  const servicePayUrl = getStripePaymentUrl(service.projectTypeValue);
                   return (
                     <div key={service.name} className="py-5 space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -153,29 +230,42 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                           {service.name}
                         </span>
 
-                        <div className="flex items-center justify-between sm:justify-end gap-6">
-                          <span className="text-xl font-bold text-[#102A43] font-mono tabular-nums">
+                        <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4">
+                          <span className="text-xl font-bold text-[#102A43] font-mono tabular-nums mr-1 sm:mr-2">
                             {service.price}
                           </span>
-                          <button
-                            type="button"
-                            aria-expanded={isExpanded}
-                            aria-controls={panelId}
-                            onClick={() =>
-                              setExpandedService((prev) =>
-                                prev === service.projectTypeValue
-                                  ? null
-                                  : service.projectTypeValue
-                              )
-                            }
-                            className={`px-4 py-2 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap ${
-                              isExpanded
-                                ? 'bg-[#102A43] text-white border-[#102A43]'
-                                : 'text-[#102A43] border-[#DCE3EA] hover:border-[#102A43] hover:bg-[#F3F5F7]'
-                            }`}
-                          >
-                            {isExpanded ? 'Hide Details' : 'Inquire'}
-                          </button>
+                          <div className="flex items-center gap-2">
+                            {servicePayUrl && (
+                              <a
+                                href={servicePayUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap"
+                              >
+                                <CreditCard className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                <span>Pay Now</span>
+                              </a>
+                            )}
+                            <button
+                              type="button"
+                              aria-expanded={isExpanded}
+                              aria-controls={panelId}
+                              onClick={() =>
+                                setExpandedService((prev) =>
+                                  prev === service.projectTypeValue
+                                    ? null
+                                    : service.projectTypeValue
+                                )
+                              }
+                              className={`px-4 py-2 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap ${
+                                isExpanded
+                                  ? 'bg-[#102A43] text-white border-[#102A43]'
+                                  : 'text-[#102A43] border-[#DCE3EA] hover:border-[#102A43] hover:bg-[#F3F5F7]'
+                              }`}
+                            >
+                              {isExpanded ? 'Hide Details' : servicePayUrl ? 'Details' : 'Inquire'}
+                            </button>
+                          </div>
                         </div>
                       </div>
 
@@ -184,6 +274,8 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                           <PackageSummaryCard
                             detail={detail}
                             eyebrow="Package Overview"
+                            paymentUrl={servicePayUrl}
+                            paymentLabel={`Pay ${service.price} with Stripe`}
                             actionLabel={
                               INQUIRIES_OPEN
                                 ? 'Continue to Inquiry Form'
@@ -230,6 +322,7 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                       });
                     }
                   };
+                  const bundlePayUrl = getStripePaymentUrl(bundle.projectTypeValue);
                   return (
                     <article
                       key={bundle.id}
@@ -263,22 +356,45 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        aria-expanded={isExpanded}
-                        aria-controls={panelId}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleBundle();
-                        }}
-                        className={`w-full py-3 px-5 text-sm font-semibold rounded-md transition-colors ${
-                          bundle.featured
-                            ? 'bg-white text-[#102A43] hover:bg-[#F3F5F7]'
-                            : 'bg-[#102A43] text-white hover:bg-[#1C3D5A]'
-                        }`}
-                      >
-                        {isExpanded ? 'Hide Details' : `View ${bundle.name} Details`}
-                      </button>
+                      <div className="space-y-2.5">
+                        {bundlePayUrl && (
+                          <a
+                            href={bundlePayUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className={`w-full py-3 px-5 text-sm font-semibold rounded-md transition-colors inline-flex items-center justify-center gap-2 ${
+                              bundle.featured
+                                ? 'bg-white text-[#102A43] hover:bg-[#F3F5F7]'
+                                : 'bg-[#102A43] text-white hover:bg-[#1C3D5A]'
+                            }`}
+                          >
+                            <CreditCard className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            <span>Pay {bundle.price} Now</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          aria-controls={panelId}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleBundle();
+                          }}
+                          className={`w-full py-3 px-5 text-sm font-semibold rounded-md transition-colors ${
+                            bundlePayUrl
+                              ? bundle.featured
+                                ? 'bg-white/10 text-white border border-white/25 hover:bg-white/20'
+                                : 'bg-white text-[#102A43] border border-[#DCE3EA] hover:border-[#102A43]'
+                              : bundle.featured
+                              ? 'bg-white text-[#102A43] hover:bg-[#F3F5F7]'
+                              : 'bg-[#102A43] text-white hover:bg-[#1C3D5A]'
+                          }`}
+                        >
+                          {isExpanded ? 'Hide Details' : `View ${bundle.name} Details`}
+                        </button>
+                      </div>
                     </article>
                   );
                 })}
@@ -296,6 +412,8 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                     <PackageSummaryCard
                       detail={detail}
                       eyebrow="Bundle Overview"
+                      paymentUrl={getStripePaymentUrl(activeBundle.projectTypeValue)}
+                      paymentLabel={`Pay ${activeBundle.price} with Stripe`}
                       actionLabel={
                         INQUIRIES_OPEN
                           ? 'Continue to Inquiry Form'
@@ -308,6 +426,36 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                   </div>
                 );
               })()}
+            </div>
+
+            {/* Where to Pay — Stripe Payment Guidance */}
+            <div
+              data-testid="stripe-payment-guide"
+              className="p-6 rounded-lg bg-white border border-[#DCE3EA] border-t-2 border-t-[#CA9C2B] flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#9A7418]">
+                  <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Secure Checkout via Stripe</span>
+                </div>
+                <h3 className="text-base font-bold text-[#102A43]">
+                  Ready to Pay for a Package?
+                </h3>
+                <p className="text-sm text-[#202B35]/80 leading-relaxed">
+                  {hasAnyStripePaymentLink()
+                    ? 'Select “Pay Now” on any fixed reel or bundle above to check out safely with card, Apple Pay, or Google Pay. For custom quotes, we email a direct Stripe payment link.'
+                    : 'All payments are processed securely through Stripe (card, Apple Pay, or Google Pay) with an automatic email receipt. Request a direct Stripe payment link for any package below.'}
+                </p>
+              </div>
+              {!hasAnyStripePaymentLink() && (
+                <a
+                  href={buildPaymentRequestMailto(PRICING_SPECIAL.projectTypeValue)}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <CreditCard className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Request Payment Link</span>
+                </a>
+              )}
             </div>
 
             {/* Custom Package Note */}

@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CreditCard, ExternalLink } from 'lucide-react';
 import type { PackageDetail } from '../types/site';
 
 interface PackageSummaryCardProps {
@@ -7,6 +7,8 @@ interface PackageSummaryCardProps {
   actionLabel?: string;
   onAction?: () => void;
   onDismiss?: () => void;
+  paymentUrl?: string | null;
+  paymentLabel?: string;
   testId?: string;
 }
 
@@ -16,6 +18,8 @@ export function PackageSummaryCard({
   actionLabel,
   onAction,
   onDismiss,
+  paymentUrl,
+  paymentLabel = 'Pay Now with Stripe',
   testId,
 }: PackageSummaryCardProps) {
   return (
@@ -91,26 +95,51 @@ export function PackageSummaryCard({
         </ul>
       </div>
 
-      {(onAction || onDismiss) && (
-        <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-          {onAction && actionLabel && (
-            <button
-              type="button"
-              onClick={onAction}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap"
-            >
-              <span>{actionLabel}</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          )}
-          {onDismiss && (
-            <button
-              type="button"
-              onClick={onDismiss}
-              className="text-xs font-medium text-[#627D98] hover:text-[#102A43] transition-colors"
-            >
-              Close preview
-            </button>
+      {(paymentUrl || onAction || onDismiss) && (
+        <div className="pt-2 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              {paymentUrl && (
+                <a
+                  href={paymentUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap"
+                >
+                  <CreditCard className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{paymentLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" aria-hidden="true" />
+                </a>
+              )}
+              {onAction && actionLabel && (
+                <button
+                  type="button"
+                  onClick={onAction}
+                  className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap ${
+                    paymentUrl
+                      ? 'text-[#102A43] bg-white border border-[#DCE3EA] hover:border-[#102A43]'
+                      : 'text-white bg-[#102A43] hover:bg-[#1C3D5A]'
+                  }`}
+                >
+                  <span>{actionLabel}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            {onDismiss && (
+              <button
+                type="button"
+                onClick={onDismiss}
+                className="text-xs font-medium text-[#627D98] hover:text-[#102A43] transition-colors"
+              >
+                Close preview
+              </button>
+            )}
+          </div>
+          {paymentUrl && (
+            <p className="text-[11px] text-[#627D98]">
+              Secure checkout via Stripe · Card, Apple Pay &amp; Google Pay with automatic receipt.
+            </p>
           )}
         </div>
       )}

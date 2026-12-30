@@ -6,15 +6,22 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  CreditCard,
   ExternalLink,
   Film,
   Image as ImageIcon,
   Link2,
+  Lock,
   Mail,
   Upload,
   X,
 } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
+import {
+  buildPaymentRequestMailto,
+  getStripePaymentUrl,
+  PAYMENT_METHODS_NOTE,
+} from '../config/payments';
 import { LOCAL_COMMUNITIES_TEXT, STUDIO_REGION } from '../data/location';
 import { getPackageDetail, PROJECT_TYPE_OPTIONS } from '../data/services';
 import { LaunchNotifyForm } from '../components/LaunchNotifyForm';
@@ -601,6 +608,57 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                   )}
                 </dl>
 
+                {/* Payment Guidance / Direct Stripe Payment Link */}
+                {(() => {
+                  const confirmationPayUrl = getStripePaymentUrl(submittedRecord.projectType);
+                  return (
+                    <div
+                      data-testid="confirmation-payment-box"
+                      className="p-5 sm:p-6 rounded-lg bg-white border border-[#DCE3EA] border-t-2 border-t-[#CA9C2B] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    >
+                      <div className="space-y-1">
+                        <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A7418]">
+                          <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Next Step · Payment</span>
+                        </p>
+                        <h3 className="text-base font-bold text-[#102A43]">
+                          {confirmationPayUrl
+                            ? `Ready to pay for ${submittedRecord.projectType}?`
+                            : 'Receive Your Secure Stripe Payment Link'}
+                        </h3>
+                        <p className="text-xs text-[#202B35]/80 leading-relaxed">
+                          {confirmationPayUrl
+                            ? PAYMENT_METHODS_NOTE
+                            : `We will send a secure Stripe payment link for ${submittedRecord.projectType} referencing ${submittedRecord.referenceCode}—or request one directly right now.`}
+                        </p>
+                      </div>
+                      {confirmationPayUrl ? (
+                        <a
+                          href={confirmationPayUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap shrink-0"
+                        >
+                          <CreditCard className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>Pay Now with Stripe</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <a
+                          href={buildPaymentRequestMailto(
+                            submittedRecord.projectType,
+                            submittedRecord.referenceCode
+                          )}
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold text-[#102A43] bg-[#F3F5F7] border border-[#DCE3EA] rounded-md hover:border-[#102A43] hover:bg-white transition-colors whitespace-nowrap shrink-0"
+                        >
+                          <CreditCard className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>Request Payment Link</span>
+                        </a>
+                      )}
+                    </div>
+                  );
+                })()}
+
                 <div className="pt-2">
                   <button
                     type="button"
@@ -671,6 +729,8 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                     <PackageSummaryCard
                       detail={selectedDetail}
                       eyebrow="Selected Package Overview"
+                      paymentUrl={getStripePaymentUrl(formData.projectType)}
+                      paymentLabel={`Pay ${selectedDetail.priceLabel} with Stripe`}
                       testId="selected-package-summary"
                     />
                   );
