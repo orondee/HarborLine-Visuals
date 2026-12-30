@@ -343,27 +343,36 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                 </button>
               </div>
 
-              {/* External Google Form Intake Link */}
+              {/* External Google Form Intake Link — Highlighted Primary Sidebar Card */}
               <div
                 data-testid="google-form-card"
-                className="p-5 rounded-lg bg-[#F3F5F7] border border-[#DCE3EA] space-y-3"
+                className="relative overflow-hidden p-6 rounded-xl bg-[#102A43] text-white border border-[#102A43] border-t-4 border-t-[#E5C15C] shadow-lg shadow-[#102A43]/15 space-y-4"
               >
-                <div className="flex items-center gap-2 text-xs font-medium text-[#627D98]">
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>Project Intake Form</span>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(229,193,92,0.16),transparent_60%)]"
+                />
+                <div className="relative space-y-1.5">
+                  <div className="flex items-center gap-2 text-[11px] font-bold tracking-wider uppercase text-[#F0D589]">
+                    <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Project Intake Form</span>
+                  </div>
+                  <h3 className="text-lg font-bold tracking-tight text-white">
+                    Fastest Way to Get Started
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#D9E2EC] leading-relaxed">
+                    Submit your listing details, photo links, and target delivery date directly
+                    through our Google Form.
+                  </p>
                 </div>
-                <p className="text-xs text-[#202B35]/80 leading-relaxed">
-                  Prefer to submit your listing details through Google Forms? Use our direct
-                  response link below.
-                </p>
                 <a
                   href={PROJECT_INTAKE_FORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors"
+                  className="relative inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-[#0B1F33] bg-[#E5C15C] rounded-md hover:bg-[#F0D589] shadow-sm transition-all whitespace-nowrap"
                 >
                   <span>Open Google Form</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </a>
               </div>
 
@@ -733,18 +742,28 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="p-6 sm:p-10 rounded-lg bg-white border border-[#DCE3EA] space-y-6"
+                  className="overflow-hidden rounded-xl bg-white border-2 border-[#102A43]/15 border-t-4 border-t-[#CA9C2B] shadow-xl shadow-[#102A43]/10"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F3F5F7]">
-                    <div className="space-y-1.5">
-                      <h2 className="text-2xl font-bold text-[#102A43] tracking-tight">
+                  <div className="relative bg-[#102A43] text-white px-6 sm:px-10 py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_100%_0%,rgba(229,193,92,0.18),transparent_65%)]"
+                    />
+                    <div className="relative space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <span aria-hidden="true" className="w-5 h-[1.5px] bg-[#E5C15C] shrink-0" />
+                        <p className="text-xs font-bold tracking-wider uppercase text-[#F0D589]">
+                          Start Your Edit
+                        </p>
+                      </div>
+                      <h2 className="text-2xl sm:text-[1.75rem] font-bold text-white tracking-tight">
                         Project Inquiry Form
                       </h2>
-                      <p className="text-sm text-[#627D98]">
+                      <p className="text-sm text-[#D9E2EC]">
                         {INQUIRIES_OPEN ? (
                           <>
-                            Fields marked with <span className="text-[#102A43]">*</span> are
-                            required.
+                            Complete the brief below — fields marked with{' '}
+                            <span className="text-[#F0D589] font-semibold">*</span> are required.
                           </>
                         ) : (
                           `Preview the fields below—submissions open ${LAUNCH_DATE_LABEL}.`
@@ -755,12 +774,14 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                       href={PROJECT_INTAKE_FORM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#102A43] bg-[#F3F5F7] border border-[#DCE3EA] rounded-md hover:border-[#102A43] hover:bg-white transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+                      className="relative inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-bold text-[#0B1F33] bg-[#E5C15C] rounded-md hover:bg-[#F0D589] shadow-sm transition-all whitespace-nowrap shrink-0 self-start sm:self-center"
                     >
                       <span>Open Google Form</span>
-                      <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
+
+                  <div className="p-6 sm:p-10 space-y-6">
 
                 {(() => {
                   const selectedDetail = getPackageDetail(formData.projectType);
@@ -1202,7 +1223,7 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                   <button
                     type="submit"
                     disabled={!INQUIRIES_OPEN || isSubmitting}
-                    className="px-8 py-3.5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#102A43]"
+                    className="px-9 py-3.5 text-sm font-bold text-white bg-[#102A43] border-b-2 border-[#E5C15C] rounded-md shadow-md hover:bg-[#1C3D5A] hover:shadow-lg transition-all whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#102A43]"
                   >
                     {!INQUIRIES_OPEN
                       ? `Opens ${LAUNCH_DATE_LABEL}`
@@ -1212,6 +1233,7 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                   </button>
                 </div>
                 </fieldset>
+                  </div>
                 </form>
               </div>
             )}
