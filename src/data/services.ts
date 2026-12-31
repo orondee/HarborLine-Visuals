@@ -285,7 +285,7 @@ export const PACKAGE_DETAILS: Record<string, PackageDetail> = {
       'Clip curation & beat-matched pacing',
       'Color correction & exposure balancing',
       'Clean transitions & licensed music',
-      '1 revision round & HD / 4K vertical export',
+      '1 revision round included (additional rounds $20)',
     ],
   },
   'Standard 30-second reel ($80)': {
@@ -300,7 +300,7 @@ export const PACKAGE_DETAILS: Record<string, PackageDetail> = {
       '30-second edit with a strong opening hook',
       'Exposure balancing & color correction',
       'Smooth transitions & licensed music sync',
-      'Mobile-ready vertical export in HD / 4K',
+      'Mobile-ready HD / 4K export · 1 revision round (additional $20)',
     ],
   },
   'Branded and unbranded versions ($90)': {
@@ -315,7 +315,7 @@ export const PACKAGE_DETAILS: Record<string, PackageDetail> = {
       'Full 30-second edited listing reel',
       'Branded cut with logo & contact slate',
       'Clean unbranded cut (no text, logos, or contact info) for MLS & Zillow',
-      'Matched color grade & licensed music',
+      'Matched color grade, licensed music & 1 revision round (additional $20)',
     ],
   },
   'Luxury coastal property reel ($120)': {
@@ -330,7 +330,7 @@ export const PACKAGE_DETAILS: Record<string, PackageDetail> = {
       'Precision grade for HDR, LOG, or photos',
       'Layered sound design & mastered music',
       'Architectural titles & feature callouts',
-      'Stabilization, speed ramps & revision round',
+      'Stabilization, speed ramps & 1 revision round (additional $20)',
     ],
   },
   'Day-to-night transformation (+$25 add-on)': {

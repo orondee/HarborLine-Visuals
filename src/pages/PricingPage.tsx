@@ -111,6 +111,11 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
               </div>
             ))}
           </div>
+          <p className="text-xs text-[#627D98] pt-3 border-t border-[#F3F5F7]">
+            <span className="font-semibold text-[#102A43]">Revision &amp; Delivery Policy:</span>{' '}
+            Every reel includes 1 revision round (additional rounds $20). The 24–72 hour turnaround
+            starts once your footage link is received.
+          </p>
         </div>
       </section>
 
