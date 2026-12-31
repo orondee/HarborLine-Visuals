@@ -7,6 +7,7 @@ export const SERVICE_REGION_SHORT = 'Southeastern NC & Nationwide';
 export const LOCAL_COMMUNITIES = [
   'Wilmington',
   'Burgaw',
+  'Wallace',
   'Jacksonville',
   'Surf City',
   'Hampstead',
@@ -18,7 +19,7 @@ export const LOCAL_COMMUNITIES = [
 ] as const;
 
 export const LOCAL_COMMUNITIES_TEXT =
-  'Wilmington, Burgaw, Jacksonville, Surf City, Hampstead, Topsail Beach, Leland, Wrightsville Beach, Carolina Beach, Southport, and surrounding communities';
+  'Wilmington, Burgaw, Wallace, Jacksonville, Surf City, Hampstead, Topsail Beach, Leland, Wrightsville Beach, Carolina Beach, Southport, and surrounding communities';
 
 export const SERVICE_AREA_SUMMARY =
-  'Based in Southeastern North Carolina—serving Wilmington, Burgaw, Jacksonville, Surf City, surrounding coastal communities, and real estate professionals nationwide.';
+  'Based in Southeastern North Carolina—serving Wilmington, Burgaw, Wallace, Jacksonville, Surf City, surrounding coastal communities, and real estate professionals nationwide.';

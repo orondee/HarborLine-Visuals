@@ -293,7 +293,7 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
             </h1>
             <p className="text-base sm:text-lg text-[#202B35]/80 leading-relaxed">
               Send your listing details, phone or camera footage link, and timeline. Based in{' '}
-              {STUDIO_REGION} and serving Wilmington, Burgaw, Jacksonville, Surf City, and
+              {STUDIO_REGION} and serving Wilmington, Burgaw, Wallace, Jacksonville, Surf City, and
               clients nationwide, every submission goes straight to our editing desk.
             </p>
           </div>

@@ -58,7 +58,7 @@ export function AboutPage({ onNavigateContact, onNavigatePortfolio }: AboutPageP
               <p className="text-base text-[#202B35]/85 leading-relaxed">
                 HarborLine Visuals is a dedicated real estate video editing studio based in{' '}
                 {STUDIO_REGION}. Built for agents, architectural photographers, videographers,
-                and brokerages, we serve Wilmington, Burgaw, Jacksonville, Surf City, and
+                and brokerages, we serve Wilmington, Burgaw, Wallace, Jacksonville, Surf City, and
                 surrounding communities—plus clients nationwide.
               </p>
               <p className="text-base text-[#202B35]/85 leading-relaxed">
