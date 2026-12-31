@@ -53,6 +53,16 @@ export default function App() {
     undefined
   );
 
+  const PAGE_TITLES: Record<PageRoute, string> = {
+    home: 'HarborLine Visuals | Real Estate Video Editing Studio',
+    services: 'Services | HarborLine Visuals',
+    portfolio: 'Portfolio | HarborLine Visuals',
+    pricing: 'Pricing | HarborLine Visuals',
+    about: 'About Us | HarborLine Visuals',
+    contact: 'Contact & Project Inquiry | HarborLine Visuals',
+    inbox: 'Studio Inbox | HarborLine Visuals',
+  };
+
   // Sync browser hash navigation (back/forward buttons)
   useEffect(() => {
     const onHashChange = () => {
@@ -62,6 +72,10 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[activePage];
+  }, [activePage]);
 
   const navigateTo = (page: PageRoute) => {
     setActivePage(page);

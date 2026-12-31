@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import { BRAND_LOGO_FOOTER_DARK } from '../data/assets';
 import { SERVICE_AREA_SUMMARY, SERVICE_REGION_SHORT } from '../data/location';
@@ -151,6 +151,17 @@ export function Footer({ onNavigate, onSelectServiceQuote }: FooterProps) {
             >
               Studio Inbox
             </a>
+            <span aria-hidden="true" className="hidden sm:inline opacity-40">
+              ·
+            </span>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1 hover:text-[#F0D589] transition-colors whitespace-nowrap"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="w-3 h-3" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>

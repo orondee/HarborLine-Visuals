@@ -149,9 +149,13 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
           {/* Right Column: Interactive Packages Matching the Rate Card */}
           <div className="lg:col-span-7 space-y-12">
             {/* First-Time Customer Special */}
-            <div className="p-7 sm:p-9 rounded-lg bg-[#102A43] text-white border-t-2 border-t-[#E5C15C] flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
-              <div className="space-y-2">
-                <p className="text-xs font-semibold tracking-wide text-[#E8C872]">
+            <div className="relative overflow-hidden p-7 sm:p-9 rounded-xl bg-[#102A43] text-white border-t-4 border-t-[#E5C15C] flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-lg shadow-[#102A43]/15">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(229,193,92,0.16),transparent_60%)]"
+              />
+              <div className="relative space-y-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#F0D589]">
                   {PRICING_SPECIAL.label}
                 </p>
                 <div className="flex items-baseline gap-4">
@@ -169,12 +173,12 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                 const specialPayUrl = getStripePaymentUrl(PRICING_SPECIAL.projectTypeValue);
                 if (specialPayUrl) {
                   return (
-                    <div className="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
+                    <div className="relative flex flex-col items-stretch sm:items-end gap-2 shrink-0">
                       <a
                         href={specialPayUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#102A43] bg-white rounded-md hover:bg-[#F3F5F7] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#0B1F33] bg-[#E5C15C] rounded-md shadow-sm hover:bg-[#F0D589] transition-all whitespace-nowrap"
                       >
                         <CreditCard className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>Pay {PRICING_SPECIAL.price} Now</span>
@@ -194,7 +198,7 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                   <button
                     type="button"
                     onClick={() => onSelectPackage(PRICING_SPECIAL.projectTypeValue)}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#102A43] bg-white rounded-md hover:bg-[#F3F5F7] transition-colors whitespace-nowrap shrink-0"
+                    className="relative inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#0B1F33] bg-[#E5C15C] rounded-md shadow-sm hover:bg-[#F0D589] transition-all whitespace-nowrap shrink-0"
                   >
                     <span>Claim First Reel</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

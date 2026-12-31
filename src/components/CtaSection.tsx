@@ -38,7 +38,7 @@ export function CtaSection({ onStartProject }: CtaSectionProps) {
               <button
                 type="button"
                 onClick={onStartProject}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold text-[#102A43] bg-white rounded-md hover:bg-[#F3F5F7] transition-colors duration-150 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-bold text-[#0B1F33] bg-[#E5C15C] rounded-md shadow-md hover:bg-[#F0D589] hover:shadow-lg transition-all duration-150 whitespace-nowrap"
               >
                 <span>Start Your Project</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

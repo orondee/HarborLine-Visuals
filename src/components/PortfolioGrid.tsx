@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Play } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS } from '../data/portfolio';
 import type { PortfolioCategory, PortfolioProject } from '../types/site';
 import {
@@ -95,7 +95,7 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
               key={project.id}
               className={`${colSpanClass} group flex flex-col ${
                 isWideFeatureRow ? 'lg:flex-row' : ''
-              } bg-white rounded-lg overflow-hidden border border-[#DCE3EA] transition-all duration-200 hover:border-[#627D98] hover:shadow-md`}
+              } bg-white rounded-lg overflow-hidden border border-[#DCE3EA] transition-all duration-200 hover:border-[#CA9C2B]/70 hover:shadow-md`}
             >
               {/* Video Thumbnail Trigger */}
               <button
@@ -188,9 +188,13 @@ export function PortfolioGrid({ onOpenProject, showHeader = true }: PortfolioGri
                   <button
                     type="button"
                     onClick={() => onOpenProject(project)}
-                    className="font-semibold text-[#102A43] hover:text-[#9A7418] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#9A7418] transition-colors whitespace-nowrap"
                   >
-                    Watch Film
+                    <span>Watch Film</span>
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </button>
                 </div>
               </div>

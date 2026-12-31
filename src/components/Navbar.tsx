@@ -87,7 +87,7 @@ export function Navbar({ activePage, onNavigate, onRequestQuote }: NavbarProps) 
           <button
             type="button"
             onClick={handleQuoteClick}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#102A43] rounded-md hover:bg-[#1C3D5A] transition-colors duration-150 whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#102A43] border-b-2 border-[#E5C15C] rounded-md shadow-xs hover:bg-[#1C3D5A] hover:shadow-sm transition-all duration-150 whitespace-nowrap shrink-0"
           >
             Get a Quote
           </button>
