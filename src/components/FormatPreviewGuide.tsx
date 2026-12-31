@@ -41,9 +41,9 @@ const FORMAT_SPECS: FormatSpec[] = [
     tabLabel: 'Branded & MLS-Safe',
     title: 'Two Ready-to-Post Exports From One Edit',
     aspectLabel: 'Dual Delivery · ×2 Final Files',
-    platforms: 'Social Marketing + Compliant MLS Portals',
+    platforms: 'Social Marketing + MLS & Zillow',
     description:
-      'Get one version displaying your logo, contact info, and call-to-action for social media alongside a clean unbranded cut approved for MLS.',
+      'Get one version displaying your logo, contact info, and call-to-action for social media alongside a clean unbranded cut with no text, logos, or contact info ready for MLS and Zillow.',
     idealNote: 'Available as Branded & Unbranded Versions ($90).',
   },
 ];

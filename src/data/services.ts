@@ -310,11 +310,11 @@ export const PACKAGE_DETAILS: Record<string, PackageDetail> = {
     format: '9:16 Vertical',
     turnaround: '24–72 hours',
     summary:
-      'Two complete exports of your edited reel—one featuring your agent branding for social media and one clean MLS-safe cut.',
+      'Two complete exports of your edited reel—one featuring your agent branding for social media and one clean version with no text, logos, or contact info for MLS and Zillow.',
     components: [
       'Full 30-second edited listing reel',
       'Branded cut with logo & contact slate',
-      'Clean unbranded cut for MLS portals',
+      'Clean unbranded cut (no text, logos, or contact info) for MLS & Zillow',
       'Matched color grade & licensed music',
     ],
   },
