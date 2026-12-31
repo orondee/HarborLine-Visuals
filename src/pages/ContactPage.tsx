@@ -38,6 +38,7 @@ import type {
 import {
   ACCEPTED_MEDIA_INPUT,
   classifyMediaFile,
+  clearStoredInquiries,
   createInquiryRecord,
   formatFileSize,
   hasValidationErrors,
@@ -1241,9 +1242,21 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
             {/* Saved Recent Inquiries List (visitor's own browser history) */}
             {recentInquiries.length > 0 && (
               <div className="pt-6 border-t border-[#DCE3EA] space-y-4">
-                <h3 className="text-sm font-semibold text-[#102A43]">
-                  Your Recent Submitted Inquiries ({recentInquiries.length})
-                </h3>
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="text-sm font-semibold text-[#102A43]">
+                    Your Recent Submitted Inquiries ({recentInquiries.length})
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearStoredInquiries();
+                      setRecentInquiries([]);
+                    }}
+                    className="text-xs font-medium text-[#627D98] hover:text-[#102A43] underline underline-offset-4 transition-colors whitespace-nowrap"
+                  >
+                    Clear
+                  </button>
+                </div>
                 <div className="space-y-3">
                   {recentInquiries.slice(0, 3).map((item) => (
                     <div

@@ -286,3 +286,12 @@ export function saveStoredInquiry(record: InquirySubmission): InquirySubmission[
   }
   return updated;
 }
+
+export function clearStoredInquiries(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage removal errors in restricted browsing contexts.
+  }
+}
