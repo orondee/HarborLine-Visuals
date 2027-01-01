@@ -309,7 +309,8 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
                   Reel Bundles
                 </h2>
                 <p className="text-sm text-[#627D98]">
-                  Bundle upcoming listings and save on every standard reel.
+                  Bundle upcoming listings and save on every standard reel. Bundle credits are
+                  valid for 90 days from purchase.
                 </p>
               </div>
 

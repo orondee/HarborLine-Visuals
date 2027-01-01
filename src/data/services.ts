@@ -364,7 +364,7 @@ export const PACKAGE_DETAILS: Record<string, PackageDetail> = {
       'Licensed music synced to pacing on each reel',
       'Mobile-ready HD / 4K exports (Reels, TikTok, Shorts)',
       'Consistent brand style across all 3 videos',
-      'Use for 1 listing or spread across up to 3 listings',
+      'Use for 1 listing or up to 3 listings · Credits valid for 90 days',
     ],
   },
   '5-Reel Bundle ($350)': {
@@ -383,7 +383,7 @@ export const PACKAGE_DETAILS: Record<string, PackageDetail> = {
       'Licensed music selection & smooth transitions',
       'Mobile-ready HD / 4K exports (Reels, TikTok, Shorts)',
       'Best value at $70 per reel (save $50 total)',
-      'Flexible across multiple listings or teaser drops',
+      'Flexible across multiple listings · Credits valid for 90 days',
     ],
   },
   'Standard Property Walkthrough Editing': {
