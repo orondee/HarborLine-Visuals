@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, CreditCard, ExternalLink, Lock, Maximize2, X } from 'lucide-react';
+import { ArrowRight, CreditCard, ExternalLink, Lock, Maximize2, ShieldCheck, X } from 'lucide-react';
 import { INQUIRIES_OPEN, LAUNCH_DATE_LABEL } from '../config/launch';
 import {
   buildPaymentRequestMailto,
@@ -111,11 +111,20 @@ export function PricingPage({ onSelectPackage, onStartProject }: PricingPageProp
               </div>
             ))}
           </div>
-          <p className="text-xs text-[#627D98] pt-3 border-t border-[#F3F5F7]">
-            <span className="font-semibold text-[#102A43]">Revision &amp; Delivery Policy:</span>{' '}
-            Every reel includes 1 revision round (additional rounds $20). The 24–72 hour turnaround
-            starts once your footage link is received.
-          </p>
+          <div className="pt-3 border-t border-[#F3F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#627D98]">
+            <p>
+              <span className="font-semibold text-[#102A43]">Revision &amp; Delivery Policy:</span>{' '}
+              Every reel includes 1 revision round (additional rounds $20). Clock starts once
+              payment, details, and complete footage are received.
+            </p>
+            <p className="inline-flex items-center gap-1.5 shrink-0 text-[#102A43]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#CA9C2B] shrink-0" aria-hidden="true" />
+              <span>
+                <span className="font-semibold">On-Time Guarantee:</span> Past 72 business hrs
+                (Mon–Fri) = <span className="font-semibold text-[#9A7418]">$20 off next reel</span>
+              </span>
+            </p>
+          </div>
         </div>
       </section>
 

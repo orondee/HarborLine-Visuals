@@ -37,7 +37,7 @@ export const PAYMENT_STEPS = [
     step: '03',
     title: 'Receive Your Finished Edit',
     description:
-      'Our editing desk delivers your polished HD/4K video within 24–72 hours of receiving your footage—including 1 revision round (additional rounds $20).',
+      'Receive your polished first draft within 24–72 business hours (Mon–Fri) of complete footage & payment—including 1 revision round (additional $20).',
   },
 ] as const;
 

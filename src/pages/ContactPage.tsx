@@ -14,6 +14,7 @@ import {
   Link2,
   Lock,
   Mail,
+  ShieldCheck,
   Upload,
   X,
 } from 'lucide-react';
@@ -431,6 +432,15 @@ export function ContactPage({ preselectedProjectType }: ContactPageProps) {
                     </div>
                   );
                 })()}
+
+                <div className="pt-3 border-t border-[#DCE3EA] flex items-start gap-2 text-[11px] text-[#202B35]/85 leading-relaxed">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#CA9C2B] shrink-0 mt-0.5" aria-hidden="true" />
+                  <p>
+                    <span className="font-semibold text-[#102A43]">On-Time Guarantee:</span> First
+                    drafts delivered within 24–72 business hrs (Mon–Fri) of complete footage &amp;
+                    payment—or get <span className="font-semibold text-[#9A7418]">$20 off your next reel</span>.
+                  </p>
+                </div>
               </div>
             </div>
 
